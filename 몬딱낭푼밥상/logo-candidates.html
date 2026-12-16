@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬딱 낭푼밥상 로고 후보</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F6EFE2;color:#3A2A1C;font:16px/1.6 "Malgun Gothic",system-ui,sans-serif}
+  header{padding:28px 20px 8px;text-align:center}
+  h1{margin:0 0 6px;font-size:26px}
+  header p{margin:0;color:#7A5A3A}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;max-width:1340px;margin:18px auto 40px;padding:0 20px}
+  .card{background:#fff;border:2px solid #E6D6B8;border-radius:18px;overflow:hidden}
+  canvas{display:block;width:100%;height:auto;background:#8FC3E0}
+  .info{padding:12px 16px 16px}
+  .info b{display:inline-block;background:#E2711D;color:#fff;border-radius:8px;padding:0 10px;margin-right:8px}
+  .info span{font-weight:700}
+  .info p{margin:6px 0 0;color:#6B5640;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>몬딱 낭푼밥상 · 시작 화면 로고 후보</h1>
+  <p>마음에 드는 후보의 알파벳(A~F)을 알려 주면 게임 첫 화면에 넣을게요. 섞어도 돼요. 예: "C 모양에 D 색깔"</p>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const W=640,H=320;
+const CANDS=[
+ {id:'A',name:'지금 로고 (두 줄 겹침)',desc:'지금 게임에 들어간 모양이에요. 하늘색 "몬딱"과 귤색 "낭푼밥상"이 겹쳐 한 덩어리로 보여요.',
+  font:'Jua',lines:[{s:'몬딱',x:-118,y:-46,sz:82,gap:-10,sq:.94,cols:['#8FDCF4','#2F86C8','#1E4E7E']},{s:'낭푼밥상',x:6,y:34,sz:114,gap:-12,sq:.92,cols:['#FFD25A','#F2701E','#A8400E']}],out:'#3A1C0A',ribbon:true},
+ {id:'B',name:'한 줄 통통 로고',desc:'한 줄로 길게, 글자가 통통 튀는 느낌. 가로로 넓어서 화면 위쪽에 깔끔하게 들어가요.',
+  font:'Jua',lines:[{s:'몬딱',x:-170,y:0,sz:92,gap:-8,sq:.95,cols:['#8FDCF4','#2F86C8','#1E4E7E'],bounce:1},{s:'낭푼밥상',x:80,y:4,sz:96,gap:-10,sq:.93,cols:['#FFE07A','#F2801E','#A8400E'],bounce:1}],out:'#3A1C0A',ribbon:true},
+ {id:'C',name:'낭푼 그릇 엠블럼',desc:'큰 양푼 그릇 모양 위에 이름을 올렸어요. 음식 게임이라는 게 한눈에 보여요.',
+  font:'Jua',bowl:true,lines:[{s:'몬딱',x:-6,y:-98,sz:62,gap:-6,sq:.95,cols:['#FFFFFF','#FFE8C8','#B06A2A']},{s:'낭푼밥상',x:0,y:-6,sz:104,gap:-12,sq:.92,cols:['#FFD25A','#F2701E','#A8400E']}],out:'#3A1C0A'},
+ {id:'D',name:'예능 자막 스타일',desc:'굵은 글꼴에 노랑·빨강 그림자. TV 예능 프로그램 제목 자막 느낌이에요.',
+  font:'Black Han Sans',lines:[{s:'몬딱',x:-120,y:-48,sz:80,gap:-4,sq:1,cols:['#FFFFFF','#FFF2B0','#E2402A'],tilt:-.06},{s:'낭푼밥상',x:8,y:34,sz:112,gap:-6,sq:.95,cols:['#FFF35A','#FFC21E','#E2402A'],tilt:-.06}],out:'#1E1410',ribbon:true,flat:true},
+ {id:'E',name:'세로 3단 블록',desc:'몬딱 / 낭푼 / 밥상 세 줄을 네모 블록처럼 쌓았어요. 앱 아이콘이나 포스터에도 쓰기 좋아요.',
+  font:'Do Hyeon',lines:[{s:'몬딱',x:0,y:-96,sz:72,gap:-2,sq:1,cols:['#8FDCF4','#2F86C8','#1E4E7E']},{s:'낭푼',x:0,y:-12,sz:84,gap:-2,sq:1,cols:['#FFD25A','#F2701E','#A8400E']},{s:'밥상',x:0,y:76,sz:84,gap:-2,sq:1,cols:['#C8EE9A','#4FA04A','#2A6A2A']}],out:'#2A1A0E'},
+ {id:'F',name:'손글씨 동화 느낌',desc:'할망이 쓴 듯한 손글씨. 귀엽고 포근한 분위기로, 아이와 가족이 하기 좋아 보여요.',
+  font:'Gaegu',weight:'700',lines:[{s:'몬딱',x:-130,y:-56,sz:84,gap:-6,sq:1,cols:['#FFC7D2','#E8738A','#9A3A4E'],tilt:-.08},{s:'낭푼밥상',x:20,y:36,sz:120,gap:-10,sq:.96,cols:['#FFE9A8','#F59A3E','#B5652E'],tilt:.03}],out:'#5A3418',ribbon:true}
+];
+function drawCand(ctx,cd,t){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6FB8E6');g.addColorStop(1,'#D8EEF6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,255,255,.7)';[[90,60,40],[540,80,52],[470,260,34]].forEach(c=>{ctx.beginPath();ctx.ellipse(c[0],c[1],c[2],c[2]*.45,0,0,Math.PI*2);ctx.fill()});
+ const cx=W/2,cy=H/2-14;ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.9)*.01-.02);
+ if(cd.bowl){ctx.save();ctx.translate(0,40);ctx.beginPath();ctx.moveTo(-200,-30);ctx.bezierCurveTo(-190,90,190,90,200,-30);ctx.closePath();ctx.fillStyle='#3A1C0A';ctx.fill();ctx.beginPath();ctx.moveTo(-190,-34);ctx.bezierCurveTo(-180,78,180,78,190,-34);ctx.closePath();const bg=ctx.createLinearGradient(-190,0,190,0);bg.addColorStop(0,'#B8862E');bg.addColorStop(.5,'#F2D27A');bg.addColorStop(1,'#A8762A');ctx.fillStyle=bg;ctx.fill();ctx.beginPath();ctx.ellipse(0,-34,196,22,0,0,Math.PI*2);ctx.fillStyle='#3A1C0A';ctx.fill();ctx.beginPath();ctx.ellipse(0,-34,186,16,0,0,Math.PI*2);ctx.fillStyle='#FBE9C6';ctx.fill();ctx.restore()}
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ const P=[];cd.lines.forEach((L,li)=>{ctx.font=`${cd.weight||''} ${L.sz}px "${cd.font}"`;const ch=[...L.s],ws=ch.map(k=>ctx.measureText(k).width*L.sq),tot=ws.reduce((a,b)=>a+b,0)+L.gap*(ch.length-1);let x=L.x-tot/2;
+  ch.forEach((k,i)=>{const b=L.bounce?Math.abs(Math.sin(t*3+i*.7))*-8:Math.sin(t*2.2+i*.9+li*2)*1.8;P.push({k,L,x:x+ws[i]/2,y:L.y+(cd.flat?0:(i%2?L.sz*.04:-L.sz*.03))+b,r:L.tilt!==undefined?L.tilt:((i+li)%2?.05:-.045)});x+=ws[i]+L.gap})});
+ const pass=f=>P.forEach(p=>{ctx.save();ctx.font=`${cd.weight||''} ${p.L.sz}px "${cd.font}"`;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(p.L.sq,1);f(p.k,p.L.sz,p.L.cols);ctx.restore()});
+ pass((k,sz)=>{ctx.fillStyle='rgba(30,14,4,.3)';ctx.fillText(k,7,sz*.17)});
+ if(cd.flat){pass((k,sz,cl)=>{ctx.lineWidth=sz*.3;ctx.strokeStyle=cl[2];ctx.strokeText(k,sz*.06,sz*.08)});pass((k,sz)=>{ctx.lineWidth=sz*.22;ctx.strokeStyle=cd.out;ctx.strokeText(k,0,0)});pass((k,sz,cl)=>{const g=ctx.createLinearGradient(0,-sz*.4,0,sz*.4);g.addColorStop(0,cl[0]);g.addColorStop(1,cl[1]);ctx.fillStyle=g;ctx.fillText(k,0,0)})}
+ else{pass((k,sz)=>{ctx.lineWidth=sz*.34;ctx.strokeStyle=cd.out;ctx.strokeText(k,0,sz*.08)});
+  pass((k,sz,cl)=>{for(let d=sz*.08;d>0;d-=1.5){ctx.fillStyle=cl[2];ctx.fillText(k,0,d)}});
+  pass((k,sz)=>{ctx.lineWidth=sz*.3;ctx.strokeStyle=cd.out;ctx.strokeText(k,0,0)});
+  pass((k,sz)=>{ctx.lineWidth=sz*.15;ctx.strokeStyle='#FFFDF4';ctx.strokeText(k,0,0)});
+  pass((k,sz,cl)=>{const g=ctx.createLinearGradient(0,-sz*.42,0,sz*.4);g.addColorStop(0,cl[0]);g.addColorStop(1,cl[1]);ctx.fillStyle=g;ctx.fillText(k,0,0)});
+  pass((k,sz)=>{ctx.save();ctx.beginPath();ctx.rect(-sz,-sz*.6,sz*2,sz*.42);ctx.clip();ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillText(k,0,0);ctx.restore()})}
+ if(cd.ribbon){const sub='제주 향토음식 요리 타이쿤';ctx.font='17px "Jua"';const sw=ctx.measureText(sub).width+52;ctx.save();ctx.translate(44,112);ctx.rotate(-.02);ctx.fillStyle='#3A1C0A';ctx.beginPath();ctx.roundRect(-sw/2,-15,sw,32,16);ctx.fill();ctx.fillStyle='#2F6B4A';ctx.strokeStyle='#FFFDF4';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(-sw/2+3,-18,sw-6,30,15);ctx.fill();ctx.stroke();ctx.fillStyle='#FFFDF4';ctx.fillText(sub,0,-2);ctx.restore()}
+ ctx.restore()}
+const grid=document.getElementById('grid'),cvs=[];
+CANDS.forEach(cd=>{const card=document.createElement('div');card.className='card';const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;card.appendChild(cv);
+ const info=document.createElement('div');info.className='info';info.innerHTML=`<b>${cd.id}</b><span>${cd.name}</span><p>${cd.desc}</p>`;card.appendChild(info);grid.appendChild(card);
+ const ctx=cv.getContext('2d');ctx.scale(2,2);cvs.push([ctx,cd])});
+function loop(ts){const t=ts/1000;cvs.forEach(([ctx,cd])=>{ctx.clearRect(0,0,W,H);drawCand(ctx,cd,t)});requestAnimationFrame(loop)}
+document.fonts.ready.then(()=>requestAnimationFrame(loop));
+</script>
+</body>
+</html>

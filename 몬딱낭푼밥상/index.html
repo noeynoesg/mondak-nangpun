@@ -138,8 +138,8 @@ const todayMarket=(()=>{const d=new Date().getDate()%5||5;return MK.find(m=>m[0]
 const SKIN=['#F8D9C0','#EEC19A','#D9A06E','#A8714A'],HAIRC=['#2E211A','#5A3A24','#8A5A30','#C98F3A','#3A3A48','#A8443A'];
 const TOPS=['#E4572E','#3F7FB5','#5FA052','#E8B23A','#8E6BB0','#B5652E','#F0EDE6','#D8CBB6','#A47864','#A8B591','#BFD6C6','#8FA6BA','#C6D8E6','#B9ADCB','#E7C8C2','#EFE0AC','#C9917A','#7E8256','#3F4A60','#4A4A4E'],BOTS=['#3D5A80','#6B4A33','#4A4A48','#B5503A','#2F6B5A','#F2F0EA','#26262A','#2C3D5A','#8FA9C7'];
 const TOPN=['토마토 레드','바다 파랑','풀잎 초록','감귤 노랑','보라','갈색','클라우드 화이트','오트밀','모카 무스','세이지','민트 그린','더스티 블루','스카이 블루','라벤더 그레이','블러시 핑크','버터 옐로','테라코타','올리브','네이비','차콜'],BOTN=['청바지','갈색','회색','벽돌색','초록','흰색','검은색','진청','연청'];
-const HSN=['짧은 머리','단발','포니테일','양갈래','긴 생머리','똥머리','곱슬 머리','삐죽 머리','쪽머리','웨이브 머리'],FITN=['티셔츠와 바지','멜빵바지','원피스'];
-const HS_OPT=[0,1,2,3,4,9,5,6,7],FIT_OPT=[0,2],PATN=['단색','감귤무늬','줄무늬','땡땡이'];
+const HSN=['짧은 머리','단발','포니테일','양갈래','긴 생머리','똥머리','곱슬 머리','삐죽 머리','쪽머리','웨이브 머리','옆 양갈래','땋은 양갈래'],FITN=['티셔츠와 바지','멜빵바지','원피스'];
+const HS_OPT=[0,1,2,3,10,11,5,6,7],FIT_OPT=[0,2],PATN=['단색','감귤무늬','줄무늬','땡땡이'];
 const GRANDMA={skin:'#F2CFB4',hair:'#D8D4CC',hs:8,fit:0,top:'#7E5A9B',bot:'#5E7FA8',apron:true,granny:true};
 const SAMCHUN={skin:'#D9A06E',hair:'#3A3A48',hs:0,fit:1,top:'#E8E2D0',bot:'#2F6B5A',hat:'#B9A27A'};
 const CTYPES=[{n:'관광객',hat:'#F2D35A'},{n:'해녀 삼춘',top:'#2B2B33',bot:'#2B2B33',hair:'#D8D4CC',hs:8,fit:0},{n:'마을 삼촌',hat:'#B9A27A'},{n:'학생'}];
@@ -167,7 +167,7 @@ let cloverT=20,windT=0,gmB={s:'',t:0,n:4},customers=[],spawnT=3,floats=[],toasts
 let tSel=0,cRow=0,op=null,hasSave=false;const HUDS={xp:0,lv:0,coin:0,coinT:null,coinAt:-9},BUMP={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2){const o=Object.assign(fresh(),s);if(o.hs===4)o.hs=1;if(o.fit===1)o.fit=0;return o}}catch(e){}return null};
-const me=()=>({skin:SKIN[S.skin],hair:HAIRC[S.hc],hs:S.hs,fit:S.fit,top:TOPS[S.top],pat:S.pat||0,bot:BOTS[S.bot],eye:S.eye||0,face:S.face||0});
+const me=()=>({skin:SKIN[S.skin],hair:HAIRC[S.hc],hs:S.hs===4?11:S.hs===9?10:S.hs,fit:S.fit,top:TOPS[S.top],pat:S.pat||0,bot:BOTS[S.bot],eye:S.eye||0,face:S.face||0});
 const bagN=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
 const region=(id=S.reg)=>RG.find(r=>r.id===id);
 function toast(s){toasts.push({s,t:3});if(toasts.length>3)toasts.shift()}
@@ -451,6 +451,10 @@ function hair3(h,o){const m=MD(o.hair),hs=o.hs;
  if(hs!==6&&hs!==7)add(h,G.sph(.3,16,10),m,hs===8?0:-.04,.22,.22,{s:[1.2,.42,.62],r:[-.55,0,hs===0||hs===2?.18:0]});
  if(hs===0)[-1,1].forEach(s=>add(h,G.sph(.1,10,8),m,s*.36,.06,.06,{s:[.6,1,1]}));
  if(hs===1){add(h,G.sph(.43,22,16),m,0,-.06,-.12,{s:[1.04,.95,.82]});[-1,1].forEach(s=>add(h,G.sph(.15,14,10),m,s*.37,-.14,-.02,{s:[.62,1.15,.9]}))}
+ /* 옆 양갈래·땋은 양갈래: 머리끝이 어깨보다 위·몸 뒤쪽에 있어 팔 동작과 구덕에 닿지 않아요 */
+ if(hs===10||hs===11){add(h,G.sph(.432,24,18),m,0,.0,-.07,{s:[1.04,.98,.9]});[-1,1].forEach(s=>add(h,G.sph(.12,12,10),m,s*.3,.12,.2,{s:[1,.5,.6]}));
+  if(hs===10)[-1,1].forEach(s=>{add(h,G.sph(.07,10,8),'#E4572E',s*.4,.1,-.12);const t=grp(h,s*.44,.08,-.12);t.rotation.z=s*-1.05;add(t,G.sph(.11,12,10),m,0,.09,0,{s:[.9,1.25,.9]});add(t,G.sph(.085,10,8),m,s*-.02,.22,0,{s:[.8,1.1,.8]});add(t,G.sph(.05,8,6),m,s*-.03,.31,0)});
+  else[-1,1].forEach(s=>{add(h,G.sph(.075,10,8),m,s*.34,-.04,-.16);for(let i=0;i<4;i++)add(h,G.sph(.066-i*.006,10,8),m,s*(.345+(i%2?.012:-.008)),-.11-i*.072,-.19-i*.008,{s:[1,.85,1]});add(h,G.sph(.032,8,6),'#E4572E',s*.35,-.4,-.22);add(h,G.cone(.04,.07,8),m,s*.35,-.45,-.22,{r:[PI,0,0]})})}
  /* 긴 생머리·웨이브: 머리카락은 등 뒤(몸통보다 뒤)와 어깨 바깥쪽으로만 내려와서 팔과 겹치지 않아요 */
  if(hs===4||hs===9){const wv=hs===9;add(h,G.sph(.435,24,18),m,0,-.02,-.08,{s:[1.04,1,.9]});add(h,G.sph(.3,16,12),m,0,-.2,-.24,{s:[1.1,.9,.6]});
   if(!wv){add(h,G.box(.36,.62,.1),m,0,-.42,-.31);add(h,G.sph(.18,14,10),m,0,-.73,-.31,{s:[1,.35,.55]})}
@@ -1076,9 +1080,9 @@ let titleActors=null;
 let TCAST=null;const CASTL=[
  {o:SAMCHUN,x:-7.1,z:2.5,ph:.7,b:'반갑수다!'},
  {o:{skin:'#EEC19A',hair:'#D8D4CC',hs:8,fit:0,top:'#3F4A60',bot:'#26262A'},x:-2.4,z:2.4,ph:1.4,b:'혼저 옵서~'},
- {o:{skin:'#F8D9C0',hair:'#5A3A24',hs:4,fit:2,top:'#E7C8C2',bot:'#F2F0EA',hat:'#F2D35A'},x:-5.9,z:1.5,ph:2.1},
+ {o:{skin:'#F8D9C0',hair:'#5A3A24',hs:10,fit:2,top:'#E7C8C2',bot:'#F2F0EA',hat:'#F2D35A'},x:-5.9,z:1.5,ph:2.1},
  {o:{skin:'#D9A06E',hair:'#2E211A',hs:7,fit:0,top:'#A8B591',bot:'#2C3D5A'},x:-3.3,z:1.4,ph:2.8},
- {o:{skin:'#EEC19A',hair:'#8A5A30',hs:9,fit:0,top:'#8FA6BA',bot:'#8FA9C7'},x:-.9,z:1.5,ph:3.5}];
+ {o:{skin:'#EEC19A',hair:'#8A5A30',hs:11,fit:0,top:'#8FA6BA',bot:'#8FA9C7'},x:-.9,z:1.5,ph:3.5}];
 function titleCast(){if(!TCAST){TCAST={g:grp(world.g),L:[]};CASTL.forEach(q=>{const ch=makeChar(q.o);ch.root.position.set(q.x,0,q.z);ch.root.rotation.y=Math.atan2(-4.5-q.x,11.8-q.z);TCAST.g.add(ch.root);TCAST.L.push({ch,q})})}
  if(TCAST.g.parent!==world.g)world.g.add(TCAST.g);TCAST.g.visible=true}
 function animCast(dt){if(!TCAST)return;const t0=time;TCAST.L.forEach(({ch,q})=>{time=t0+q.ph;animChar(ch,dt,0,Math.sin(t0*.9+q.ph)>-.35?'wave':null);time=t0});time=t0}
