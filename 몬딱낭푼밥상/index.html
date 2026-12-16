@@ -1338,9 +1338,9 @@ function drawHUD(r){
  for(let i=0;i<Math.max(4,types.length);i++){const x=130+i*60,y=H-75,id=types[i];
   if(id){c.save();scaleAt(x+26,y+26,bump(time-(BUMP[id]||-9),.16));rr(x,y,52,52,14,vg(y,52,'#FFFFFF','#F2EAD8'),'#C9B48A',3);ing(id,x+26,y+26,1.1);ci(x+46,y+8,10,O,null);T(String(S.bag[id]),x+46,y+9,13,CR,'center');c.restore()}
   else{c.setLineDash([6,5]);rr(x,y,52,52,14,'rgba(243,234,208,.8)','#B8A27A',3);c.setLineDash([])}}
- if(r.t==='home'){const md=menuDishes(),h=56+Math.max(1,md.length)*34;panel(W-236,96,220,h,22);T('진열대',W-126,124,20,O,'center');
-  if(!md.length)T('아직 없음',W-126,160,17,'#8C6A4A','center');
-  md.forEach((d,i)=>{dish(d,W-206,160+i*34,.6);T(d,W-184,161+i*34,17,'#4A3423');T(`x${S.stock[d]||0}`,W-32,161+i*34,17,(S.stock[d]||0)?'#2F7D32':'#B5503A','right')})}
+ if(r.t==='home'){const all=menuDishes(),inS=all.filter(d=>S.stock[d]>0),md=inS.slice(0,10),more=inS.length-md.length,h=56+Math.max(1,md.length)*32+(more>0?26:0);panel(W-236,96,220,h,22);T('진열대',W-126,124,20,O,'center');
+  if(!md.length)T(all.length?'진열된 음식 없음':'아직 없음',W-126,160,17,'#8C6A4A','center');
+  md.forEach((d,i)=>{dish(d,W-206,158+i*32,.55);T(d,W-184,159+i*32,d.length>5?15:17,'#4A3423');T(`x${S.stock[d]}`,W-32,159+i*32,17,'#2F7D32','right')});if(more>0)T(`그 밖에 ${more}가지 더`,W-126,150+md.length*32+12,14,'#8C6A4A','center')}
  keyGuide([[['←','→','↑','↓'],running?'달리는 중!':'이동 (두 번: 달리기)'],[['휠'],'확대·축소'],[['Space'],'하기'],[['B'],'구덕'],[['E'],'먹기'],[['Tab'],'지도'],[['Esc'],'메뉴']],W-16,H-40,'right');
  { const za=(performance.now()-zoomAt)/1000;if(za<1.2){const al=Math.min(1,(1.2-za)*3);c.globalAlpha=al;pill(`확대 ${Math.round(100/camZ)}%`,W/2,H-130,18,'rgba(40,30,20,.8)','#FFFFFF','center');c.globalAlpha=1}}
 }
