@@ -89,7 +89,11 @@ const ING={
 '표고버섯':{k:'s',lv:3,p:10,d:'숲속 참나무 둥치에서 자라는 향긋한 버섯.'},
 '뿔소라':{k:'s',lv:3,p:12,d:'껍데기에 뿔이 돋은 소라.'},
 '딱새우':{k:'s',lv:4,p:14,d:'껍질이 단단한 제주 새우.'},
-'한치':{k:'s',lv:4,p:14,d:'다리가 짧은 오징어 친구. 여름 밤바다에서 잡는다.'}
+'한치':{k:'s',lv:4,p:14,d:'다리가 짧은 오징어 친구. 여름 밤바다에서 잡는다.'},
+'자리돔':{k:'c',lv:3,b:8,d:'손바닥만 한 작은 물고기. 오일장에서 산다. 뼈째 물회로 먹는다.'},
+'멜':{k:'c',lv:2,b:6,d:'멸치를 제주말로 멜이라고 한다. 오일장에서 산다.'},
+'차조':{k:'c',lv:2,b:6,d:'찰기가 있는 노란 조. 오메기떡의 재료. 오일장에서 산다.'},
+'팥':{k:'c',lv:2,b:5,d:'붉은 콩. 떡고물로 쓴다. 오일장에서 산다.'},
 };
 const VERB={'메밀':'베기','무':'뽑기','감저':'캐기','늙은호박':'따기','미역':'따기','고사리':'꺾기','표고버섯':'따기'};
 /* 요리: s=유래·이야기, h=건강·알고 먹으면 좋은 점, st=요리 순서(미니게임), hid=조합이 숨겨진 히든 메뉴 (내용은 확인 중인 초안) */
@@ -110,7 +114,10 @@ const RC=[
 {id:'성게비빔밥',lv:2,hid:true,ing:['성게','쌀'],p:34,st:['fire','stir','plate'],s:'고소한 성게알을 따뜻한 밥 위에 듬뿍 올려 쓱쓱 비벼 먹는 밥.',h:'성게알은 단백질과 비타민 A가 들어 있고, 바다 향이 진하게 나요.'},
 {id:'표고버섯밥',lv:3,hid:true,ing:['표고버섯','쌀'],p:40,st:['chop','fire','plate'],s:'향긋한 표고버섯을 넣고 지은 솥밥. 밥 짓는 냄새만으로도 배가 고파진다.',h:'표고버섯은 식이섬유와 비타민 D가 들어 있는 식재료로 알려져 있어요.'},
 {id:'한치물회',lv:4,hid:true,ing:['한치','무'],p:55,st:['chop','stir','plate'],s:'여름 밤바다에서 잡은 한치를 썰어 된장 풀어 시원하게 말아 먹는 물회.',h:'한치는 지방이 적고 단백질이 많아요. 차가운 물회는 더위를 잊게 해 줘요.'},
-{id:'해물뚝배기',lv:4,hid:true,ing:['뿔소라','전복','딱새우'],p:75,st:['chop','fire','stir'],s:'뿔소라, 전복, 딱새우를 아낌없이 넣고 된장 국물에 보글보글 끓인 뚝배기.',h:'여러 해산물에서 우러난 감칠맛이 일품! 단백질과 미네랄이 풍부해요.'}
+{id:'해물뚝배기',lv:4,hid:true,ing:['뿔소라','전복','딱새우'],p:75,st:['chop','fire','stir'],s:'뿔소라, 전복, 딱새우를 아낌없이 넣고 된장 국물에 보글보글 끓인 뚝배기.',h:'여러 해산물에서 우러난 감칠맛이 일품! 단백질과 미네랄이 풍부해요.'},
+{id:'자리물회',lv:3,ing:['자리돔','무'],p:50,st:['chop','stir','plate'],s:'작은 자리돔을 뼈째 썰어 된장 푼 찬물에 말아 먹는 제주 여름 물회.',h:'자리돔은 뼈째 먹어서 칼슘을 함께 먹을 수 있어요. 차가운 된장 국물이 입맛을 살려 줘요.'},
+{id:'멜국',lv:2,ing:['멜','무'],p:28,st:['chop','fire','stir'],s:'큰 멸치(멜)를 넣고 맑게 끓인 국. 봄 멸치 철에 즐겨 먹었다.',h:'멸치는 칼슘과 단백질이 풍부한 생선이에요. 국물이 시원하고 담백해요.'},
+{id:'오메기떡',lv:2,ing:['차조','팥'],p:30,st:['knead','fire','roll'],s:'차조 가루로 반죽해 동글게 빚고 팥고물을 묻힌 제주 떡.',h:'차조는 식이섬유와 무기질이 들어 있는 곡식이에요. 팥은 단백질과 식이섬유가 풍부해요.'},
 ];
 const RG=[
 {id:'home',n:'할망 집',lv:1,t:'home',px:500,py:430,ex:{l:'rock',r:'field'},b:[-16.6,16.6,-3.4,6.6]},
@@ -152,7 +159,7 @@ const TOOLS={
 };
 const TOOLN=Object.keys(TOOLS);
 
-function fresh(){return{v:2,name:'손주',skin:0,hs:0,hc:0,fit:0,top:0,bot:0,lv:1,xp:0,coin:20,bag:{},cap:8,stock:{},made:{},seen:{},served:0,reg:'home',tools:{},clean:0,pat:0,story:0,sp:null,lucky:0,deco:{},up:{},sales:null,hist:[],allC:0,allN:0,ate:{}}}
+function fresh(){return{v:2,name:'손주',skin:0,hs:0,hc:0,fit:0,top:0,bot:0,lv:1,xp:0,coin:20,bag:{},cap:8,stock:{},made:{},seen:{},served:0,reg:'home',tools:{},clean:0,pat:0,story:0,sp:null,lucky:0,deco:{},up:{},sales:null,hist:[],allC:0,allN:0,ate:{},dial:{},dexr:0}}
 let S=fresh(),mode='title',ov=null,time=0,trans=null;
 const P={x:0,z:2,vx:0,vz:0,ry:0,act:null,dust:0};
 let cloverT=20,windT=0,gmB={s:'',t:0,n:4},customers=[],spawnT=3,floats=[],toasts=[],lvQ=[],fly=[],world=null;
@@ -188,13 +195,18 @@ const IC={
 '표고버섯':()=>{tube(-4,0,8,14,'#EADBC0',1.5);c.beginPath();c.ellipse(0,0,15,10,0,PI,0);c.closePath();paint(vg(-10,10,'#9A6A42','#6A4224'),O,2);ln([[-6,-5],[-2,-3]],'#EADBC0',2);ln([[4,-6],[7,-3]],'#EADBC0',2)},
 '뿔소라':()=>{poly([[-12,8],[0,-14],[12,8]],hg(-12,24,'#B39A7A'),O,2);[[-6,-2],[6,-2],[0,-8]].forEach(p=>poly([[p[0]-3,p[1]],[p[0],p[1]-6],[p[0]+3,p[1]]],'#9A8262',O,1.5));ball(0,9,12,'#E8D2B8',1.5,4)},
 '딱새우':()=>{c.beginPath();c.arc(0,2,11,PI*0.8,PI*2.1);c.lineWidth=8;c.strokeStyle=O;c.stroke();c.lineWidth=5;c.strokeStyle='#E0503A';c.stroke();ln([[-9,-4],[-16,-14]],O,1.5);ln([[-7,-6],[-10,-16]],O,1.5)},
-'한치':()=>{poly([[0,-16],[9,2],[-9,2]],hg(-9,18,'#F2E6E0'),O,2);[-6,-2,2,6].forEach(x=>ln([[x,2],[x*1.4,15]],'#F2E6E0',3));ci(-3,-2,1.6,'#3B2A20',null);ci(3,-2,1.6,'#3B2A20',null)}
+'한치':()=>{poly([[0,-16],[9,2],[-9,2]],hg(-9,18,'#F2E6E0'),O,2);[-6,-2,2,6].forEach(x=>ln([[x,2],[x*1.4,15]],'#F2E6E0',3));ci(-3,-2,1.6,'#3B2A20',null);ci(3,-2,1.6,'#3B2A20',null)},
+'자리돔':()=>{poly([[9,0],[17,-7],[17,7]],'#4E5E7A',O,2);ball(-2,0,11,'#5E6E8A',2,9);ci(-8,-2,2,'#F4E8C8',null);ci(-8,-2,1,'#1E1E1E',null)},
+'멜':()=>{[[-4,-7],[3,0],[-2,8]].forEach((p,i)=>{c.save();c.translate(p[0],p[1]);c.rotate(-.2+i*.15);el(0,0,12,3.4,'#B9C6D2',O,1.5);poly([[11,0],[16,-4],[16,4]],'#9AA8B6',null);ci(-8,-.5,1.2,'#1E1E1E',null);c.restore()})},
+'차조':()=>{ln([[0,16],[2,-2]],'#8A7A3A',3);c.save();c.translate(3,-6);c.rotate(.25);el(0,0,7,13,'#E8C84A',O,2);for(let i=-2;i<=2;i++)ci(i*2.2,i*3,1.6,'#C9A22A',null);c.restore();ln([[1,6],[-8,0]],'#6B8E3A',2.5)},
+'팥':()=>{rr(-14,-4,28,18,8,hg(-14,28,'#E8D8B8'),O,2);[[-7,0],[0,-2],[7,0],[-4,6],[4,6],[0,3]].forEach(p=>el(p[0],p[1],3.4,2.6,'#8A2A2A','#5A1A1A',1))},
 };
 function ing(id,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);(IC[id]||(()=>ci(0,0,10,'#ccc')))();c.restore()}
-const SOUP={'보말칼국수':['#9AA56A','#E8DDB8'],'귤화채':['#FFE2B0','#F28C28'],'우무냉국':['#E8F0EA','#B8CCC0'],'고기국수':['#F2E6CE','#C98F6A'],'한치물회':['#E07A50','#F2EEE8'],'해물뚝배기':['#B0603A','#E8875A'],'몸국':['#6E6A3A','#3E4A22'],'성게미역국':['#8A9A52','#F2A33A'],'고사리육개장':['#A24A2A','#6B3A1E'],'전복죽':['#E8E2C4','#7FA08A'],'옥돔국':['#F2EADA','#E77A6E'],'갈치국':['#F0E6C8','#C9CED6']};
+const SOUP={'자리물회':['#C98A5A','#F2EEE8'],'멜국':['#EEF0E4','#B9C6A2'],'보말칼국수':['#9AA56A','#E8DDB8'],'귤화채':['#FFE2B0','#F28C28'],'우무냉국':['#E8F0EA','#B8CCC0'],'고기국수':['#F2E6CE','#C98F6A'],'한치물회':['#E07A50','#F2EEE8'],'해물뚝배기':['#B0603A','#E8875A'],'몸국':['#6E6A3A','#3E4A22'],'성게미역국':['#8A9A52','#F2A33A'],'고사리육개장':['#A24A2A','#6B3A1E'],'전복죽':['#E8E2C4','#7FA08A'],'옥돔국':['#F2EADA','#E77A6E'],'갈치국':['#F0E6C8','#C9CED6']};
 function dish(id,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);
  if(id==='빙떡'){ball(0,9,26,'#FFFFFF',2,8);rr(-20,-8,40,15,7,vg(-8,15,'#F4E2BA','#D9B880'),'#A8843E',2);ln([[-8,-6],[-8,5]],'#C9A86E',2);ln([[4,-6],[4,5]],'#C9A86E',2);ball(16,-1,4,'#F4F1E6',1.5)}
  else if(id==='감저범벅'){ball(0,9,26,'#FFFFFF',2,8);[[-10,0,'#A0446A'],[2,-4,'#C9B48A'],[12,1,'#8A5A6A'],[-2,4,'#D8C9A8'],[8,6,'#A0446A']].forEach(p=>ball(p[0],p[1],7,p[2],1.5))}
+ else if(id==='오메기떡'){el(0,8,26,8,'#E8DCC0',O,2);[[-12,0],[0,-4],[12,0],[-6,-12],[6,-12]].forEach(p=>{ball(p[0],p[1],7.5,'#4E6A3A',1.5,6);[0,1,2].forEach(j=>ci(p[0]-3+j*3,p[1]-2+(j%2)*3,1.4,'#7A2A2A',null))})}
  else if(id==='돔베고기'){rr(-26,-6,52,22,5,vg(-6,22,'#C9925A','#9A6A3A'),'#6B4A2A',2);[-15,-5,5,15].forEach((x,i)=>{rr(x-5,-12+i%2,10,16,2,'#F4E2D6','#B5705A',1.2);rr(x-5,-12+i%2,10,4,1.5,'#FFF8F0',null)});ln([[-22,13],[22,13]],'rgba(255,255,255,.25)',2)}
  else if(id==='성게비빔밥'||id==='표고버섯밥'){c.beginPath();c.moveTo(-22,-2);c.bezierCurveTo(-20,18,20,18,22,-2);c.closePath();paint(hg(-22,44,id==='성게비빔밥'?'#3E4A5A':'#5A3A2A'),O,2);el(0,-4,21,9,'#FBF7EE',O,1.5);if(id==='성게비빔밥')[[-8,-6],[0,-8],[8,-5],[-2,-3]].forEach(p=>el(p[0],p[1],5,3,'#F2A33A','#C97A1E'));else[[-8,-6],[3,-8],[9,-4]].forEach(p=>{el(p[0],p[1],5.5,3.5,'#7A4A2A','#4A2A1A');el(p[0],p[1]-1,2.5,1.2,'#B07A50',null)});ln([[-4,-11],[2,-10]],'#3E8A3A',2)}
  else{const sp=SOUP[id]||['#dddddd','#999999'];c.beginPath();c.moveTo(-24,-2);c.bezierCurveTo(-22,18,22,18,24,-2);c.closePath();paint(hg(-24,48,'#FFFFFF'),O,2);ln([[-21,6],[21,6]],'#5E86B5',3);el(0,-2,24,7,vg(-9,14,lt(sp[0],.2),sp[0]),O,2);[[-9,-3],[4,-1],[11,-4],[-2,-5]].forEach(p=>el(p[0],p[1],4,2,sp[1],null));if(id==='갈치국')el(-6,-1,4,2.5,'#E0952E',null)}
@@ -796,7 +808,7 @@ function menuDishes(){return RC.filter(r=>S.made[r.id]).map(r=>r.id)}
 function updateCustomers(dt){
  spawnT-=dt;const free=world.seats.filter(s=>!customers.some(q=>q.seat===s));
  if(spawnT<=0&&free.length&&menuDishes().length){const ty=pick(CTYPES),o={skin:pick(SKIN),hair:ty.hair||pick(HAIRC),hs:ty.hs!==undefined?ty.hs:pick(HS_OPT),fit:ty.fit!==undefined?ty.fit:pick(FIT_OPT),top:ty.top||pick(TOPS),pat:ty.top?0:Math.floor(Math.random()*4),bot:ty.bot||pick(BOTS),hat:ty.hat};
-  const ch=makeChar(o);world.g.add(ch.root);const pt=45+popul()*3;customers.push({ch,seat:pick(free),n:ty.n,d:pick(menuDishes()),x:17.6,z:2.6,st:'in',pat:pt,max:pt});spawnT=(7+Math.random()*6)*(S.up&&S.up.sign?.7:1)}
+  const ch=makeChar(o);world.g.add(ch.root);const pt=45+popul()*3;const md=menuDishes(),ms=md.filter(seaDish);customers.push({ch,seat:pick(free),n:ty.n,d:ms.length&&Math.random()<.45?pick(ms):pick(md),x:17.6,z:2.6,st:'in',pat:pt,max:pt});spawnT=(7+Math.random()*6)*(S.up&&S.up.sign?.7:1)}
  for(const q of customers){const sx=q.seat.x,sz=q.seat.z-.85,tx=q.st==='out'?18.2:sx,tz=q.st==='out'?2.6:sz,dx=tx-q.x,dz=tz-q.z,dd=Math.hypot(dx,dz);let spd=0,pose=null;
   if(q.st!=='sit'){if(dd>.05){const v=Math.min(dd,2.2*dt);q.x+=dx/dd*v;q.z+=dz/dd*v;if(dd>.8)pushOut(q,.22,world);spd=2.2;q.ch.root.rotation.y=Math.atan2(dx,dz)}else if(q.st==='in'){q.st='sit'}else q.gone=true}
   else{q.pat-=dt;pose='sit';q.ch.root.rotation.y+=(0-q.ch.root.rotation.y)*.15;if(q.pat<=0){q.st='out';float3(q.x,2.4,q.z,'기다리다 갔어요…','#B5503A')}}
@@ -804,7 +816,7 @@ function updateCustomers(dt){
  customers=customers.filter(q=>{if(q.gone)world.g.remove(q.ch.root);return!q.gone});
 }
 function serve(q){if(!(S.stock[q.d]>0)){toast(`${josa(q.d,'이','가')} 없어요. 낭푼에서 만들어 와요!`);return}
- const r=RC.find(x=>x.id===q.d),tip=Math.random()<popul()*.05?5+Math.floor(popul()*1.5):0;S.stock[q.d]--;S.coin+=r.p+tip;S.served++;recordSale(q.d,r.p+tip);addXP(4);float3(q.x,2.6,q.z,`+${r.p}원 고맙수다!`+(tip?` (팁 +${tip})`:''),'#C2410C');q.st='out';save()}
+ const r0=RC.find(x=>x.id===q.d),r={p:seaDish(q.d)?Math.round(r0.p*1.3):r0.p},tip=Math.random()<popul()*.05?5+Math.floor(popul()*1.5):0;S.stock[q.d]--;S.coin+=r.p+tip;S.served++;recordSale(q.d,r.p+tip);addXP(4);float3(q.x,2.6,q.z,`+${r.p}원 고맙수다!`+(tip?` (팁 +${tip})`:''),'#C2410C');q.st='out';save()}
 
 /* ===== 먹기: 감귤·한라봉이나 만든 요리를 직접 먹어요 (E) ===== */
 const EATS={'감귤':{t:'새콤달콤! 비타민 충전~',b:['상큼해요',1.15,45]},'한라봉':{t:'와, 꿀처럼 달다!',b:['달콤해요',1.2,60]}};
@@ -832,7 +844,8 @@ const DECO=[
 {id:'lights',n:'줄전구',p:70,d:'해가 지면 반짝이는 노란 줄전구. 밤 장사도 문제없어요.',mk:g=>{[3.6,10.6].forEach(x=>add(g,G.cyl(.05,.05,2.6),'#6B4A2A',x,1.3,-1.8));for(let i=0;i<=14;i++){const x=3.6+i*.5,y=2.45-Math.sin(i/14*PI)*.5;add(g,G.sph(.06,8,6),SM({color:'#FFE79A',emissive:'#FFC94A',emissiveIntensity:.9}),x,y,-1.8,{cs:false})}}},
 {id:'board',n:'오늘의 메뉴 칠판',p:50,d:'길가에 세워 두는 메뉴 칠판. 지나가던 손님 눈길을 끌어요.',mk:g=>{const b=grp(g,13.2,0,.9);b.rotation.y=-.6;add(b,G.box(.7,.95,.06),'#2F4A3A',0,.85,.06,{r:[-.18,0,0]});add(b,G.box(.78,1.03,.04),'#8A5A34',0,.85,.02,{r:[-.18,0,0]});add(b,G.box(.06,1,.06),'#6B4A2A',0,.5,-.3,{r:[.3,0,0]})}},
 {id:'harubang',n:'꼬마 돌하르방',p:90,d:'입구를 지키는 꼬마 돌하르방. 행운이 찾아온대요.',mk:g=>{const h=grp(g,13.6,0,3.9);h.scale.setScalar(.55);harubang(h,0,0)}},
-{id:'jars',n:'옹기 장독대',p:110,d:'된장·간장을 담은 옹기들. 맛집 분위기 완성!',mk:g=>{[[11.4,-3.3,.8],[11.9,-3,.65],[11,-2.9,.6]].forEach(j=>jar(g,j[0],j[1],j[2]))}}
+{id:'jars',n:'옹기 장독대',p:110,d:'된장·간장을 담은 옹기들. 맛집 분위기 완성!',mk:g=>{[[11.4,-3.3,.8],[11.9,-3,.65],[11,-2.9,.6]].forEach(j=>jar(g,j[0],j[1],j[2]))}},
+{id:'golden',n:'황금 낭푼',p:0,secret:true,d:'큐카드 도감을 완성하면 받는 특별한 낭푼.',mk:g=>{add(g,G.cyl(.5,.5,.9),'#7A5234',-12.6,.45,-1.4);add(g,G.cyl(.55,.3,.3),SM({color:'#F2C14E',metalness:.8,roughness:.3}),-12.6,1.05,-1.4)}}
 ];
 const UPS=[{id:'seat1',n:'자리 하나 더',p:80,d:'손님 자리를 하나 늘려요. (3 → 4자리)'},{id:'seat2',n:'자리 또 하나 더',p:160,d:'손님 자리를 하나 더 늘려요. (4 → 5자리)',need:'seat1'},{id:'pot',n:'할망 가마솥',p:150,d:'한 번 요리할 때 1인분씩 더 만들어져요.'},{id:'sign',n:'반짝 간판',p:220,d:'소문이 퍼져 손님이 더 자주 와요.',need:'seat1'}];
 const XSEATS=[{x:10.6,z:-.4},{x:3.4,z:-.4}];
@@ -844,7 +857,7 @@ function recordSale(id,c){const s=salesDay();s.c+=c;s.n++;s.by[id]=(s.by[id]||0)
 function shopApply(w){if(!w||!w.deco)return;for(const k in w.deco)w.deco[k].visible=!!(S.deco&&S.deco[k]);const up=S.up||{};
  w.xseats.forEach((x,i)=>{const on=!!up['seat'+(i+1)];x.g.visible=on;if(on&&!x.on){x.on=true;w.seats.push(x.s);colBox(w,x.s.x-.7,x.s.x+.7,x.s.z-.6,x.s.z+.6)}})}
 function updShop(o){if(hit('Escape')){ov=null;return}if(hit('Tab')||hit('KeyQ')){o.tab=(o.tab+1)%3;o.sel=0}
- const L=o.tab===1?DECO:o.tab===2?UPS:null;if(!L)return;
+ const L=o.tab===1?DECO.filter(d=>!d.secret):o.tab===2?UPS:null;if(!L)return;
  if(hit('ArrowDown'))o.sel=Math.min(L.length-1,o.sel+1);if(hit('ArrowUp'))o.sel=Math.max(0,o.sel-1);
  if(OK()){const it=L[o.sel],own=o.tab===1?S.deco[it.id]:S.up[it.id];if(own){toast('이미 있어요!');return}if(it.need&&!S.up[it.need]){toast('먼저 앞 단계를 열어야 해요.');return}if(S.coin<it.p){toast(`돈이 ${it.p-S.coin}원 모자라요.`);return}
   S.coin-=it.p;if(o.tab===1)S.deco[it.id]=1;else S.up[it.id]=1;shopApply(WORLDS.home);addXP(5);float3(P.x,2.6,P.z,`${it.n} 설치 완료!`,'#2F7D32');save()}}
@@ -859,11 +872,53 @@ function drawShop(o){dim(.6);panel(60,60,1160,600,32);['매출 장부','가게 �
   rr(820,150,370,482,20,'#FFFFFF',BR,3);T('날짜별 매출',840,182,18,O);const H=(S.hist||[]).concat([{d:s.d,c:s.c,n:s.n}]),mx=Math.max(30,...H.map(h=>h.c));
   ln([[850,590],[1170,590]],'#C9B48A',2);H.forEach((h,i)=>{const bw=36,x=860+i*44,hh=330*h.c/mx,last=i===H.length-1;rr(x,590-hh,bw,hh,6,last?'#E2711D':'#F2C27A',null);T(String(h.c),x+bw/2,580-hh,13,O,'center');T(h.d,x+bw/2,610,12,'#8C6A4A','center')});
   T('손님에게 요리를 내주면 여기에 기록돼요.',640,646,14,'#8C6A4A','center')}
- else{const L=o.tab===1?DECO:UPS;L.forEach((it,i)=>{const y=150+i*64,on=i===o.sel,own=o.tab===1?S.deco[it.id]:S.up[it.id],lock=it.need&&!S.up[it.need];rr(90,y,560,56,16,own?'#EEF6E6':on?'#FBE3B8':'#FFFFFF',on?'#E2711D':BR,on?4:2);T((own?'✓ ':'')+it.n,114,y+29,20,lock?'#A89A86':O);T(own?'설치됨':`${it.p}원`,626,y+29,18,own?'#2F7D32':S.coin>=it.p?'#C2410C':'#A89A86','right')});
+ else{const L=o.tab===1?DECO.filter(d=>!d.secret):UPS;L.forEach((it,i)=>{const y=150+i*64,on=i===o.sel,own=o.tab===1?S.deco[it.id]:S.up[it.id],lock=it.need&&!S.up[it.need];rr(90,y,560,56,16,own?'#EEF6E6':on?'#FBE3B8':'#FFFFFF',on?'#E2711D':BR,on?4:2);T((own?'✓ ':'')+it.n,114,y+29,20,lock?'#A89A86':O);T(own?'설치됨':`${it.p}원`,626,y+29,18,own?'#2F7D32':S.coin>=it.p?'#C2410C':'#A89A86','right')});
   const it=L[o.sel];if(it){rr(680,150,510,440,20,'#FFF4DE',BR,3);T(it.n,935,200,30,O,'center');wrapT(it.d,710,250,450,19,30,'#4A3423');
    T(o.tab===1?'꾸밀수록 인기도가 올라서 손님이 더 오래 기다려 주고, 가끔 팁도 줘요!':'가게를 키우면 손님을 더 많이 받을 수 있어요.',935,400,15,'#2F7D32','center');
    const own=o.tab===1?S.deco[it.id]:S.up[it.id];pill(own?'이미 있어요':it.need&&!S.up[it.need]?'앞 단계를 먼저 열어요':S.coin>=it.p?`Enter 사기 (${it.p}원)`:`${it.p-S.coin}원 모자라요`,935,520,20,own?'#5FA052':'#E2711D',CR,'center')}}
  keyGuide([[['Tab'],'다음 장'],[['↑','↓'],'고르기'],[['Enter'],'사기'],[['Esc'],'닫기']],640,690,'center')}
+/* ===== 12차: 설문 리포트 반영 (방언 뜻풀이 · 큐카드 더 보기 · 도감 보상 · 설정 · 제철) — 내용은 확인 중인 초안 ===== */
+const DIAL=[['몬딱','모두, 전부'],['낭푼','양푼. 넓고 큰 그릇'],['혼저 옵서예','어서 오세요'],['혼저옵서예','어서 오세요'],['할망','할머니'],['하르방','할아버지'],['삼춘','이웃 어른을 정답게 부르는 말'],['정지','부엌'],['구덕','대나무로 엮은 바구니'],['감저','고구마'],['돔베','도마'],['하영','많이'],['맨도롱','따뜻한'],['놀멍 쉬멍','놀면서 쉬면서'],['이디','여기'],['물질','해녀가 바다에 들어가 해산물을 따는 일'],['테왁','해녀가 물에 띄우는 둥근 부표'],['오름','작은 화산(산봉우리)'],['정낭','대문 대신 걸쳐 두는 나무 막대'],['수다','~습니다 (고맙수다 = 고맙습니다)'],['우리 손주','우리 손자·손녀'],['몸','모자반(바다풀)'],['멜','멸치'],['이녁','당신, 자기']];
+const DIALU=[];DIAL.forEach(d=>{if(!DIALU.some(x=>x[1]===d[1]))DIALU.push(d)});
+function dialIn(s){if(!s)return[];const out=[];for(const d of DIAL){if(s.includes(d[0])&&!out.some(x=>x[1]===d[1]))out.push(d)}return out.slice(0,3)}
+function dialSee(s){const L=dialIn(s);S.dial=S.dial||{};let n=0;L.forEach(d=>{if(!S.dial[d[1]]){S.dial[d[1]]=1;n++}});return L}
+let OPT={brief:false,easy:false};try{Object.assign(OPT,JSON.parse(localStorage.getItem('mondak-nangpun-opt')||'{}'))}catch(e){}
+function saveOpt(){try{localStorage.setItem('mondak-nangpun-opt',JSON.stringify(OPT))}catch(e){}}
+/* 큐카드 '더 보기' 이야기와 제철 (초안) */
+const MORE={
+'빙떡':['빙빙 말아서 빙떡, 또는 떡을 부치는 모양에서 이름이 왔다는 이야기가 전해져요. 메밀 반죽은 아주 얇게 부치고, 무채는 데쳐서 참기름·깨로 무쳐 넣어요. 짭짤한 음식 옆에 곁들이면 담백함이 살아나요.','메밀 수확철(가을)'],
+'감저범벅':['범벅은 곡식 가루에 채소나 열매를 넣어 되직하게 찐 음식이에요. 제주에선 고구마를 감저라고 불러요. 쌀이 귀한 섬에서 고구마와 메밀은 든든한 주식 노릇을 했대요.','고구마철(가을)'],
+'몸국':['큰일(잔치·장례)이 있으면 돼지를 잡고, 고기 삶은 국물에 몸을 넣어 온 마을이 나눠 먹었어요. 그래서 몸국에는 나눔의 이야기가 담겨 있어요.','모자반철(겨울~봄)'],
+'성게미역국':['해녀가 물질로 딴 성게알을 듬뿍 넣어 끓여요. 성게 철에는 바닷가 마을 식당에서 쉽게 만날 수 있어요.','성게철(초여름)'],
+'고사리육개장':['소고기 대신 돼지고기, 고사리를 잘게 찢어 넣고 메밀가루로 걸쭉하게 해요. 봄비 뒤 오름에서 고사리를 꺾는 "고사리 장마"라는 말도 있어요.','고사리철(봄)'],
+'전복죽':['전복 내장을 함께 넣으면 고소한 맛과 초록빛이 나요. 제주 바닷가 식당의 대표 아침 메뉴로 사랑받아요.','사계절(양식 전복)'],
+'옥돔국':['옥돔은 예로부터 귀한 생선이라 제사상과 손님상에 올렸어요. 맑게 끓여야 옥돔 특유의 단맛이 살아나요.','가을~겨울'],
+'갈치국':['싱싱한 갈치라야 비린내 없이 맑은 국이 된대요. 그래서 갈치가 잘 잡히는 제주에서 즐기는 음식이에요.','가을'],
+'보말칼국수':['보말을 삶아 일일이 살을 발라내야 해서 손이 많이 가요. 그 정성 덕분에 진하고 구수한 국물이 나와요.','사계절'],
+'귤화채':['게임 속 할망표 디저트예요. 감귤과 한라봉은 껍질째 향을 내면 더 상큼해요.','겨울(12~2월)'],
+'우무냉국':['우뭇가사리를 끓였다 식히면 묵처럼 굳어 우무가 돼요. 여름 바닷가 마을의 시원한 별미예요.','여름'],
+'돔베고기':['돔베는 제주말로 도마예요. 삶은 고기를 도마째 내와 그 자리에서 썰어 먹어 붙은 이름이에요.','사계절'],
+'고기국수':['잔치 때 삶은 돼지고기와 국수를 함께 내던 상차림에서 이어졌다는 이야기가 있어요. 지금은 제주 대표 국수가 되었어요.','사계절'],
+'성게비빔밥':['성게알은 철에 따라 맛 차이가 커요. 제철 성게를 밥에 올리면 바다 향이 가득해요.','초여름'],
+'표고버섯밥':['제주 숲의 표고버섯은 향이 진하기로 이름났어요. 밥물에 버섯 우린 물을 쓰면 향이 더 좋아요.','봄·가을'],
+'한치물회':['"한치가 쌀밥이면 오징어는 보리밥"이라는 말이 있을 만큼 한치를 귀하게 여겼어요. 여름 밤바다를 밝히는 한치잡이 배 불빛도 볼거리예요.','여름(6~8월)'],
+'해물뚝배기':['된장을 푼 국물에 제철 해산물을 아낌없이 넣어 끓여요. 바닷가 식당마다 들어가는 해산물이 조금씩 달라요.','사계절'],
+'자리물회':['자리돔은 손바닥만 한 작은 물고기예요. 뼈째 썰어 된장 물회로 먹는 것이 제주식이에요.','초여름(5~7월)'],
+'멜국':['멜은 제주말로 멸치예요. 큰 멸치를 배추와 함께 맑게 끓여 시원하게 먹어요. 게임에선 무로 대신했어요.','봄'],
+'오메기떡':['오메기는 차조로 만든 떡이에요. 쌀이 귀하던 제주에서 차조는 소중한 곡식이었어요. 팥고물을 묻혀 먹어요.','가을(차조 수확철)']
+};
+/* 제철: 실제 달 기준. 해당 재료는 오일장에서 더 비싸게 팔리고, 해당 요리는 손님이 더 자주 찾고 값도 더 쳐줘요 */
+function season(){const m=new Date().getMonth()+1;
+ if(m===12||m<=2)return{n:'겨울 감귤 철',ing:['감귤','한라봉'],dish:['귤화채','몸국','옥돔국']};
+ if(m<=5)return{n:'봄 고사리 철',ing:['고사리','표고버섯'],dish:['고사리육개장','멜국','표고버섯밥']};
+ if(m<=8)return{n:'여름 바다 철',ing:['한치','우뭇가사리'],dish:['한치물회','우무냉국','자리물회','성게미역국']};
+ return{n:'가을 풍년 철',ing:['감저','늙은호박'],dish:['갈치국','감저범벅','빙떡','오메기떡']}}
+function seaIng(k){return season().ing.includes(k)}
+function seaDish(k){return season().dish.includes(k)}
+/* 도감 완성 보상 */
+const DEXR=[[4,30,'큐카드 4장 모음!'],[8,60,'큐카드 8장 모음!'],[12,100,'큐카드 12장 모음!'],[16,150,'큐카드 16장 모음!'],[20,250,'큐카드 도감 완성!']];
+function dexReward(){const n=RC.filter(r=>S.made[r.id]).length;S.dexr=S.dexr||0;const got=[];while(S.dexr<DEXR.length&&n>=DEXR[S.dexr][0]){const d=DEXR[S.dexr];S.coin+=d[1];got.push(d);S.dexr++}
+ if(got.length){const d=got[got.length-1];if(d[0]>=20)S.deco.golden=1;shopApply(WORLDS.home);toast(`${d[2]} 보상 ${got.reduce((a,b)=>a+b[1],0)}원${d[0]>=20?' + 황금 낭푼':''}`)}}
 /* ===== 상호작용 ===== */
 const COOK=()=>{ov={type:'cook',sel:0,bowl:[],anim:null,res:null}};
 function kitchenObjs(){const a=[{x:0,z:1.6,h:1.4,l:'낭푼에서 요리하기',f:COOK},{x:0,z:-1.0,h:1.4,l:'낭푼에서 요리하기',f:COOK},{x:-1.35,z:.3,h:1.4,l:'낭푼에서 요리하기',f:COOK},{x:2.6,z:2.6,h:1.2,l:'밖으로 나가기',f:()=>goRegion('home','door')}];
@@ -1054,7 +1109,7 @@ function drawLogo(cx,cy){c.save();c.translate(cx,cy);c.rotate(Math.sin(time*.9)*
  for(let i=0;i<4;i++){const a=time*1.3+i*1.6,k=.5+.5*Math.sin(a*2);c.save();c.globalAlpha=k;star(cx+[-250,240,-170,270][i],cy+[-70,-60,60,40][i],6+4*k,'#FFF3B0');c.restore()}c.restore()}
 function drawTitle(){
  const p=scr(-4.6,2.3,2.3);rr(p.x+30,p.y-30,130,36,16,'#FFFFFF',O,3);T('혼저옵서예!',p.x+95,p.y-11,18,O,'center');
- drawLogo(640,128);
+ drawLogo(640,128);if(!OPT.brief){c.save();c.font=`15px ${F}`;const nt='몬딱 = 모두  ·  낭푼 = 넓고 큰 양푼  →  다 함께 나눠 먹는 양푼 밥상',nw=c.measureText(nt).width+36;c.restore();rr(640-nw/2,262,nw,30,15,'rgba(255,253,244,.88)',null);T(nt,640,278,15,'#4A3423','center')}
  const ws=TM.map((s,i)=>tw(s,22)+(i===tSel?78:52));let x=640-(ws.reduce((a,b)=>a+b,0)+14*3)/2;
  TM.forEach((s,i)=>{const on=i===tSel,dis=i===1&&!hasSave,y=600,hv=hovZ&&hovZ.id==='tm'+i,sc=on?(time-pressAt<.12?.93:bump(selAge('tm',tSel))):hv?1.04:1;c.save();scaleAt(x+ws[i]/2,y+26,sc);rr(x,y+5,ws[i],52,26,'rgba(50,30,15,.3)',null);rr(x,y,ws[i],52,26,on?vg(y,52,'#8C5530','#6E3F20'):hv?'#FFFFFF':'rgba(255,250,238,.95)',on?'#4E2C14':'#B08A60',3);if(on)rr(x+14,y+5,ws[i]-28,15,8,'rgba(255,230,200,.16)',null);
   if(on){c.save();c.translate(x+28,y+27);c.rotate(Math.sin(time*3)*.15);ing('감귤',0,0,.85);c.restore()}T(s,x+ws[i]/2+(on?12:0),y+27,22,on?'#FFF2DA':dis?'#B8A88E':'#5A3A22','center');c.restore();HZ.push({id:'tm'+i,x,y,w:ws[i],h:52,hov:()=>{tSel=i},click:()=>{tSel=i;pressed.add('Enter')}});x+=ws[i]+14});
@@ -1253,7 +1308,7 @@ function drawHUD(r){
  if(HUDS.coinT!==S.coin){HUDS.coinT=S.coin;HUDS.coinAt=time}HUDS.coin+=(S.coin-HUDS.coin)*Math.min(1,.15);if(Math.abs(S.coin-HUDS.coin)<.5)HUDS.coin=S.coin;
  const cs=`${Math.round(HUDS.coin)}원`,cw=tw(`${S.coin}원`,20)+70;c.save();scaleAt(W-16-cw/2,45,bump(time-HUDS.coinAt,.08));panel(W-16-cw,12,cw,66,33);c.save();c.translate(W-cw+16,45);c.scale(Math.cos(time*2.2)*.25+.75,1);ball(0,0,11,'#F2C14E',2);c.restore();T(cs,W-cw+36,46,20,'#4A3423');c.restore();
  const ms=`오늘 열린 오일장: ${todayMarket}`,mw=tw(ms,17)+36;panel(W-32-cw-mw,12,mw,66,33);T(ms,W-32-cw-mw/2,46,17,'#4A3423','center');
- pill(quest(),640,104,17,'rgba(74,52,35,.85)',CR,'center');
+ pill(quest(),640,104,17,'rgba(74,52,35,.85)',CR,'center');{const se=season(),st=`${se.n} · 제철: ${se.ing.join('·')}`;pill(st,W-16,98,14,'rgba(226,113,29,.9)',CR,'right')}
  drawToasts(132,48);
  const types=bagTypes().slice(0,8),bw=150+Math.max(4,types.length)*60;
  panel(16,H-84,bw,70,26);T(`구덕 ${bagN()}/${S.cap}`,32,H-58,20,bagN()>=S.cap?'#C2410C':'#4A3423');T('B 정리',32,H-34,14,'#8C6A4A');
@@ -1273,8 +1328,8 @@ function dim(a=.45){c.fillStyle=`rgba(40,28,18,${a})`;c.fillRect(0,0,W,H)}
 function updOv(dt){const o=ov,t=o.type;
  if(t==='talk'&&(o.shown||0)<o.s.length&&OK()){o.shown=o.s.length;return}
  if(t==='talk'||t==='lv'||t==='suit'||t==='tool'||t==='event'){if(OK()||hit('Escape'))ov=null;return}
- if(t==='card'){if(OK()||hit('Escape'))ov=o.back||null;return}
- if(t==='settings'){const NS=3;if(hit('ArrowUp'))o.sel=(o.sel+NS-1)%NS;if(hit('ArrowDown'))o.sel=(o.sel+1)%NS;if(o.sel===1&&(hit('ArrowLeft')||hit('ArrowRight'))){const L=WXOPT.length,d=hit('ArrowLeft')?-1:1;wxPref=(WXOPT.indexOf(wxPref)+d+L)%L;wxPref=WXOPT[wxPref];try{localStorage.setItem(KEY+'-wx',wxPref)}catch(e){}envDirty=true}if(hit('Escape'))ov=null;if(OK()&&o.sel!==1){pressAt=time;if(o.sel===0){try{localStorage.removeItem(KEY)}catch(e){}hasSave=false;toast('저장 데이터를 지웠어요.')}ov=null}return}
+ if(t==='card'){if(hit('ArrowRight')||hit('ArrowLeft')||hit('Tab'))o.more=!o.more;else if(OK()||hit('Escape'))ov=o.back||null;return}
+ if(t==='settings'){const NS=5;if(hit('ArrowUp'))o.sel=(o.sel+NS-1)%NS;if(hit('ArrowDown'))o.sel=(o.sel+1)%NS;const lr=hit('ArrowLeft')||hit('ArrowRight');if(o.sel===1&&lr){const L=WXOPT.length,d=pressed.has('ArrowLeft')?-1:1;wxPref=(WXOPT.indexOf(wxPref)+d+L)%L;wxPref=WXOPT[wxPref];try{localStorage.setItem(KEY+'-wx',wxPref)}catch(e){}envDirty=true}if((o.sel===2||o.sel===3)&&(lr||OK())){const k=o.sel===2?'brief':'easy';OPT[k]=!OPT[k];saveOpt();return}if(hit('Escape'))ov=null;if(OK()&&(o.sel===0||o.sel===4)){pressAt=time;if(o.sel===0){try{localStorage.removeItem(KEY)}catch(e){}hasSave=false;toast('저장 데이터를 지웠어요.')}ov=null}return}
  if(t==='pause'){if(hit('ArrowUp'))o.sel=(o.sel+2)%3;if(hit('ArrowDown'))o.sel=(o.sel+1)%3;if(hit('Escape'))ov=null;
   if(OK()){pressAt=time;if(o.sel===0)ov=null;else if(o.sel===1){save();toast('저장했어요!');ov=null}else{save();hasSave=true;ov=null;mode='title'}}return}
  if(t==='eat')return updEatOv(o);if(t==='shop')return updShop(o);if(t==='bag')return updBag(o);if(t==='map')return updMap(o);if(t==='market')return updMarket(o);if(t==='book')return updBook(o);if(t==='cook')return updCook(o,dt);
@@ -1285,16 +1340,16 @@ function drawOv(){if(ov!==ovPrev){if(!ov&&ovPrev)ovOut={o:ovPrev,t0:time};else i
  if(ov){const k=ease.out((time-ovAt)/.22);c.save();c.globalAlpha=k;scaleAt(640,360,.97+.03*k);drawOvBody(ov);c.restore()}
  else if(ovOut){const k=1-(time-ovOut.t0)/.16;if(k<=0)ovOut=null;else{c.save();c.globalAlpha=k;scaleAt(640,360,.985+.015*k);drawOvBody(ovOut.o);c.restore()}}}
 function drawOvBody(o){const t=o.type;
- if(t==='talk'){const n=o.shown=Math.min(o.s.length,(o.shown||0)+1.6);panel(140,556,1000,144,28);c.save();c.translate(225,628+Math.sin(time*2.2)*2);portrait(o.face||GRANDMA,0,0,1.6);c.restore();const pw=pill(o.who||'할망',310,566,18,o.col||'#7E5A9B');if(o.tag)pill(o.tag,320+pw,566,14,'#C9B48A','#4A3423');wrapT(o.s.slice(0,Math.floor(n)),320,608,790,23,34,'#4A3423');T(n<o.s.length?'Enter 넘기기':'Enter 닫기',1110,680,16,'#8C6A4A','right');if(n>=o.s.length&&Math.sin(time*5)>0)poly([[1118,670],[1130,670],[1124,678]],'#E2711D',null)}
+ if(t==='talk'){const n=o.shown=Math.min(o.s.length,(o.shown||0)+1.6);panel(140,556,1000,144,28);c.save();c.translate(225,628+Math.sin(time*2.2)*2);portrait(o.face||GRANDMA,0,0,1.6);c.restore();const pw=pill(o.who||'할망',310,566,18,o.col||'#7E5A9B');if(o.tag)pill(o.tag,320+pw,566,14,'#C9B48A','#4A3423');wrapT(o.s.slice(0,Math.floor(n)),320,608,790,23,34,'#4A3423');T(n<o.s.length?'Enter 넘기기':'Enter 닫기',1110,680,16,'#8C6A4A','right');if(n>=o.s.length&&Math.sin(time*5)>0)poly([[1118,670],[1130,670],[1124,678]],'#E2711D',null);const DL=dialSee(o.s);if(DL.length&&!OPT.brief){const tx='말풀이  '+DL.map(d=>d[0]+' = '+d[1]).join('  ·  '),tww=Math.min(980,tw(tx,16)+40);rr(150,512,tww,34,17,'rgba(47,107,74,.94)',null);T(tx,170,530,16,'#FFFDF4')}}
  if(t==='lv'){dim();panel(340,170,600,380,36);T('레벨 업!',640,230,52,'#E2711D','center',O,8);T(`Lv.${o.lv}`,640,292,34,O,'center');
   const rs=RG.filter(r=>r.lv===o.lv).map(r=>r.n),dd=RC.filter(r=>r.lv===o.lv&&!r.hid).map(r=>r.id);T('새 지역: '+(rs.join(', ')||'없음'),640,356,22,'#4A3423','center');T('새 요리: '+dd.join(', '),640,398,22,'#4A3423','center');T('Enter 확인',640,505,18,'#8C6A4A','center')}
- if(t==='card')drawCard(o.d,o.isNew);
+ if(t==='card')drawCard(o.d,o.isNew,o.more);
  if(t==='event'){dim(.55);c.save();c.translate(640,330);const sc2=Math.min(1,(o.t=(o.t||0)+1/60)*4);c.scale(sc2,sc2);rr(-330,-170,660,340,30,'rgba(40,24,10,.45)',null);rr(-330,-178,660,340,30,vg(-178,340,'#FFFDF5','#F8EBCF'),BR,5);for(let i=0;i<6;i++){const a=i*PI/3+time;star(Math.cos(a)*300,-8+Math.sin(a)*150,i%2?9:13,'#FFE14D')}if(o.lucky){c.save();c.translate(0,-120);for(let i=0;i<4;i++){const a=i*PI/2+PI/4;ball(Math.cos(a)*16,Math.sin(a)*16,14,'#4F9A42',2)}c.restore()}else portrait(GRANDMA,0,-118,1.1);T(o.title,0,-58,36,'#C2410C','center');wrapT(o.s,-280,-8,560,21,32,'#4A3423');pill(o.sub,0,110,17,'#7A4A26',CR,'center');T('Enter 확인',0,146,15,'#8C6A4A','center');c.restore()}
  if(t==='suit'){panel(320,486,640,140,28);pill('해녀 삼춘',356,494,18,'#2B2D35');T('깊은 바다는 해녀복(물옷)으로 갈아입고 들어가요!',640,548,23,'#4A3423','center');T('테왁을 챙기고, 물거품이 올라오는 곳에서 물질해요.',640,586,17,'#8C6A4A','center');T('Enter 확인',934,610,15,'#8C6A4A','right')}
  if(t==='tool'){const D=TOOLS[o.id];dim(.5);panel(300,140,680,440,32);pill('할망 정지 도구',336,180,16,'#7A4A26');T(o.id,640,240,56,O,'center');pill(`표준어로는 "${D.std}"`,640,300,18,'#9A6A3E',CR,'center');wrapT(D.d,350,360,580,22,34,'#4A3423');T('※ 설명은 확인 중인 초안이에요',640,515,15,'#8C6A4A','center');T('Enter 닫기',640,548,16,'#8C6A4A','center')}
- if(t==='settings'){dim();panel(380,170,520,400,32);T('설정',640,220,34,O,'center');T('조작: 방향키 이동 · Space 하기 · B 구덕 · Tab 지도 · Esc 메뉴',640,264,16,'#4A3423','center');
-  ['저장 데이터 지우기',`날씨 연출: ${WXPN[wxPref]}`,'닫기'].forEach((s,i)=>menuBtn('set'+i,460,300+i*74,360,52,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;if(i!==1)pressed.add('Enter');else pressed.add('ArrowRight')}));
-  T(wxPref==='live'?'실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요':'직접 고른 날씨예요 (실제 날씨 아님)',640,532,15,'#8C6A4A','center');if(o.sel===1){T('◀',476,374,18,'#FFF1D6','center');T('▶',804,374,18,'#FFF1D6','center')}}
+ if(t==='settings'){dim();panel(380,130,520,520,32);T('설정',640,176,34,O,'center');T('조작: 방향키 이동 · Space 하기 · B 구덕 · E 먹기 · Tab 지도 · Esc 메뉴',640,216,15,'#4A3423','center');
+  ['저장 데이터 지우기',`날씨 연출: ${WXPN[wxPref]}`,`음식·방언 설명: ${OPT.brief?'간단히':'자세히'}`,`요리 미니게임: ${OPT.easy?'쉬움':'보통'}`,'닫기'].forEach((s,i)=>menuBtn('set'+i,460,244+i*66,360,52,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;if(i===0||i===4)pressed.add('Enter');else pressed.add('ArrowRight')}));
+  T(['저장된 게임을 처음부터 다시 시작해요','실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요',OPT.brief?'간단히: 큐카드 팝업·말풀이·이름 풀이를 줄여요 (도감에선 볼 수 있어요)':'자세히: 큐카드와 방언 말풀이를 함께 보여 줘요','쉬움: 눌러야 하는 횟수가 줄고 초록 칸이 넓어져요','설정은 이 기기에 저장돼요'][o.sel],640,604,14,'#8C6A4A','center');if(o.sel>=1&&o.sel<=3){const yy=270+o.sel*66;T('◀',476,yy,18,'#FFF1D6','center');T('▶',804,yy,18,'#FFF1D6','center')}}
  if(t==='pause'){dim();panel(460,180,360,360,32);T('잠깐 쉬기',640,232,34,O,'center');['계속하기','저장하기','저장하고 타이틀로'].forEach((s,i)=>menuBtn('pz'+i,510,280+i*76,260,56,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;pressed.add('Enter')}))}
  if(t==='eat')drawEatOv(o);if(t==='shop')drawShop(o);if(t==='bag')drawBag(o);if(t==='map')drawMap(o);if(t==='market')drawMarket(o);if(t==='book')drawBook(o);if(t==='cook')drawCook(o);
 }
@@ -1383,7 +1438,8 @@ function drawMap(o){c.drawImage(mapBase(),0,0);
 /* 오일장 */
 function marketRows(){const a=[{l:'쌀 1포대 사기',p:10,f:()=>{if(bagN()>=S.cap)return toast('구덕이 가득 찼어요!');S.coin-=10;S.bag['쌀']=(S.bag['쌀']||0)+1;S.seen['쌀']=true;addXP(2);toast('쌀을 샀어요!')}}];
  const cp=CAPS.find(x=>x[0]===S.cap);if(cp&&cp[1])a.push({l:`구덕 키우기 (${S.cap}→${S.cap+4}칸)`,p:cp[1],f:()=>{S.coin-=cp[1];S.cap+=4;addXP(15);toast('구덕이 커졌어요!')}});
- Object.keys(S.bag).filter(k=>ING[k].k==='s'&&S.bag[k]>0).forEach(k=>a.push({l:`${k} 팔기 (${S.bag[k]}개 있음)`,p:-ING[k].p,id:k,f:()=>{S.bag[k]--;S.coin+=ING[k].p;addXP(2);o_flash=`+${ING[k].p}원`}}));return a}
+ Object.keys(S.bag).filter(k=>ING[k].k==='s'&&S.bag[k]>0).forEach(k=>{const pp=seaIng(k)?Math.round(ING[k].p*1.5):ING[k].p;a.push({l:`${k} 팔기 (${S.bag[k]}개 있음)`+(seaIng(k)?' · 제철!':''),p:-pp,id:k,f:()=>{S.bag[k]--;S.coin+=pp;addXP(2);o_flash=`+${pp}원`}})});
+ INGS.filter(k=>ING[k].b&&ING[k].lv<=S.lv).forEach(k=>a.push({l:`${k} 사기`,p:ING[k].b,id:k,f:()=>{if(bagN()>=S.cap)return toast('구덕이 가득 찼어요!');S.coin-=ING[k].b;S.bag[k]=(S.bag[k]||0)+1;S.seen[k]=true;addXP(1);toast(`${josa(k,'을','를')} 샀어요!`)}}));return a}
 let o_flash='';
 function updMarket(o){const rows=marketRows();if(hit('Escape')){ov=null;save();return}
  if(hit('ArrowUp'))o.sel=(o.sel+rows.length-1)%rows.length;if(hit('ArrowDown'))o.sel=(o.sel+1)%rows.length;o.sel=Math.min(o.sel,rows.length-1);
@@ -1398,13 +1454,13 @@ function drawMarket(o){dim(.4);
  keyGuide([[['↑','↓'],'고르기'],[['Enter'],'사기·팔기'],[['Esc'],'나가기']],640,690,'center')}
 /* 도감 */
 const INGS=Object.keys(ING);
-function updBook(o){if(hit('Escape')){ov=null;return}if(hit('Tab')){o.tab=(o.tab+1)%3;o.sel=0}
- const n=[RC.length,INGS.length,TOOLN.length][o.tab],cols=[5,6,4][o.tab];
+function updBook(o){if(hit('Escape')){ov=null;return}if(hit('Tab')){o.tab=(o.tab+1)%4;o.sel=0}
+ const n=[RC.length,INGS.length,TOOLN.length,DIALU.length][o.tab],cols=[5,7,4,3][o.tab];
  if(hit('ArrowRight'))o.sel=Math.min(n-1,o.sel+1);if(hit('ArrowLeft'))o.sel=Math.max(0,o.sel-1);if(hit('ArrowDown'))o.sel=Math.min(n-1,o.sel+cols);if(hit('ArrowUp'))o.sel=Math.max(0,o.sel-cols);
  if(OK()&&!o.tab&&S.made[RC[o.sel].id])ov={type:'card',d:RC[o.sel],back:o}}
 function drawBook(o){dim(.6);panel(60,60,1160,600,32);
- ['큐카드 (요리)','재료 도감','정지 도구'].forEach((s,i)=>{const on=o.tab===i;rr(90+i*230,82,210,48,24,on?'#E2711D':'#F3EAD0',O,3);T(s,195+i*230,107,20,on?'#fff':O,'center')});
- const got=[RC.filter(r=>S.made[r.id]).length,INGS.filter(k=>S.seen[k]).length,TOOLN.filter(k=>S.tools&&S.tools[k]).length][o.tab];T(`모은 수 ${got}/${[RC.length,INGS.length,TOOLN.length][o.tab]}`,1190,107,18,'#8C6A4A','right');
+ ['큐카드 (요리)','재료 도감','정지 도구','방언 사전'].forEach((s,i)=>{const on=o.tab===i;rr(90+i*190,82,176,48,24,on?'#E2711D':'#F3EAD0',O,3);T(s,178+i*190,107,19,on?'#fff':O,'center')});
+ const got=[RC.filter(r=>S.made[r.id]).length,INGS.filter(k=>S.seen[k]).length,TOOLN.filter(k=>S.tools&&S.tools[k]).length,DIALU.filter(d=>S.dial&&S.dial[d[1]]).length][o.tab],tot=[RC.length,INGS.length,TOOLN.length,DIALU.length][o.tab];T(`모은 수 ${got}/${tot}`,1190,100,18,'#8C6A4A','right');rr(870,114,320,10,5,'#E8DAB8',null);rr(870,114,320*got/tot,10,5,'#5FA052',null);if(!o.tab){const nx=DEXR[S.dexr||0];T(nx?`${nx[0]}장 모으면 ${nx[1]}원${nx[0]>=20?' + 황금 낭푼':''}`:'도감 완성 보상을 모두 받았어요!',1190,140,14,'#C2410C','right')}
  if(!o.tab){RC.forEach((r,i)=>{const x=90+(i%5)*138,y=146+Math.floor(i/5)*120,on=i===o.sel,ok=S.made[r.id];rr(x,y,126,110,14,ok?'#FFFFFF':r.hid?'#E4D6F0':'#E8DAB8',on?'#E2711D':BR,on?5:3);if(ok){dish(r.id,x+63,y+44,1.25);T(r.id,x+63,y+92,r.id.length>5?14:16,O,'center')}else{T('?',x+63,y+50,44,r.hid?'#A88AC8':'#C9B48A','center');T(r.hid?'히든 메뉴':`Lv.${r.lv}`,x+63,y+92,14,'#8C6A4A','center')}if(r.hid)pill('히든',x+112,y+14,11,'#8E6BB0','#FFFFFF','center')});
   const r=RC[o.sel],ok=S.made[r.id];rr(800,150,390,480,20,'#FFFFFF',BR,3);
   if(ok){T(r.id,995,190,30,O,'center');T('재료: '+r.ing.join(' + '),995,232,18,'#8C4A1F','center');wrapT(r.s,825,280,340,18,28,'#4A3423');rr(818,420,354,130,14,'#EEF6E6',null);T('알고 먹으면 좋아요',838,444,16,'#2F7D32');wrapT(r.h||'',838,476,316,16,26,'#3E5A30');T('Enter 큐카드 크게 보기',995,600,16,'#8C6A4A','center')}
@@ -1412,25 +1468,31 @@ function drawBook(o){dim(.6);panel(60,60,1160,600,32);
   else{T('아직 만들지 않은 요리',995,300,22,'#8C6A4A','center');T(`Lv.${r.lv}부터 만들 수 있어요`,995,340,18,'#8C6A4A','center')}}
  else if(o.tab===2){TOOLN.forEach((k,i)=>{const x=96+(i%4)*170,y=160+Math.floor(i/4)*130,on=i===o.sel,ok=S.tools&&S.tools[k];rr(x,y,150,112,16,ok?'#FFFFFF':'#E8DAB8',on?'#E2711D':BR,on?5:3);T(ok?k:'?',x+75,y+46,ok?28:44,ok?O:'#C9B48A','center');T(ok?TOOLS[k].std:'정지에서 찾아요',x+75,y+88,14,'#8C6A4A','center')});
   const k=TOOLN[o.sel],ok=S.tools&&S.tools[k];rr(800,150,390,480,20,'#FFFFFF',BR,3);if(ok){T(k,995,205,40,O,'center');pill(`표준어: ${TOOLS[k].std}`,995,256,16,'#9A6A3E',CR,'center');wrapT(TOOLS[k].d,825,310,340,19,30,'#4A3423');T('※ 확인 중인 초안이에요',995,600,15,'#8C6A4A','center')}else T('할망 정지에서 살펴봐요',995,320,22,'#8C6A4A','center')}
- else{INGS.forEach((k,i)=>{const x=96+(i%6)*112,y=150+Math.floor(i/6)*120,on=i===o.sel,ok=S.seen[k];rr(x,y,100,108,14,ok?'#FFFFFF':'#E8DAB8',on?'#E2711D':BR,on?5:3);if(ok){ing(k,x+50,y+46,1.8);T(k,x+50,y+94,k.length>4?14:17,O,'center')}else T('?',x+50,y+56,40,'#C9B48A','center');if(ING[k].k==='s')ci(x+88,y+12,6,'#F2A33A',null)});
+ else if(o.tab===3){DIALU.forEach((d,i)=>{const x=90+(i%3)*232,y=150+Math.floor(i/3)*58,on=i===o.sel,ok=S.dial&&S.dial[d[1]];rr(x,y,220,50,14,ok?'#FFFFFF':'#E8DAB8',on?'#E2711D':BR,on?4:2);T(ok?d[0]:'???',x+110,y+26,ok?20:22,ok?O:'#C9B48A','center')});
+  const d=DIALU[o.sel],ok=d&&S.dial&&S.dial[d[1]];rr(800,150,390,480,20,'#FFFFFF',BR,3);if(ok){T(d[0],995,220,40,O,'center');pill('뜻',995,280,16,'#2F7D32',CR,'center');wrapT(d[1],830,330,330,22,34,'#4A3423');T('※ 방언 풀이는 확인 중인 초안이에요',995,600,14,'#8C6A4A','center')}else{T('아직 못 들은 말',995,300,22,'#8C6A4A','center');wrapT('할망·삼춘·이모와 이야기하면 제주말을 배울 수 있어요.',830,350,330,17,28,'#8C6A4A')}}
+ else{INGS.forEach((k,i)=>{const x=96+(i%7)*100,y=150+Math.floor(i/7)*120,on=i===o.sel,ok=S.seen[k];rr(x,y,92,108,14,ok?'#FFFFFF':'#E8DAB8',on?'#E2711D':BR,on?5:3);if(ok){ing(k,x+46,y+46,1.7);T(k,x+46,y+94,k.length>4?13:16,O,'center')}else T('?',x+46,y+56,40,'#C9B48A','center');if(ING[k].k==='s')ci(x+80,y+12,6,'#F2A33A',null)});
   const k=INGS[o.sel],ok=S.seen[k];rr(800,150,390,480,20,'#FFFFFF',BR,3);
   if(ok){ing(k,995,250,3.5);T(k,995,340,30,O,'center');pill(ING[k].k==='s'?'수집 재료':'요리 재료',995,384,16,ING[k].k==='s'?'#E2711D':'#5FA052',CR,'center');wrapT(ING[k].d,825,430,340,19,30,'#4A3423')}else T('아직 못 찾은 재료',995,320,22,'#8C6A4A','center');
   ci(700,107,6,'#F2A33A',null);T('= 수집 재료',712,108,15,'#8C6A4A')}
  keyGuide([[['←','→','↑','↓'],'고르기'],[['Tab'],'탭 바꾸기'],[['Esc'],'닫기']],640,690,'center')}
-function drawCard(r,isNew){dim(.6);c.save();c.translate(640,360);rr(-300,-300,600,600,30,'rgba(40,24,10,.5)',null);rr(-300,-306,600,600,30,'#FFFDF5',BR,5);
+function drawCard(r,isNew,more){if(more)return drawCardMore(r);dim(.6);c.save();c.translate(640,360);rr(-300,-300,600,600,30,'rgba(40,24,10,.5)',null);rr(-300,-306,600,600,30,'#FFFDF5',BR,5);
  c.beginPath();c.roundRect(-300,-306,600,90,[30,30,0,0]);paint(vg(-306,90,'#F59A3E','#D9601A'),BR,5);T('제주 향토음식 큐카드',-270,-262,22,'#FFF6E0');if(isNew)pill('NEW!',250,-262,18,'#FFE14D',O,'right');
- if(r.hid)pill(isNew?'히든 메뉴 발견!':'히든 메뉴',0,-196,17,'#8E6BB0','#FFFFFF','center');dish(r.id,0,-142,3.0);T(r.id,0,-50,44,O,'center');T('재료: '+r.ing.join(' + '),0,-8,19,'#8C4A1F','center');pill('유래',-262,32,14,'#C2410C',CR);wrapT(r.s,-250,58,500,19,28,'#4A3423');rr(-262,128,524,96,16,'#EEF6E6',null);pill('건강·알쓸',-252,148,14,'#2F7D32',CR);wrapT(r.h||'',-250,182,500,17,26,'#3E5A30');T('※ 큐카드 내용은 확인 중인 초안이에요',0,244,14,'#8C6A4A','center');T('Enter 닫기',0,272,17,'#8C6A4A','center');c.restore()}
+ if(r.hid)pill(isNew?'히든 메뉴 발견!':'히든 메뉴',0,-196,17,'#8E6BB0','#FFFFFF','center');dish(r.id,0,-142,3.0);T(r.id,0,-50,44,O,'center');T('재료: '+r.ing.join(' + '),0,-8,19,'#8C4A1F','center');pill('유래',-262,32,14,'#C2410C',CR);wrapT(r.s,-250,58,500,19,28,'#4A3423');rr(-262,128,524,96,16,'#EEF6E6',null);pill('건강·알쓸',-252,148,14,'#2F7D32',CR);wrapT(r.h||'',-250,182,500,17,26,'#3E5A30');T('※ 큐카드 내용은 확인 중인 초안이에요',0,244,14,'#8C6A4A','center');T('→ 더 보기 · Enter 닫기',0,272,17,'#8C6A4A','center');c.restore()}
+function drawCardMore(r){const M=MORE[r.id]||['',''];dim(.6);c.save();c.translate(640,360);rr(-300,-300,600,600,30,'rgba(40,24,10,.5)',null);rr(-300,-306,600,600,30,'#FFFDF5',BR,5);c.beginPath();c.roundRect(-300,-306,600,90,[30,30,0,0]);paint(vg(-306,90,'#3F8A6A','#2F6B4A'),BR,5);T(r.id+' · 더 알아보기',-270,-262,22,'#FFF6E0');
+ dish(r.id,-200,-150,1.6);T(r.id,-120,-168,34,O);pill('제철: '+(M[1]||'확인 중'),-120,-122,15,seaDish(r.id)?'#E2711D':'#5FA052',CR);if(seaDish(r.id))pill('지금 제철!',110,-122,15,'#C2410C',CR);
+ pill('이야기',-262,-62,14,'#C2410C',CR);wrapT(M[0]||r.s,-250,-30,500,19,30,'#4A3423');const DL=dialIn(r.id+' '+r.s+' '+r.ing.join(' '));if(DL.length){rr(-262,118,524,70,16,'#EEF6E6',null);pill('방언 풀이',-252,138,14,'#2F7D32',CR);T(DL.map(d=>d[0]+' = '+d[1]).join('  ·  '),-250,170,16,'#3E5A30')}
+ T('※ 큐카드 내용은 확인 중인 초안이에요',0,244,14,'#8C6A4A','center');T('← 앞면 · Enter 닫기',0,272,17,'#8C6A4A','center');c.restore()}
 /* 낭푼 요리 */
 /* 레시피 순서 미니게임: 썰기(연타) · 반죽/젓기(번갈아 누르기) · 불 조절/말기/담기(타이밍) */
 const STEPN={chop:'썰기',knead:'반죽하기',stir:'젓기',fire:'불 조절',roll:'돌돌 말기',plate:'예쁘게 담기'},
  STEPH={chop:'Space를 빠르게 연타!',knead:'↑ ↓ 를 번갈아 눌러요',stir:'← → 를 번갈아 눌러요',fire:'바늘이 초록 칸에 오면 Space!',roll:'초록 칸에서 Space!',plate:'초록 칸에서 Space!'};
-function mgStart(o,r){o.mg={r,items:[...o.bowl],steps:r.st||['chop','fire','stir'],i:0,t:0,prog:0,sc:[],z:.3+Math.random()*.4,done:0,flash:null,alt:-1}}
+function mgStart(o,r){const e=OPT.easy;o.mg={r,items:[...o.bowl],steps:r.st||['chop','fire','stir'],i:0,t:0,prog:0,sc:[],z:.3+Math.random()*.4,done:0,flash:null,alt:-1,goal:e?8:12,tl:e?1.5:1,zw:e?1.7:1}}
 function updMG(o,dt){const m=o.mg,s=m.steps[m.i];m.t+=dt;if(hit('Escape')){o.mg=null;toast('요리를 멈췄어요. 재료는 그대로예요.');return}
  if(m.done>0){m.done-=dt;if(m.done<=0){m.i++;m.t=0;m.prog=0;m.alt=-1;m.z=.3+Math.random()*.4;if(m.i>=m.steps.length){const avg=m.sc.reduce((a,b)=>a+b,0)/m.sc.length,stars=avg>=.85?3:avg>=.55?2:1;o.mg=null;o.anim={t:0,r:m.r,items:m.items,stars}}}return}
  const fin=(v,txt)=>{v=Math.max(0,Math.min(1,v));m.sc.push(v);m.done=.75;m.flash={s:txt||(v>=.85?'완벽해요!':v>=.55?'좋아요!':'아쉬워요~'),t:time,v}};
- if(s==='chop'){if(hit(' ')){m.prog++;m.hitAt=time}if(m.prog>=12)fin(1.15-m.t/6);else if(m.t>5)fin(.25+m.prog/12*.4,'시간 끝!')}
- else if(s==='knead'||s==='stir'){const A=s==='stir'?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown'],k=hit(A[0])?0:hit(A[1])?1:-1;if(k>=0&&k!==m.alt){m.alt=k;m.prog++;m.hitAt=time}if(m.prog>=12)fin(1.2-m.t/6);else if(m.t>5.5)fin(.25+m.prog/12*.4,'시간 끝!')}
- else{const sp=s==='fire'?.55:s==='roll'?.7:.85;m.pos=(Math.sin(m.t*sp*PI*2-PI/2)+1)/2;if(hit(' ')){const d=Math.abs(m.pos-m.z);fin(d<.07?1:d<.15?.68:.3)}else if(m.t>6)fin(.25,'시간 끝!')}}
+ if(s==='chop'){if(hit(' ')){m.prog++;m.hitAt=time}if(m.prog>=m.goal)fin(1.15-m.t/(6*m.tl));else if(m.t>5*m.tl)fin(.25+m.prog/m.goal*.4,'시간 끝!')}
+ else if(s==='knead'||s==='stir'){const A=s==='stir'?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown'],k=hit(A[0])?0:hit(A[1])?1:-1;if(k>=0&&k!==m.alt){m.alt=k;m.prog++;m.hitAt=time}if(m.prog>=m.goal)fin(1.2-m.t/(6*m.tl));else if(m.t>5.5*m.tl)fin(.25+m.prog/m.goal*.4,'시간 끝!')}
+ else{const sp=s==='fire'?.55:s==='roll'?.7:.85;m.pos=(Math.sin(m.t*sp*PI*2-PI/2)+1)/2;if(hit(' ')){const d=Math.abs(m.pos-m.z);fin(d<.07*m.zw?1:d<.15*m.zw?.68:.3)}else if(m.t>6*m.tl)fin(.25,'시간 끝!')}}
 function drawMG(m){const s=m.steps[m.i]||m.steps[m.steps.length-1],X=640,cx=X;c.save();rr(452,148,376,440,28,'rgba(40,24,10,.35)',null);rr(450,140,380,440,28,vg(140,440,'#FFFDF5','#F6E8C8'),BR,4);
  const n=m.steps.length,sw=104;m.steps.forEach((k,i)=>{const x=cx-(n*sw+(n-1)*8)/2+i*(sw+8),on=i===m.i,dn=i<m.i||(on&&m.done>0);rr(x,158,sw,30,15,dn?'#5FA052':on?'#E2711D':'#EADBB8',null);T((dn?'✓ ':'')+STEPN[k],x+sw/2,174,14,dn||on?'#FFFFFF':'#8C6A4A','center')});
  T(`${m.i+1}단계 · ${STEPN[s]}`,cx,222,30,O,'center');T(STEPH[s],cx,256,17,'#8C4A1F','center');
@@ -1442,15 +1504,15 @@ function drawMG(m){const s=m.steps[m.i]||m.steps[m.steps.length-1],X=640,cx=X;c.
  else{const gy=470,gx=490,gw=300;if(s==='fire'){rr(cx-58,330,116,62,14,vg(330,62,'#5A5652','#3A3632'),'#2A2624',3);const fh=18+(m.pos||0)*40;for(let i=0;i<5;i++){const fx=cx-40+i*20,f=fh*(.7+.3*Math.sin(time*12+i));poly([[fx-9,404],[fx+9,404],[fx,404-f]],i%2?'#FFB23A':'#F2701E',null)}}
   else if(s==='roll'){c.save();c.translate(cx,370);c.rotate((m.pos||0)*PI*2);rr(-60,-14,120,28,14,vg(-14,28,'#F4E2BA','#D9B880'),'#A8843E',2);c.restore()}
   else{c.save();c.translate(cx,372);c.rotate(((m.pos||0)-.5)*.6);dish(m.r.id,0,0,2.1);c.restore()}
-  rr(gx,gy-14,gw,28,14,'#E8DCC0',O,2);rr(gx+gw*(m.z-.15),gy-14,gw*.3,28,6,'#F2D35A',null);rr(gx+gw*(m.z-.07),gy-14,gw*.14,28,6,'#5FA052',null);const nx=gx+gw*(m.pos||0);poly([[nx,gy-22],[nx-8,gy-34],[nx+8,gy-34]],'#C2410C',null);ln([[nx,gy-16],[nx,gy+16]],'#C2410C',4)}
- if(s==='chop'||s==='knead'||s==='stir'){rr(490,456,300,24,12,'#E8DCC0',O,2);rr(492,458,296*Math.min(1,m.prog/12),20,10,'#5FA052',null);T(`${Math.min(12,m.prog)}/12`,cx,469,14,O,'center')}
- const lim=s==='chop'?5:s==='knead'||s==='stir'?5.5:6;rr(490,500,300,8,4,'#E8DCC0',null);rr(490,500,300*Math.max(0,1-m.t/lim),8,4,'#E2711D',null);
+  rr(gx,gy-14,gw,28,14,'#E8DCC0',O,2);rr(gx+gw*(m.z-.15*m.zw),gy-14,gw*.3*m.zw,28,6,'#F2D35A',null);rr(gx+gw*(m.z-.07*m.zw),gy-14,gw*.14*m.zw,28,6,'#5FA052',null);const nx=gx+gw*(m.pos||0);poly([[nx,gy-22],[nx-8,gy-34],[nx+8,gy-34]],'#C2410C',null);ln([[nx,gy-16],[nx,gy+16]],'#C2410C',4)}
+ if(s==='chop'||s==='knead'||s==='stir'){rr(490,456,300,24,12,'#E8DCC0',O,2);rr(492,458,296*Math.min(1,m.prog/m.goal),20,10,'#5FA052',null);T(`${Math.min(m.goal,m.prog)}/${m.goal}`,cx,469,14,O,'center')}
+ const lim=(s==='chop'?5:s==='knead'||s==='stir'?5.5:6)*m.tl;rr(490,500,300,8,4,'#E8DCC0',null);rr(490,500,300*Math.max(0,1-m.t/lim),8,4,'#E2711D',null);
  if(m.flash&&time-m.flash.t<.9){const k=ease.back(cl01((time-m.flash.t)/.3));c.save();c.translate(cx,300);c.scale(k,k);T(m.flash.s,0,0,38,m.flash.v>=.85?'#E2711D':m.flash.v>=.55?'#2F7D32':'#8C6A4A','center','#FFFFFF',8);c.restore()}
  T('Esc 그만하기 (재료는 그대로)',cx,560,14,'#8C6A4A','center');c.restore()}
 function updCook(o,dt){if(o.mg)return updMG(o,dt);
  if(o.res){o.res.t-=dt;if(o.res.t<=0)o.res=null}
  if(o.anim){o.anim.t+=dt;const dur=o.anim.r?2:1.3;if(o.anim.t>=dur){const r=o.anim.r,stars=o.anim.stars||2;o.anim=null;
-   if(r){r.ing.forEach(k=>S.bag[k]--);const yv=(stars===3?3:2)+(S.up&&S.up.pot?1:0);S.stock[r.id]=(S.stock[r.id]||0)+yv;addXP(4+stars*2);const first=!S.made[r.id];o.res={r,t:1.8,stars,yv};if(first&&r.hid)toast('히든 메뉴를 찾았어요! 도감에 기록됐어요.');o.bowl=[];if(first){S.made[r.id]=true;addXP(20);save();ov={type:'card',d:r,isNew:true,back:o};return}save()}
+   if(r){r.ing.forEach(k=>S.bag[k]--);const yv=(stars===3?3:2)+(S.up&&S.up.pot?1:0);S.stock[r.id]=(S.stock[r.id]||0)+yv;addXP(4+stars*2);const first=!S.made[r.id];o.res={r,t:1.8,stars,yv};if(first&&r.hid)toast('히든 메뉴를 찾았어요! 도감에 기록됐어요.');o.bowl=[];if(first){S.made[r.id]=true;addXP(20);dexReward();save();if(OPT.brief){toast(`${r.id} 큐카드를 도감에 기록했어요!`);return}ov={type:'card',d:r,isNew:true,back:o};return}save()}
    else toast('할망: "그 조합으론 안 되겠구나~ 비법 노트를 봐 보렴."')}return}
  const ty=bagTypes();if(hit('Escape')){ov=null;return}
  if(hit('ArrowRight'))o.sel=Math.min(ty.length-1,o.sel+1);if(hit('ArrowLeft'))o.sel=Math.max(0,o.sel-1);if(hit('ArrowDown'))o.sel=Math.min(ty.length-1,o.sel+4);if(hit('ArrowUp'))o.sel=Math.max(0,o.sel-4);
@@ -1468,7 +1530,7 @@ function drawCook(o){dim(.55);T('낭푼 정지',640,50,38,'#FFFFFF','center',O,8
  if(o.res){const age=1.6-o.res.t,s=ease.back(age/.45);c.save();c.globalAlpha=cl01(age/.15);c.translate(bx,by-170);c.rotate(time*.5);for(let i=0;i<12;i++){c.rotate(PI/6);poly([[0,0],[-14,-150],[14,-150]],'rgba(255,236,170,.16)',null)}c.restore();c.save();c.globalAlpha=cl01(age/.15);dish(o.res.r.id,bx,by-170-Math.sin(time*3)*4,2.4*s);T(`${o.res.r.id} ${o.res.yv||2}인분 완성!`,bx,by-262+(1-ease.out(age/.4))*20,30,'#FFFFFF','center',O,7);for(let i=0;i<3;i++)star(bx-36+i*36,by-226,13,i<(o.res.stars||2)?'#FFD23A':'rgba(255,255,255,.35)');c.restore()}
  for(let i=0;i<3;i++){const x=bx-90+i*90,y=600,k0=o.bowl[i],s=k0?bump(time-((o.drop||{})[k0]||-9),.14):1;c.save();scaleAt(x,y,s);rr(x-34,y-31,68,68,18,'rgba(90,60,30,.18)',null);rr(x-34,y-34,68,68,18,k0?'#FFFFFF':'#F3EAD0',O,3);if(k0)ing(k0,x,y,1.4);else T(String(i+1),x,y,22,'#C9B48A','center');c.restore()}
  panel(860,96,380,540,28);T('할망 비법 노트',1050,130,22,O,'center');
- RC.filter(r=>!r.hid).forEach((r,i)=>{const y=172+i*58,open=r.lv<=S.lv;rr(878,y-24,344,50,12,S.made[r.id]?'#EAF5DF':'#FFFFFF','#E0CFA8',2);if(!open){T(`Lv.${r.lv}에 열려요`,1050,y+1,17,'#B8A88E','center');return}dish(r.id,906,y,.6);T(r.id,930,y+1,r.id.length>5?15:17,'#4A3423');r.ing.forEach((k,j)=>ing(k,1080+j*44,y,.95));if(S.made[r.id])T('✓',1212,y,18,'#2F7D32','right')});
+ RC.filter(r=>!r.hid).forEach((r,i)=>{const y=160+i*45,open=r.lv<=S.lv;rr(878,y-20,344,40,12,S.made[r.id]?'#EAF5DF':'#FFFFFF','#E0CFA8',2);if(!open){T(`Lv.${r.lv}에 열려요`,1050,y+1,17,'#B8A88E','center');return}dish(r.id,906,y,.5);T(r.id,930,y+1,r.id.length>5?15:17,'#4A3423');r.ing.forEach((k,j)=>ing(k,1080+j*44,y,.8));if(S.made[r.id])T('✓',1212,y,18,'#2F7D32','right')});
  keyGuide([[['←','→','↑','↓'],'고르기'],[['Enter'],'넣기'],[['Backspace'],'빼기'],[['Space'],'요리!'],[['Esc'],'닫기']],640,690,'center');
  if(o.mg)drawMG(o.mg)}
 
