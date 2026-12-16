@@ -1116,7 +1116,9 @@ function sgn(s,x,y,sz,ls){c.save();c.font=`${sz}px ${F}`;c.textAlign='center';c.
 function logoLayout(lines){const P=[];lines.forEach((L,li)=>{c.font=`${L.sz}px ${F}`;const ch=[...L.s],ws=ch.map(k=>c.measureText(k).width*L.sq),tot=ws.reduce((a,b)=>a+b,0)+L.gap*(ch.length-1);let x=L.x-tot/2;
  ch.forEach((k,i)=>{P.push({k,L,x:x+ws[i]/2,y:L.y+(i%2?L.sz*.04:-L.sz*.03)+Math.sin(time*2.2+i*.9+li*2)*1.8,r:((i+li)%2?.05:-.045)});x+=ws[i]+L.gap})});return P}
 function drawLogo(cx,cy){c.save();c.translate(cx,cy);c.rotate(Math.sin(time*.9)*.01-.025);c.translate(-cx,-cy);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
- const P=logoLayout([{s:'몬딱',x:cx-118,y:cy-44,sz:82,gap:-10,sq:.94,cols:['#8FDCF4','#2F86C8','#1E4E7E']},{s:'낭푼밥상',x:cx+6,y:cy+36,sz:114,gap:-12,sq:.92,cols:['#FFD25A','#F2701E','#A8400E']}]);
+ c.save();c.globalAlpha=.6;c.translate(cx+6,cy+74);c.beginPath();c.moveTo(-228,-30);c.bezierCurveTo(-216,96,216,96,228,-30);c.closePath();c.fillStyle='#5A3A1A';c.fill();c.beginPath();c.moveTo(-216,-34);c.bezierCurveTo(-204,82,204,82,216,-34);c.closePath();{const bg=c.createLinearGradient(-216,0,216,0);bg.addColorStop(0,'#B8862E');bg.addColorStop(.45,'#F6DC8E');bg.addColorStop(1,'#A8762A');c.fillStyle=bg}c.fill();
+ c.beginPath();c.ellipse(0,-34,224,24,0,0,PI*2);c.fillStyle='#5A3A1A';c.fill();c.beginPath();c.ellipse(0,-34,212,17,0,0,PI*2);c.fillStyle='#FBEBCB';c.fill();c.globalAlpha=.35;c.beginPath();c.ellipse(-90,20,40,10,-.15,0,PI*2);c.fillStyle='#FFFFFF';c.fill();c.restore();
+ const P=logoLayout([{s:'몬딱',x:cx-118,y:cy-44,sz:82,gap:-10,sq:.94,cols:['#C6E68A','#4E9A3A','#285A20']},{s:'낭푼밥상',x:cx+6,y:cy+36,sz:114,gap:-12,sq:.92,cols:['#FFD866','#F28C28','#B4520E']}]);
  const pass=f=>P.forEach(p=>{c.save();c.font=`${p.L.sz}px ${F}`;c.translate(p.x,p.y);c.rotate(p.r);c.scale(p.L.sq,1);f(p.k,p.L.sz,p.L.cols);c.restore()});
  pass((k,sz)=>{c.fillStyle='rgba(30,14,4,.35)';c.fillText(k,7,sz*.17)});
  pass((k,sz)=>{c.lineWidth=sz*.34;c.strokeStyle='#3A1C0A';c.strokeText(k,0,sz*.08)});
@@ -1125,7 +1127,6 @@ function drawLogo(cx,cy){c.save();c.translate(cx,cy);c.rotate(Math.sin(time*.9)*
  pass((k,sz)=>{c.lineWidth=sz*.15;c.strokeStyle='#FFFDF4';c.strokeText(k,0,0)});
  pass((k,sz,cl)=>{const g=c.createLinearGradient(0,-sz*.42,0,sz*.4);g.addColorStop(0,cl[0]);g.addColorStop(1,cl[1]);c.fillStyle=g;c.fillText(k,0,0)});
  pass((k,sz)=>{c.save();c.beginPath();c.rect(-sz,-sz*.6,sz*2,sz*.42);c.clip();c.fillStyle='rgba(255,255,255,.3)';c.fillText(k,0,0);c.restore()});
- const sub='제주 향토음식 요리 타이쿤';c.font=`17px ${F}`;const sw=c.measureText(sub).width+52,sy=cy+104;c.save();c.translate(cx+44,sy);c.rotate(-.02);rr(-sw/2,-15,sw,32,16,'#3A1C0A',null);rr(-sw/2+3,-18,sw-6,30,15,'#2F6B4A','#FFFDF4',2.5);c.font=`17px ${F}`;if('letterSpacing' in c)c.letterSpacing='2px';c.fillStyle='#FFFDF4';c.fillText(sub,0,-2);c.restore();
  for(let i=0;i<4;i++){const a=time*1.3+i*1.6,k=.5+.5*Math.sin(a*2);c.save();c.globalAlpha=k;star(cx+[-240,250,-185,280][i],cy+[-66,-50,70,46][i],6+4*k,'#FFF3B0');c.restore()}c.restore()}
 function drawTitle(){
  const p=scr(-4.6,2.3,2.3);rr(p.x+30,p.y-30,130,36,16,'#FFFFFF',O,3);T('혼저옵서예!',p.x+95,p.y-11,18,O,'center');
