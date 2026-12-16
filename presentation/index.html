@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬딱 낭푼밥상 · 중간평가 발표</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--tang:#F28C28;--tang2:#FFD866;--stone:#3A3530;--sea:#2F86C8;--oreum:#4E9A3A;--cream:#FFF6E0;--paper:#FFFDF7;--ink:#3A2A1C;--sub:#7A5E44;--line:#E9D9BC}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1E1A17;overflow:hidden}
+body{font-family:"Gowun Dodum","Malgun Gothic",sans-serif;color:var(--ink)}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1280px;height:720px;background:var(--paper);border-radius:18px;overflow:hidden;opacity:0;pointer-events:none;transform:scale(.98);transition:opacity .35s,transform .35s;transform-origin:center}
+.slide.on{opacity:1;pointer-events:auto;transform:scale(1)}
+.pad{position:absolute;inset:0;padding:56px 72px 64px}
+h1,h2,h3{font-family:"Jua",sans-serif;font-weight:400;margin:0}
+h2{font-size:44px;color:var(--ink);margin-bottom:8px}
+h2 .k{color:var(--tang)}
+.lead{font-size:21px;color:var(--sub);margin:0 0 22px}
+.tag{display:inline-block;font-family:"Jua";font-size:16px;background:var(--tang);color:#fff;border-radius:99px;padding:3px 14px;margin-bottom:14px}
+.tag.g{background:var(--oreum)}.tag.b{background:var(--sea)}.tag.s{background:var(--stone)}
+.shot{border-radius:14px;box-shadow:0 8px 24px rgba(58,42,28,.22);display:block;width:100%;border:3px solid #fff}
+.cap{font-size:15px;color:var(--sub);margin-top:6px;text-align:center}
+.row{display:flex;gap:26px}
+.col{flex:1;min-width:0}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{font-size:21px;line-height:1.5;margin:0 0 12px;padding-left:30px;position:relative}
+ul.pts li:before{content:"";position:absolute;left:4px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--tang)}
+ul.pts li b{color:var(--tang)}
+ul.pts.sm li{font-size:18px;margin-bottom:8px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{margin:0;font-size:17px;line-height:1.5;color:var(--sub)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.num{font-family:"Jua";font-size:54px;color:var(--tang);line-height:1}
+.num small{font-size:22px;color:var(--sub)}
+.note{position:absolute;left:72px;right:72px;bottom:22px;font-size:14px;color:#A08868}
+.foot{position:absolute;right:28px;bottom:18px;font-family:"Jua";font-size:15px;color:#C8B494}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:"Jua";font-weight:400;font-size:18px;color:var(--sub);background:var(--cream)}
+td b{color:var(--tang)}
+/* 표지 */
+.cover{background:#000}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,20,10,.82) 100%)}
+.cover .t{position:absolute;left:72px;right:72px;bottom:54px;color:#fff}
+.cover .t h1{font-size:62px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.cover .t p{font-size:22px;margin:8px 0 0;opacity:.92}
+.cover .badge{position:absolute;top:28px;right:32px;background:rgba(255,255,255,.92);color:var(--ink);font-family:"Jua";border-radius:99px;padding:8px 18px;font-size:18px}
+/* 흐름도 */
+.loop{display:flex;align-items:center;gap:10px;margin-top:8px}
+.loop .st{flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;text-align:center}
+.loop .st img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.loop .st b{display:block;font-family:"Jua";font-weight:400;font-size:22px;padding:8px 6px 2px}
+.loop .st span{display:block;font-size:14px;color:var(--sub);padding:0 8px 10px}
+.loop .ar{font-family:"Jua";font-size:34px;color:var(--tang)}
+/* 타임라인 */
+.tl{position:relative;margin-top:6px}
+.tl .it{display:flex;gap:14px;align-items:flex-start;margin-bottom:9px}
+.tl .d{flex:none;width:88px;font-family:"Jua";font-size:17px;color:#fff;background:var(--sea);border-radius:10px;text-align:center;padding:3px 0}
+.tl .d.o{background:var(--tang)}.tl .d.g{background:var(--oreum)}
+.tl .x{font-size:16.5px;line-height:1.4}
+.tl .x b{font-family:"Jua";font-weight:400;font-size:18px}
+/* 링크 */
+.link{display:block;font-family:"Jua";font-size:24px;color:var(--sea);text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px;word-break:break-all}
+.link small{display:block;font-family:"Gowun Dodum";font-size:15px;color:var(--sub)}
+/* 조작 UI */
+.ui{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:10px;z-index:9;opacity:.25;transition:opacity .2s}
+.ui:hover{opacity:1}
+.ui button{font-family:"Jua";font-size:16px;border:0;border-radius:99px;padding:8px 16px;background:#FFF6E0;color:var(--ink);cursor:pointer}
+.ui span{font-family:"Jua";color:#FFF6E0;align-self:center;min-width:70px;text-align:center}
+.bar{position:fixed;left:0;top:0;height:4px;background:var(--tang);z-index:9;transition:width .3s}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck" id="deck">
+
+<!-- 1 표지 -->
+<section class="slide cover">
+ <img src="img/title.jpg" alt="몬딱 낭푼밥상 시작 화면: 할망과 마을 사람들이 손 흔들며 인사">
+ <div class="shade"></div>
+ <div class="badge">제주 콘텐츠 AI 부트캠프 · 중간평가</div>
+ <div class="t">
+  <h1>몬딱 낭푼밥상</h1>
+  <p>육지와 바다에서 재료를 모아 제주 향토음식을 만드는 3D 요리 타이쿤 웹 게임</p>
+  <p style="font-size:17px;opacity:.75">2026. 12. 16 · 실제 게임 화면으로 보는 진행 상황</p>
+ </div>
+</section>
+
+<!-- 2 목차 -->
+<section class="slide"><div class="pad">
+ <span class="tag">순서</span>
+ <h2>오늘 이야기할 것</h2>
+ <div class="grid2" style="margin-top:26px">
+  <div class="card"><h3>1. 어떤 게임인가요?</h3><p>이름 뜻, 기획 의도, 게임 한 바퀴</p></div>
+  <div class="card"><h3>2. 제주를 돌아다녀요</h3><p>캐릭터 꾸미기, 제주 지도, 지역 11곳</p></div>
+  <div class="card"><h3>3. 요리하고 배워요</h3><p>요리 미니게임, 큐카드, 히든 메뉴, 방언 사전</p></div>
+  <div class="card"><h3>4. 가게를 키워요</h3><p>손님 대접, 매출 장부, 꾸미기, 먹기</p></div>
+  <div class="card"><h3>5. 어떻게 만들었나요?</h3><p>설문 반영, 개발 과정, 기술, 어려웠던 점</p></div>
+  <div class="card"><h3>6. 앞으로</h3><p>남은 과제와 직접 해 볼 수 있는 링크</p></div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 3 이름 뜻 -->
+<section class="slide"><div class="pad">
+ <span class="tag">1. 어떤 게임인가요?</span>
+ <h2>"몬딱 낭푼밥상"은 무슨 뜻일까요?</h2>
+ <div class="row" style="margin-top:22px;align-items:center">
+  <div class="col">
+   <div class="card" style="margin-bottom:16px"><h3 style="color:var(--oreum)">몬딱</h3><p style="font-size:22px">제주말로 <b>"모두, 전부"</b></p></div>
+   <div class="card" style="margin-bottom:16px"><h3 style="color:var(--tang)">낭푼</h3><p style="font-size:22px">넓고 큰 그릇, <b>"양푼"</b></p></div>
+   <div class="card"><h3>몬딱 낭푼밥상</h3><p style="font-size:22px">다 함께 둘러앉아 <b>나눠 먹는 양푼 밥상</b></p></div>
+  </div>
+  <div class="col" style="flex:1.25"><img class="shot" src="img/title.jpg" alt="시작 화면"><div class="cap">시작 화면 · 낭푼 그릇 위에 올린 로고</div></div>
+ </div>
+ <div class="note">※ 방언 풀이는 확인 중인 초안이에요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 4 기획 의도 -->
+<section class="slide"><div class="pad">
+ <span class="tag">1. 어떤 게임인가요?</span>
+ <h2>왜 이 게임을 만들었나요?</h2>
+ <p class="lead">전공(식품생명공학)과 제주를 잇는, 놀면서 배우는 향토음식 게임</p>
+ <div class="grid3">
+  <div class="card"><div class="num">놀이</div><h3 style="margin-top:10px">재미있게</h3><p>타이쿤 게임의 재미(모으기 · 요리 · 장사 · 성장)를 그대로 살렸어요.</p></div>
+  <div class="card"><div class="num" style="color:var(--oreum)">배움</div><h3 style="margin-top:10px">자연스럽게</h3><p>요리를 만들 때마다 큐카드로 유래 · 건강 정보 · 제철을 알려 줘요.</p></div>
+  <div class="card"><div class="num" style="color:var(--sea)">제주</div><h3 style="margin-top:10px">제주답게</h3><p>제주말, 오일장, 해녀 물질, 돌하르방, 초가, 돌담을 곳곳에 담았어요.</p></div>
+ </div>
+ <div class="card" style="margin-top:20px"><h3>누가 하면 좋을까요?</h3><p>제주 여행을 계획 중이거나 다녀온 관광객, 아이와 함께 배우고 싶은 가족, 제주 음식을 다시 보고 싶은 도민</p></div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 5 게임 한 바퀴 -->
+<section class="slide"><div class="pad">
+ <span class="tag">1. 어떤 게임인가요?</span>
+ <h2>게임 한 바퀴</h2>
+ <p class="lead">모으고 → 요리하고 → 대접하고 → 키우면 → 새 요리가 열려요</p>
+ <div class="loop">
+  <div class="st"><img src="img/field.jpg" alt="밭"><b>① 모으기</b><span>밭 · 목장 · 숲 · 바다에서 재료 수확</span></div><div class="ar">›</div>
+  <div class="st"><img src="img/mg-fire.jpg" alt="요리"><b>② 요리하기</b><span>낭푼에 재료 넣고 레시피 순서 미니게임</span></div><div class="ar">›</div>
+  <div class="st"><img src="img/home-customers.jpg" alt="손님"><b>③ 대접하기</b><span>마당에 온 손님에게 음식 내주기</span></div><div class="ar">›</div>
+  <div class="st"><img src="img/ledger.jpg" alt="가게"><b>④ 키우기</b><span>매출로 가게를 꾸미고 자리 늘리기</span></div>
+ </div>
+ <ul class="pts sm" style="margin-top:22px">
+  <li>조작은 키보드만: <b>방향키</b> 이동(두 번 누르면 달리기) · <b>Space</b> 하기 · <b>B</b> 구덕 · <b>E</b> 먹기 · <b>Tab</b> 지도 · <b>휠</b> 확대</li>
+  <li>설치 없이 <b>인터넷 브라우저에서 바로</b> 실행되고, 진행 상황은 자동 저장돼요.</li>
+ </ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 6 시작 화면 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>시작 화면 · <span class="k">혼저 옵서예!</span></h2>
+ <div class="row" style="margin-top:14px">
+  <div class="col" style="flex:1.6"><img class="shot" src="img/title.jpg" alt="시작 화면"></div>
+  <div class="col">
+   <ul class="pts sm">
+    <li>할망, 삼춘, 해녀 삼춘, 마을 사람들이 <b>손 흔들며 인사</b>해요.</li>
+    <li>로고는 후보 6가지(A~F)를 만들어 비교한 뒤, <b>두 줄 로고 + 은은한 낭푼 그릇</b>으로 정했어요.</li>
+    <li>"몬딱"은 오름 초록, "낭푼밥상"은 감귤 주황.</li>
+    <li>왼쪽 위에 <b>오늘 날짜와 제주 날씨</b>가 나와요.</li>
+   </ul>
+   <img class="shot" src="img/title-snow.jpg" alt="눈 오는 날 시작 화면" style="margin-top:10px"><div class="cap">눈 오는 날 연출</div>
+  </div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 7 캐릭터 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>나를 닮은 손주 꾸미기</h2>
+ <div class="row" style="margin-top:14px">
+  <div class="col" style="flex:1.6"><img class="shot" src="img/custom.jpg" alt="캐릭터 꾸미기"></div>
+  <div class="col">
+   <ul class="pts sm">
+    <li>피부 4 · 눈 모양 7 · 얼굴 7 · <b>머리 모양 9</b> · 머리 색 6</li>
+    <li>상의 색 <b>20가지</b>: 팬톤 느낌의 잔잔한 색 14가지 추가 (오트밀, 세이지, 더스티 블루 …)</li>
+    <li>하의 9가지: 흰색 · 검은색 · 진청 · 연청 추가</li>
+    <li>상의 무늬: 단색 · <b>감귤무늬</b> · 줄무늬 · 땡땡이</li>
+    <li>새 머리 <b>옆 양갈래 · 땋은 양갈래</b>는 팔과 구덕 동작에 닿지 않게 위치를 계산했어요.</li>
+   </ul>
+  </div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 8 지도 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>제주 지도 · 11곳을 오가요</h2>
+ <div class="row" style="margin-top:14px">
+  <div class="col" style="flex:1.7"><img class="shot" src="img/map.jpg" alt="제주 지도"></div>
+  <div class="col">
+   <ul class="pts sm">
+    <li><b>Tab</b>을 누르면 제주 지도가 열려요.</li>
+    <li>육지: 할망 집 · 할망 정지(부엌) · 마을 밭 · 목장 · 오름과 숲 · 오일장</li>
+    <li>바다: 갯바위 바닷가 · 얕은 바다 · 깊은 바다 · 먼바다 · 밤바다 낚시</li>
+    <li>레벨이 오르면 새 지역이 열려요.</li>
+    <li>11차 업데이트에서 땅 지역 5곳을 <b>좌우 · 앞쪽으로 넓히고</b> 들꽃길 · 돌담을 더했어요.</li>
+   </ul>
+  </div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 9 마을 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>할망 집과 정지</h2>
+ <div class="grid2" style="margin-top:12px">
+  <div><img class="shot" src="img/home-grandma.jpg" alt="할망 집"><div class="cap">할망 집 마당 · 초가, 돌담, 장독대, 누렁이</div></div>
+  <div><img class="shot" src="img/kitchen.jpg" alt="할망 정지"><div class="cap">할망 정지(부엌) · 솥, 구덕, 옹기, 낭푼</div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:16px">
+  <li>할망과 이야기하면 <b>부탁(이야기 이벤트)</b>과 히든 메뉴 힌트를 들을 수 있어요.</li>
+  <li>정지 안의 옛 부엌 도구를 살펴보면 <b>정지 도구 도감</b>에 기록돼요.</li>
+ </ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 10 육지 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>육지에서 모으기</h2>
+ <div class="grid3" style="margin-top:12px">
+  <div><img class="shot" src="img/field.jpg" alt="마을 밭"><div class="cap">마을 밭 · 메밀, 무, 감저(고구마), 늙은호박</div></div>
+  <div><img class="shot" src="img/ranch.jpg" alt="목장"><div class="cap">목장 · 흑돼지, 목장 삼춘 돕기</div></div>
+  <div><img class="shot" src="img/forest.jpg" alt="오름과 숲"><div class="cap">오름과 숲 · 고사리, 표고버섯</div></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>감귤나무 흔들기 · 네잎클로버</h3><p>감귤 · 한라봉은 나무를 흔들어 따고, 가끔 반짝이는 네잎클로버가 나타나요.</p></div>
+  <div class="card"><h3>계절에 따라 달라지는 제철</h3><p>실제 달을 기준으로 제철 재료와 요리가 바뀌어요. 지금은 <b style="color:var(--tang)">겨울 감귤 철</b>!</p></div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 11 바다 -->
+<section class="slide"><div class="pad">
+ <span class="tag b">2. 제주를 돌아다녀요</span>
+ <h2>바다에서 모으기</h2>
+ <div class="grid3" style="margin-top:12px">
+  <div><img class="shot" src="img/rock.jpg" alt="갯바위"><div class="cap">갯바위 · 보말, 미역, 우뭇가사리</div></div>
+  <div><img class="shot" src="img/deep-suit.jpg" alt="깊은 바다"><div class="cap">깊은 바다 · 해녀복으로 갈아입고 물질</div></div>
+  <div><img class="shot" src="img/night.jpg" alt="밤바다 낚시"><div class="cap">밤바다 낚시 · 갈치, 한치</div></div>
+ </div>
+ <div class="grid2" style="margin-top:14px">
+  <div class="row" style="gap:14px"><img class="shot" src="img/shallow.jpg" alt="얕은 바다" style="width:50%"><img class="shot" src="img/boat.jpg" alt="먼바다" style="width:50%"></div>
+  <ul class="pts sm"><li>얕은 바다 · 깊은 바다에서 <b>테왁</b>을 띄우고 성게 · 전복 · 뿔소라를 따요.</li><li>배를 타고 먼바다 · 밤바다로 나가 <b>낚시 미니게임</b>으로 옥돔 · 갈치를 잡아요.</li></ul>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 12 오일장 -->
+<section class="slide"><div class="pad">
+ <span class="tag g">2. 제주를 돌아다녀요</span>
+ <h2>오일장 · 사고 팔기</h2>
+ <div class="grid2" style="margin-top:12px">
+  <div><img class="shot" src="img/market.jpg" alt="오일장"><div class="cap">오일장 거리 · 과일·채소 골목, 장 보러 온 사람들</div></div>
+  <div><img class="shot" src="img/market-shop.jpg" alt="오일장 이모"><div class="cap">오일장 이모 · 제철 재료는 더 비싸게 팔려요</div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:16px">
+  <li>오늘 날짜에 맞춰 <b>오늘 열린 오일장</b> 이름이 바뀌어요. (실제 장날은 꼭 확인하라는 안내 포함)</li>
+  <li>쌀 · 자리돔 · 멜 · 차조 · 팥을 사고, 모은 감귤 · 보말 등을 팔아 돈을 벌어요. 구덕(가방)도 키울 수 있어요.</li>
+ </ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 13 요리 -->
+<section class="slide"><div class="pad">
+ <span class="tag">3. 요리하고 배워요</span>
+ <h2>낭푼 정지 · 레시피 순서 미니게임</h2>
+ <div class="grid3" style="margin-top:12px">
+  <div><img class="shot" src="img/cook.jpg" alt="재료 넣기"><div class="cap">① 구덕 속 재료를 낭푼에 넣기</div></div>
+  <div><img class="shot" src="img/mg-chop.jpg" alt="썰기"><div class="cap">② 썰기: Space 연타</div></div>
+  <div><img class="shot" src="img/mg-fire.jpg" alt="불 조절"><div class="cap">③ 불 조절: 초록 칸에서 Space</div></div>
+ </div>
+ <table style="margin-top:16px">
+  <tr><th>단계</th><th>조작</th><th>단계</th><th>조작</th></tr>
+  <tr><td><b>썰기</b></td><td>Space 빠르게 연타</td><td><b>불 조절</b></td><td>바늘이 초록 칸에 오면 Space</td></tr>
+  <tr><td><b>반죽 · 젓기</b></td><td>↑↓ / ←→ 번갈아 누르기</td><td><b>말기 · 담기</b></td><td>타이밍 맞춰 Space</td></tr>
+ </table>
+ <div class="note">결과는 별 1~3개. 별 3개면 한 그릇 더! 설정에서 "쉬움"을 고르면 누르는 횟수가 줄고 초록 칸이 넓어져요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 14 큐카드 -->
+<section class="slide"><div class="pad">
+ <span class="tag">3. 요리하고 배워요</span>
+ <h2>제주 향토음식 큐카드</h2>
+ <div class="grid2" style="margin-top:12px">
+  <div><img class="shot" src="img/card.jpg" alt="큐카드 앞면"><div class="cap">앞면 · 재료, 유래, 건강 · 알쓸 (2~3줄)</div></div>
+  <div><img class="shot" src="img/card-more.jpg" alt="큐카드 뒷면"><div class="cap">뒷면(→) · 긴 이야기, 제철, 방언 풀이</div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:16px">
+  <li>처음 만든 요리마다 큐카드가 열리고 <b>도감</b>에 모여요.</li>
+  <li>설문에서 가장 원한 내용이 <b>"유래와 얽힌 이야기"</b>, 길이는 <b>2~3줄</b> → 앞면 짧게, 뒷면 자세히.</li>
+ </ul>
+ <div class="note">※ 큐카드의 유래 · 건강 · 제철 내용은 확인 중인 초안이에요. 고증 검수가 필요해요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 15 히든 메뉴 · 도감 -->
+<section class="slide"><div class="pad">
+ <span class="tag">3. 요리하고 배워요</span>
+ <h2>요리 20가지 · 그중 <span class="k">히든 메뉴 9가지</span></h2>
+ <div class="row" style="margin-top:12px">
+  <div class="col" style="flex:1.5"><img class="shot" src="img/book.jpg" alt="큐카드 도감"><div class="cap">큐카드 도감 · 진행 막대와 모음 보상</div></div>
+  <div class="col">
+   <img class="shot" src="img/card-hidden.jpg" alt="히든 메뉴 발견"><div class="cap">히든 메뉴 발견!</div>
+   <ul class="pts sm" style="margin-top:12px">
+    <li><b>향토음식 11</b>: 빙떡, 몸국, 성게미역국, 전복죽, 옥돔국, 갈치국, 자리물회, 멜국, 오메기떡 …</li>
+    <li><b>히든 9</b>: 비법 노트에 조합이 없어요. 직접 섞어 보거나 할망 힌트로 찾아요.</li>
+    <li>4 · 8 · 12 · 16 · 20장 모으면 보상, 다 모으면 <b>황금 낭푼</b>!</li>
+   </ul>
+  </div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 16 방언 -->
+<section class="slide"><div class="pad">
+ <span class="tag">3. 요리하고 배워요</span>
+ <h2>제주말 · 말풀이와 방언 사전</h2>
+ <div class="grid2" style="margin-top:12px">
+  <div><img class="shot" src="img/talk.jpg" alt="대화 말풀이"><div class="cap">대화에 방언이 나오면 초록 띠로 뜻을 알려 줘요</div></div>
+  <div><img class="shot" src="img/dialect.jpg" alt="방언 사전"><div class="cap">들은 말이 하나씩 채워지는 방언 사전 (23개)</div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:16px">
+  <li>설문: 방언이 나와도 좋다 62%, <b>"뜻 설명이 있다면"</b> 34% → 말풀이 장치 추가</li>
+  <li>도민처럼 이미 아는 사람은 설정에서 <b>"설명 간단히"</b>로 줄일 수 있어요.</li>
+ </ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 17 손님 · 가게 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">4. 가게를 키워요</span>
+ <h2>손님 대접과 가게 관리</h2>
+ <div class="grid3" style="margin-top:12px">
+  <div><img class="shot" src="img/home-customers.jpg" alt="손님"><div class="cap">손님이 원하는 음식을 머리 위에 보여 줘요</div></div>
+  <div><img class="shot" src="img/ledger.jpg" alt="매출 장부"><div class="cap">매출 장부 · 오늘 매출, 날짜별 그래프</div></div>
+  <div><img class="shot" src="img/deco.jpg" alt="가게 꾸미기"><div class="cap">가게 꾸미기 7종</div></div>
+ </div>
+ <div class="grid3" style="margin-top:16px">
+  <div class="card"><h3>꾸미기</h3><p>동백 화분, 귤빛 파라솔, 줄전구, 꼬마 돌하르방 … 꾸밀수록 인기도 ↑, 손님이 팁도 줘요.</p></div>
+  <div class="card"><h3>키우기</h3><p>자리 3 → 5개, 한 번에 더 만드는 할망 가마솥, 손님을 부르는 반짝 간판</p></div>
+  <div class="card"><h3>가게 등급</h3><p>새내기 → 동네 단골집 → 소문난 낭푼집 → 제주 대표 맛집</p></div>
+ </div>
+ <div class="note">※ 매출 장부 사진의 숫자는 발표용으로 넣은 예시 데이터예요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 18 먹기 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">4. 가게를 키워요</span>
+ <h2>내가 만든 음식, 내가 먹기</h2>
+ <div class="row" style="margin-top:12px">
+  <div class="col"><img class="shot" src="img/eat-menu.jpg" alt="먹기 메뉴"><div class="cap">E키 · 무엇을 먹을까?</div></div>
+  <div class="col"><img class="shot" src="img/eat-closeup.jpg" alt="먹는 모습"><div class="cap">냠냠! 하트와 함께 발걸음이 가벼워져요</div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:16px">
+  <li>감귤 · 한라봉, 직접 만든 요리를 먹으면 잠시 <b>이동 속도가 빨라져요</b>. (요리가 가장 오래가요)</li>
+  <li>생활 게임처럼 "내가 키우고 만든 걸 먹는" 소소한 재미를 더했어요.</li>
+ </ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 19 실시간 -->
+<section class="slide"><div class="pad">
+ <span class="tag b">4. 가게를 키워요</span>
+ <h2>진짜 제주와 이어지는 게임</h2>
+ <div class="row" style="margin-top:12px">
+  <div class="col" style="flex:1.4"><img class="shot" src="img/title-snow.jpg" alt="눈 오는 날"><div class="cap">날씨에 따라 비 · 눈 · 바람이 화면에 나타나요</div></div>
+  <div class="col">
+   <ul class="pts sm">
+    <li><b>실제 날짜 · 시간</b>에 따라 아침 · 낮 · 노을 · 밤 하늘이 바뀌어요.</li>
+    <li><b>실시간 제주 날씨</b>를 불러와 비 · 눈 · 바람을 연출해요. (불러올 수 없을 땐 가짜 날씨를 진짜처럼 보여 주지 않고 안내해요)</li>
+    <li><b>제철</b>: 지금 달에 맞는 재료 · 요리가 더 인기 있어요.</li>
+    <li><b>오일장</b>: 오늘 열리는 장 이름을 보여 줘요.</li>
+   </ul>
+  </div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 20 설문 반영 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">5. 어떻게 만들었나요?</span>
+ <h2>설문 리포트를 게임에 반영했어요</h2>
+ <table style="margin-top:14px">
+  <tr><th style="width:46%">설문에서 나온 의견</th><th>게임에 생긴 것</th></tr>
+  <tr><td>방언은 좋지만 <b>뜻 설명</b>이 필요해요 (34%)</td><td>대화 말풀이 띠 · 방언 사전 탭</td></tr>
+  <tr><td>큐카드는 <b>유래 이야기</b>, 길이는 <b>2~3줄</b></td><td>앞면 2~3줄 · 뒷면 "더 알아보기"</td></tr>
+  <tr><td>모으는 재미는 <b>도감 완성</b> (46%)</td><td>도감 진행 막대 · 단계별 보상 · 황금 낭푼</td></tr>
+  <tr><td>도민 일부는 설명이 <b>방해</b>된다</td><td>설정 "음식 · 방언 설명: 간단히"</td></tr>
+  <tr><td>그만두는 이유 1위 <b>난이도 · 대기 시간</b></td><td>설정 "요리 미니게임: 쉬움"</td></tr>
+  <tr><td><b>제철 재료</b>를 알 수 있으면 좋다 (78%)</td><td>실제 달 기준 제철 이벤트</td></tr>
+  <tr><td>자리돔 · 멜국 같은 <b>동네 음식</b>도</td><td>자리물회 · 멜국 · 오메기떡 추가</td></tr>
+ </table>
+ <div class="note">※ 이번 설문 응답 50건은 폼 점검용 가상 데이터예요. 실제 응답을 모으면 다시 반영할 예정이에요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 21 개발 과정 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">5. 어떻게 만들었나요?</span>
+ <h2>개발 과정 · AI와 함께 14번 고쳐 만들기</h2>
+ <div class="row" style="margin-top:8px">
+  <div class="col tl">
+   <div class="it"><div class="d g">12/14</div><div class="x"><b>기획서 · 디자인 시안</b><br>게임 기획서, 웹 디자인 시안, 첫 버전(1~6차)</div></div>
+   <div class="it"><div class="d">12/15</div><div class="x"><b>7차</b> 할망 오프닝, 상의 무늬, 동물, 네잎클로버, 이야기 이벤트</div></div>
+   <div class="it"><div class="d">12/15</div><div class="x"><b>8차</b> 동작 · 제주 색감 · 실시간 날짜/날씨 · 충돌 정리 · 오일장</div></div>
+   <div class="it"><div class="d">12/15</div><div class="x"><b>9차</b> 휠 확대, 달리기, 새 제주 지도, 그래픽 개선</div></div>
+   <div class="it"><div class="d">12/15</div><div class="x"><b>10차</b> 감귤무늬 통일, 얼굴 꾸미기, 제주 푸른밤 색감</div></div>
+  </div>
+  <div class="col tl">
+   <div class="it"><div class="d o">12/15</div><div class="x"><b>11차</b> 요리 미니게임, 히든 메뉴, 먹기, 가게 관리, 넓은 맵</div></div>
+   <div class="it"><div class="d o">12/16</div><div class="x"><b>12차</b> 설문 반영: 방언 뜻풀이, 큐카드 더 보기, 도감 보상, 제철</div></div>
+   <div class="it"><div class="d o">12/16</div><div class="x"><b>13차</b> 로고, 손 흔드는 마을 사람들, 잔잔한 옷 색</div></div>
+   <div class="it"><div class="d o">12/16</div><div class="x"><b>14차</b> 양갈래 · 땋은 머리, 로고 후보 6가지 → 그릇 엠블럼</div></div>
+   <div class="it"><div class="d g">12/16</div><div class="x"><b>공개</b> 개인정보 가리고 GitHub Pages로 누구나 접속</div></div>
+  </div>
+ </div>
+ <div class="note">모든 변경은 깃허브에 버전별로 저장돼 있어서, 마음에 안 들면 언제든 이전 모습으로 되돌릴 수 있어요.</div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 22 기술 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">5. 어떻게 만들었나요?</span>
+ <h2>무엇으로 만들었나요?</h2>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><div class="num">1<small>개 파일</small></div><p style="margin-top:8px">게임 전체가 HTML 파일 하나(약 240KB). 그림 파일 없이 모두 코드로 그려요.</p></div>
+  <div class="card"><div class="num" style="color:var(--sea)">3D</div><p style="margin-top:8px">Three.js로 마을 · 바다 · 캐릭터를 그리고, 화면 글씨와 메뉴는 Canvas로 그려요.</p></div>
+  <div class="card"><div class="num" style="color:var(--oreum)">AI</div><p style="margin-top:8px">Claude Code와 대화하며 기획 → 제작 → 테스트 → 수정을 반복했어요.</p></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><div class="num">11<small>지역</small></div></div>
+  <div class="card"><div class="num">20<small>요리 (히든 9)</small></div></div>
+  <div class="card"><div class="num">25<small>재료 · 23 방언</small></div></div>
+ </div>
+ <ul class="pts sm" style="margin-top:18px"><li>저장: 브라우저 저장소(자동 저장) · 날씨: Open-Meteo · 배포: GitHub Pages</li></ul>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 23 어려웠던 점 -->
+<section class="slide"><div class="pad">
+ <span class="tag s">5. 어떻게 만들었나요?</span>
+ <h2>어려웠던 점과 해결</h2>
+ <table style="margin-top:14px">
+  <tr><th style="width:38%">문제</th><th>해결</th></tr>
+  <tr><td>실사풍 질감을 넣었더니 얼굴이 <b>울퉁불퉁</b>해짐</td><td>사람은 매끈한 재질로 되돌리고, 땅 · 소품에만 질감 유지</td></tr>
+  <tr><td>긴 머리가 걷거나 손 흔들 때 <b>팔과 겹침</b></td><td>긴 머리를 빼고, 머리끝이 어깨 위 · 몸 뒤에 오는 양갈래로 교체</td></tr>
+  <tr><td>요리가 늘자 진열대 · 먹기 메뉴가 <b>화면 밖으로 넘침</b></td><td>남은 음식만 보여 주고, 3줄씩 넘겨 보게 정리</td></tr>
+  <tr><td>아티팩트 화면에선 <b>실시간 날씨 연결이 막힘</b></td><td>가짜 날씨를 보여 주지 않고 안내 · GitHub Pages에선 정상 작동</td></tr>
+  <tr><td>저장소 공개 시 <b>실명 · 이메일 노출</b> 걱정</td><td>커밋 기록을 깃허브 아이디와 가리기용 주소로 모두 바꾼 뒤 공개</td></tr>
+ </table>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 24 앞으로 -->
+<section class="slide"><div class="pad">
+ <span class="tag">6. 앞으로</span>
+ <h2>남은 과제</h2>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>내용 다듬기</h3><p>· 큐카드 · 방언 · 제철 내용 고증 검수(도민 · 전문가)<br>· 실제 설문 응답으로 다시 분석<br>· 메뉴 사진 · 일러스트 추가</p></div>
+  <div class="card"><h3>재미 더하기</h3><p>· 계절 · 명절 한정 이벤트(설날 · 추석)<br>· 가게 확장 단계 더하기<br>· 함께 하는 협동 요리 모드</p></div>
+  <div class="card"><h3>더 많은 사람에게</h3><p>· 영어 등 다른 언어 지원<br>· 터치 조작(모바일) 검토<br>· 아이와 함께 보는 쉬운 설명</p></div>
+  <div class="card"><h3>실제 제주와 연결</h3><p>· 게임 속 음식을 맛볼 수 있는 지역 안내<br>· 여행 코스와 연계<br>(실제 가게 정보는 확인 후 반영)</p></div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+<!-- 25 링크 -->
+<section class="slide"><div class="pad">
+ <span class="tag">직접 해 보기</span>
+ <h2>지금 바로 플레이해 보세요!</h2>
+ <div class="row" style="margin-top:20px;align-items:flex-start">
+  <div class="col">
+   <a class="link" href="https://noeynoesg.github.io/mondak-nangpun/" target="_blank">noeynoesg.github.io/mondak-nangpun<small>게임 바로 하기 (PC · 키보드)</small></a>
+   <a class="link" href="https://noeynoesg.github.io/mondak-nangpun/presentation/" target="_blank">noeynoesg.github.io/mondak-nangpun/presentation<small>이 발표자료</small></a>
+   <a class="link" href="https://github.com/noeynoesg/mondak-nangpun" target="_blank">github.com/noeynoesg/mondak-nangpun<small>코드와 버전 기록</small></a>
+  </div>
+  <div class="col"><img class="shot" src="img/home-customers.jpg" alt="게임 화면"><h2 style="text-align:center;margin-top:22px">고맙수다! <span class="k">감사합니다</span></h2></div>
+ </div>
+</div><div class="foot">몬딱 낭푼밥상</div></section>
+
+</div>
+<div class="ui"><button id="prev">◀ 이전</button><span id="cnt"></span><button id="next">다음 ▶</button><button id="fs">전체 화면</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720)*.96;S.forEach(s=>s.style.transform=(s.classList.contains('on')?'':'')+`scale(${k})`)}
+function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));document.getElementById('cnt').textContent=`${cur+1} / ${S.length}`;document.getElementById('bar').style.width=`${(cur+1)/S.length*100}%`;history.replaceState(null,'','#'+(cur+1));fit()}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);if(e.key==='f'||e.key==='F')toggleFs()});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/2?cur+1:cur-1)});
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}document.getElementById('fs').onclick=toggleFs;
+addEventListener('resize',fit);show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
