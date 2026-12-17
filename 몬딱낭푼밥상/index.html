@@ -466,16 +466,18 @@ function makeChar0(o){
 function lookParts(o,head,body,arms){const L=o.look,hand=grp(arms[1],0,-.3,0);
  const shades=()=>{[-1,1].forEach(s=>add(head,G.box(.15,.085,.03),'#1E1E24',s*.14,.01,.395,{cs:false}));add(head,G.box(.08,.02,.02),'#1E1E24',0,.03,.4,{cs:false})};
  const pack=(col,w,h)=>{add(body,G.box(w,h,.16),col,0,.72,-.27);add(body,G.box(w*.8,.08,.06),dk(col,.2),0,.6,-.36,{cs:false});[-1,1].forEach(s=>rod(body,V3(s*.1,.9,-.18),V3(s*.11,.62,.19),.018,dk(col,.25)))};
- const cap=col=>{add(head,new THREE.SphereGeometry(.45,24,14,0,PI*2,0,PI*.5),col,0,.05,-.01);add(head,new THREE.CylinderGeometry(.26,.26,.025,18,1,false,-PI/2,PI),dk(col,.15),0,.17,.24,{s:[1,1,1.2],r:[-.12,0,0]})};
+ /* 모자는 머리카락 위에 살짝 얹는 크기로 (밀짚모자처럼) */
+ const topG=()=>{const g=grp(head,0,.32,-.02);g.rotation.x=-.12;return g};
+ const cap=col=>{const g=topG();add(g,new THREE.SphereGeometry(.34,22,12,0,PI*2,0,PI*.5),col,0,0,0,{s:[1,.62,1]});add(g,new THREE.CylinderGeometry(.24,.24,.025,18,1,false,-PI/2,PI),dk(col,.15),0,.01,.2,{s:[1,1,1.15]});add(g,G.sph(.03,8,6),dk(col,.2),0,.21,0)};
  const towel=()=>add(body,new THREE.TorusGeometry(.13,.04,8,18),'#F4F1EA',0,.94,.02,{r:[PI/2-.15,0,0]});
- if(L==='citrus'){add(head,new THREE.SphereGeometry(.47,24,16,0,PI*2,0,PI*.5),'#F28C28',0,.06,0);add(head,G.cyl(.48,.5,.06,24),'#E2711D',0,.07,0);
-  for(let i=0;i<10;i++){const a=i*.63,b=.3+(i%3)*.32;add(head,G.sph(.018,6,4),'#E06A10',Math.sin(b)*Math.cos(a)*.47,.06+Math.cos(b)*.47,Math.sin(b)*Math.sin(a)*.47,{cs:false})}
-  add(head,G.cyl(.025,.03,.09,6),'#6B5A2A',0,.56,0);add(head,G.sph(.1,10,8),'#4E9A3A',.09,.57,.02,{s:[1.5,.22,.75],r:[0,.5,.3]})}
+ if(L==='citrus'){const g=topG(),OR='#E35A05';add(g,G.cyl(.33,.52,.11,26),'#E8650C',0,0,0);add(g,G.cyl(.29,.33,.2,22),OR,0,.15,0);add(g,new THREE.SphereGeometry(.29,22,12,0,PI*2,0,PI*.5),OR,0,.25,0,{s:[1,.5,1]});
+  for(let i=0;i<6;i++){const a=i*PI/3;add(g,G.box(.012,.2,.012),dk(OR,.12),Math.sin(a)*.305,.15,Math.cos(a)*.305,{r:[0,a,0],cs:false})}
+  add(g,G.cyl(.016,.022,.09,8),'#2F9A3F',0,.43,0);[-1,1].forEach(s=>add(g,G.sph(.06,10,8),'#3FAE49',s*.06,.49,0,{s:[1.5,.32,.8],r:[0,0,s*.55]}))}
  if(L==='camera'){shades();cap('#E8E2D0');add(body,new THREE.TorusGeometry(.16,.012,5,18),'#2A2A30',0,.86,.04,{r:[PI/2-.5,0,0],cs:false});add(body,G.box(.17,.11,.07),'#2A2A30',0,.74,.23);add(body,G.cyl(.045,.045,.06,12),'#55555E',0,.74,.29,{r:[PI/2,0,0]});add(body,G.cyl(.03,.03,.02,10),'#9FD8F0',0,.74,.32,{r:[PI/2,0,0],cs:false})}
  if(L==='farmer'){towel();rod(hand,V3(0,.3,-.06),V3(0,-.5,.14),.022,'#A8783E');add(hand,G.box(.12,.03,.03),'#A8783E',0,.31,-.06);add(hand,G.box(.17,.22,.025),'#8A9096',0,-.64,.17,{r:[.25,0,0]});[[.09,.42,.21],[-.08,.4,.2]].forEach(p=>add(body,G.sph(.04,6,5),'#7A5A3A',p[0],p[1],p[2],{s:[1.4,.8,.4],cs:false}))}
  if(L==='galot')towel();
- if(L==='scarf'){add(head,new THREE.SphereGeometry(.47,24,16,0,PI*2,0,PI*.5),'#F4F1EA',0,.08,-.04,{r:[.28,0,0]});add(head,G.sph(.07,8,6),'#E8E2D0',0,.5,.18);[-1,1].forEach(s=>add(head,G.sph(.05,8,6),'#E8E2D0',s*.07,.5,.21,{s:[1,.6,.6]}))}
- if(L==='pajama'){const cg=grp(head,.05,.36,-.05);cg.rotation.z=-.45;add(cg,G.cone(.36,.6,16),'#C9D8EE',0,.25,0);add(cg,G.sph(.08,10,8),'#FFFFFF',0,.56,0);add(cg,G.cyl(.37,.37,.07,16),'#FFFFFF',0,-.03,0)}
+ if(L==='scarf'){const g=topG();add(g,new THREE.SphereGeometry(.4,22,12,0,PI*2,0,PI*.42),'#F4F1EA',0,-.18,0);add(g,G.sph(.06,8,6),'#E8E2D0',0,.2,.2);[-1,1].forEach(s=>add(g,G.sph(.05,8,6),'#E8E2D0',s*.07,.2,.23,{s:[1,.6,.6]}))}
+ if(L==='pajama'){const cg=grp(head,.04,.38,-.04);cg.rotation.z=-.4;add(cg,G.cone(.29,.52,16),'#C9D8EE',0,.24,0);add(cg,G.sph(.07,10,8),'#FFFFFF',0,.51,0);add(cg,G.cyl(.3,.3,.06,16),'#FFFFFF',0,0,0)}
  if(L==='uniform'){add(body,G.box(.13,.13,.02),'#FFFFFF',0,.84,.205,{r:[-.2,0,0],cs:false});add(body,G.box(.04,.15,.02),'#B5303A',0,.79,.215,{r:[-.12,0,0],cs:false});add(body,G.box(.06,.025,.015),'#E8C860',-.1,.78,.205,{cs:false});pack('#3A3A40',.3,.32)}
  if(L==='hiker'){cap('#4E6A86');pack('#4E6A86',.32,.42);add(body,G.cyl(.06,.06,.32,10),'#C9A04A',0,.96,-.27,{r:[0,0,PI/2]});rod(hand,V3(0,.1,0),V3(0,-.7,.12),.014,'#9AA0A8');add(hand,G.cyl(.03,.03,.06,8),'#2A2A30',0,.1,0)}
  if(L==='angler'){add(body,new THREE.CylinderGeometry(.19,.23,.3,16),'#7A8A5A',0,.69,0);[-1,1].forEach(s=>add(body,G.box(.08,.07,.03),'#6A7A4A',s*.09,.66,.205,{cs:false}));rod(hand,V3(0,0,0),V3(0,1.3,-.55),.014,'#3A3030');add(hand,G.cyl(.04,.04,.05,10),'#55555E',0,.08,-.03,{r:[0,0,PI/2]})}
