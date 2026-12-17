@@ -859,7 +859,7 @@ function updateCustomers(dt){
  customers=customers.filter(q=>{if(q.gone)world.g.remove(q.ch.root);return!q.gone});
 }
 function cNear(){let b=null,bd=2.6;for(const q of customers){if(q.st!=='sit')continue;const d=Math.hypot(q.x-P.x,q.z-P.z);if(d<bd){bd=d;b=q}}return b}
-function cBub(x,y,s,who,ai,a){c.save();c.globalAlpha=Math.max(0,Math.min(1,a));const tag=who+(ai?' · AI':''),w=Math.max(tw(s,16),tw(tag,12))+28,h=46;rr(x-w/2,y-h,w,h,14,'#FFFDF5',O,2.5);poly([[x-7,y-1],[x+7,y-1],[x,y+9]],'#FFFDF5',null);T(tag,x-w/2+14,y-h+15,12,ai?'#8E6BB0':'#C2410C','left');T(s,x-w/2+14,y-h+34,16,'#4A3423','left');c.restore()}
+function cBub(x,y,s,who,ai,a){c.save();c.globalAlpha=Math.max(0,Math.min(1,a));const tag=who,w=Math.max(tw(s,16),tw(tag,12))+28,h=46;rr(x-w/2,y-h,w,h,14,'#FFFDF5',O,2.5);poly([[x-7,y-1],[x+7,y-1],[x,y+9]],'#FFFDF5',null);T(tag,x-w/2+14,y-h+15,12,'#C2410C','left');T(s,x-w/2+14,y-h+34,16,'#4A3423','left');c.restore()}
 function serve(q){if(!(S.stock[q.d]>0)){toast(`${josa(q.d,'이','가')} 없어요. 낭푼에서 만들어 와요!`);return}
  const r0=RC.find(x=>x.id===q.d),r={p:seaDish(q.d)?Math.round(r0.p*1.3):r0.p},tip=Math.random()<popul()*.05?5+Math.floor(popul()*1.5):0;S.stock[q.d]--;S.coin+=r.p+tip;S.served++;recordSale(q.d,r.p+tip);addXP(4);float3(q.x,2.2,q.z,`+${r.p}원`+(tip?` (팁 +${tip})`:''),'#C2410C');q.rvT=q.rv?4:0;if(!q.rv)float3(q.x,2.6,q.z,'고맙수다!','#C2410C');q.st='out';save()}
 
