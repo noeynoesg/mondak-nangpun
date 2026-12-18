@@ -200,7 +200,7 @@ function fresh(){return{v:2,name:'손주',skin:0,hs:0,hc:0,fit:0,top:0,bot:0,lv:
 let S=fresh(),mode='title',ov=null,time=0,trans=null;
 const P={x:0,z:2,vx:0,vz:0,ry:0,act:null,dust:0};
 let cloverT=20,windT=0,gmB={s:'',t:0,n:4},customers=[],spawnT=3,floats=[],toasts=[],lvQ=[],fly=[],world=null;
-let tSel=0,cRow=0,op=null,hasSave=false;const HUDS={xp:0,lv:0,coin:0,coinT:null,coinAt:-9},BUMP={};
+let tSel=0,cRow=0,op=null,hasSave=false,newAsk=0;const HUDS={xp:0,lv:0,coin:0,coinT:null,coinAt:-9},BUMP={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2){const o=Object.assign(fresh(),s);if(o.hs===4)o.hs=1;if(o.fit===1)o.fit=0;return o}}catch(e){}return null};
 const me=()=>({skin:SKIN[S.skin],hair:HAIRC[S.hc],hs:S.hs===4?11:S.hs===9?10:S.hs,fit:S.fit,top:TOPS[S.top],pat:S.pat||0,bot:BOTS[S.bot],eye:S.eye||0,face:S.face||0});
@@ -1283,7 +1283,7 @@ function updTitle(dt){titleSetup();titleCast();animCast(dt);animChar(PC,dt,0,'wa
  const a=time*.15;CAM.position.set(-4.5+Math.sin(a)*1.2,5.4,11.8);CAM.lookAt(-5,1.1,0);
  if(ov)return updOv();
  if(hit('ArrowLeft'))tSel=(tSel+3)%4;if(hit('ArrowRight'))tSel=(tSel+1)%4;
- if(OK()){pressAt=time;if(tSel===0){S=fresh();cRow=0;nm.value='';st={i:0,t:0};mode='story'}
+ if(OK()){pressAt=time;if(tSel===0&&hasSave&&!(newAsk>time)){newAsk=time+3;toast('저장된 게임이 있어요! 정말 새로 시작하려면 한 번 더 눌러 주세요. (이어서 하려면 → 이어하기)')}else if(tSel===0){newAsk=0;if(hasSave){try{localStorage.setItem(KEY+'-backup',localStorage.getItem(KEY))}catch(e){}}S=fresh();cRow=0;nm.value='';st={i:0,t:0};mode='story'}
   else if(tSel===1){const s=loadSave();if(s){S=s;startPlay(S.reg)}else toast('저장된 게임이 없어요.')}
   else if(tSel===2){S=loadSave()||fresh();ov={type:'book',tab:0,sel:0}}else ov={type:'settings',sel:0}}}
 function signboard(x,y,w,h){const r=28,hk=[[x+78,y+6],[x+w-78,y+6]];c.save();
@@ -1549,7 +1549,7 @@ function updOv(dt){const o=ov,t=o.type;
  if(t==='card'){if(hit('ArrowRight')||hit('ArrowLeft')||hit('Tab'))o.more=!o.more;else if(OK()||hit('Escape'))ov=o.back||null;return}
  if(t==='settings'){const NS=5;if(hit('ArrowUp'))o.sel=(o.sel+NS-1)%NS;if(hit('ArrowDown'))o.sel=(o.sel+1)%NS;const lr=hit('ArrowLeft')||hit('ArrowRight');if(o.sel===1&&lr){const L=WXOPT.length,d=pressed.has('ArrowLeft')?-1:1;wxPref=(WXOPT.indexOf(wxPref)+d+L)%L;wxPref=WXOPT[wxPref];try{localStorage.setItem(KEY+'-wx',wxPref)}catch(e){}envDirty=true}if((o.sel===2||o.sel===3)&&(lr||OK())){const k=o.sel===2?'brief':'easy';OPT[k]=!OPT[k];saveOpt();return}if(hit('Escape'))ov=null;if(OK()&&(o.sel===0||o.sel===4)){pressAt=time;if(o.sel===0){try{localStorage.removeItem(KEY)}catch(e){}hasSave=false;toast('저장 데이터를 지웠어요.')}ov=null}return}
  if(t==='pause'){if(hit('ArrowUp'))o.sel=(o.sel+2)%3;if(hit('ArrowDown'))o.sel=(o.sel+1)%3;if(hit('Escape'))ov=null;
-  if(OK()){pressAt=time;if(o.sel===0)ov=null;else if(o.sel===1){save();toast('저장했어요!');ov=null}else{save();hasSave=true;ov=null;mode='title'}}return}
+  if(OK()){pressAt=time;if(o.sel===0)ov=null;else if(o.sel===1){save();toast('저장했어요!');ov=null}else{save();hasSave=true;tSel=1;ov=null;mode='title'}}return}
  if(t==='eat')return updEatOv(o);if(t==='shop')return updShop(o);if(t==='bag')return updBag(o);if(t==='map')return updMap(o);if(t==='market')return updMarket(o);if(t==='book')return updBook(o);if(t==='cook')return updCook(o,dt);
 }
 function drawToasts(y0,gap){toasts.forEach((t,i)=>{const age=3-t.t,w=tw(t.s,19)+40,y=y0+i*gap-(1-ease.out(age/.3))*14;c.save();c.globalAlpha=Math.min(cl01(age/.2),cl01(t.t/.35));rr(640-w/2,y+3,w,40,20,'rgba(60,40,20,.18)',null);rr(640-w/2,y,w,40,20,'#FFFDF6',O,3);T(t.s,640,y+21,19,'#4A3423','center');c.restore()})}
@@ -1773,7 +1773,9 @@ function frame(now){
  }catch(err){console.error(err)}
  pressed.clear();requestAnimationFrame(frame);
 }
-hasSave=!!loadSave();
+hasSave=!!loadSave();if(hasSave)tSel=1;
+/* 자동 저장: 놀이 중엔 15초마다, 창을 닫거나 다른 탭으로 갈 때도 저장해요 */
+setInterval(()=>{if(mode==='play')save()},15000);addEventListener('pagehide',()=>{if(mode==='play')save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')save()});
 const go=()=>{cv.focus();requestAnimationFrame(frame)};
 (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('20px Jua'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(go,go);
 /* ===== 할망 대화창 (챗봇): 오른쪽 아래 버튼 → 게임 정보를 바탕으로 할망이 대답해요 ===== */
