@@ -53,6 +53,49 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 #acBox .guest{border:.2cqw dashed #C9B48A;background:transparent;border-radius:1.1cqw;color:#8C6A4A;font:inherit;font-size:1.2cqw;padding:.6cqw;cursor:pointer}
 #acBox .msg{min-height:1.4cqw;font-size:1.1cqw;text-align:center;color:#C2410C;line-height:1.4}
 #acBox .row{display:flex;gap:.6cqw}#acBox .row button{flex:1}
+/* 휴대폰처럼 작은 화면: 창과 버튼을 게임 그림 밖으로 꺼내서 읽기 좋은 크기로 */
+#phoneUI{position:fixed;inset:0;pointer-events:none;z-index:40;font-family:Jua,sans-serif}
+#phoneUI>*{pointer-events:auto}
+#phNote{position:fixed;left:10px;right:10px;bottom:12px;display:none;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#FFF6E0;border:2px solid #5B3F27;color:#4A3423;font-size:15px;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#phNote button{flex:none;border:0;border-radius:10px;background:#5B3F27;color:#FFF6E0;font:inherit;padding:8px 12px;cursor:pointer}
+body.phone.touch #phNote{display:flex}
+body.phone.phNoteOff #phNote{display:none}
+body.phone #acBox{position:fixed;padding:12px;box-sizing:border-box}
+body.phone #acBox .card{width:min(380px,100%);padding:20px 18px;gap:12px;border-width:2px;border-radius:16px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}
+body.phone #acBox h3{font-size:22px}
+body.phone #acBox .sub,body.phone #acBox .msg{font-size:14px;min-height:18px}
+body.phone #acBox .tabs{gap:6px}
+body.phone #acBox .tabs button,body.phone #acBox .guest{font-size:15px;padding:10px;border-width:2px;border-radius:10px}
+body.phone #acBox label{font-size:14px;gap:5px}
+body.phone #acBox input{font-size:16px;padding:10px 12px;border-width:2px;border-radius:10px}
+body.phone #acBox .go{font-size:17px;padding:12px;border-radius:12px}
+body.phone #acBox form>div{gap:12px!important}
+body.phone #acChip{position:fixed;top:10px;right:10px;font-size:14px;padding:7px 12px;gap:6px;border-width:2px;border-radius:20px}
+body.phone #gmBtn{position:fixed;right:12px;bottom:calc(var(--nh,0px) + 14px);width:56px;height:56px;border-width:3px;box-shadow:0 0 0 3px #E8650C,0 4px 10px rgba(40,24,10,.35)}
+body.phone #gmBtn .dot{width:14px;height:14px;top:-2px;right:-2px;border-width:2px}
+body.phone #gmChat{position:fixed;left:8px;right:8px;bottom:calc(var(--nh,0px) + 82px);width:auto;height:min(58vh,440px);font-size:15px;border-width:2px;border-radius:16px}
+body.phone #gmChat .hd{font-size:16px;gap:8px;padding:9px 12px}
+body.phone #gmChat .hd svg{width:30px;height:30px}
+body.phone #gmChat .hd button{width:30px;height:30px;font-size:18px}
+body.phone #gmLog{padding:10px;gap:8px}
+body.phone #gmLog .m{padding:8px 11px;border-radius:14px}
+body.phone #gmLog .who{font-size:12px;margin-bottom:2px}
+body.phone #gmForm{gap:8px;padding:9px}
+body.phone #gmIn{font-size:16px;padding:9px 11px;border-width:2px;border-radius:10px}
+body.phone #gmForm button{padding:0 14px;border-radius:10px}
+#acBox .recl{max-height:22cqw;overflow-y:auto;display:flex;flex-direction:column;gap:.5cqw}
+#acBox .rec{display:grid;grid-template-columns:1fr auto;gap:.15cqw .8cqw;padding:.6cqw .9cqw;border:.15cqw solid #E9D9BC;border-radius:1cqw;background:#FFF9EC;font-size:1.05cqw}
+#acBox .rec b{font-weight:normal;color:#5B3F27;font-size:1.15cqw}
+#acBox .rec span{color:#8C6A4A}
+#acBox .rec em{font-style:normal;color:#C2410C;text-align:right}
+#acBox .sum{display:flex;justify-content:space-around;gap:.6cqw;text-align:center;color:#4A3423}
+#acBox .sum div{flex:1;background:#FFF1D6;border-radius:1cqw;padding:.5cqw}
+#acBox .sum big{display:block;font-size:1.6cqw;color:#C2410C}
+body.phone #acBox .recl{max-height:42vh;gap:8px}
+body.phone #acBox .rec{font-size:14px;padding:9px 12px;border-radius:10px;gap:2px 10px}
+body.phone #acBox .rec b{font-size:15px}
+body.phone #acBox .sum{gap:6px}body.phone #acBox .sum div{padding:6px;border-radius:10px;font-size:13px}
+body.phone #acBox .sum big{font-size:19px}
 </style>
 </head>
 <body>
@@ -1459,7 +1502,7 @@ function updOpening(dt){const w=buildOpening();const k=JSON.stringify(me());if(k
 }
 function drawOpening(){drawWeather2D();const L=lines()[Math.min(op.li,3)];if(op.li<3&&Math.sin(time*6)>.6){const w=buildOpening(),e=V3(-.35,1.4,-.2);w.tr.eng.localToWorld(e);const p=scr(e.x,e.y,e.z);T('통통통',p.x,p.y-20,18,'#FFFFFF','center','rgba(60,40,24,.7)',5)}
  panel(140,596,1000,108,26);pill(L[0],170,598,18,L[0]==='할망'?'#7E5A9B':'#2F6A9E');T(L[1],180,652,26,'#4A3423');keyGuide([[['Enter'],'다음'],[['Esc'],'건너뛰기']],1240,40,'right')}
-function startPlay(reg,first){nm.style.display='none';mode='play';ov=null;world=null;enterRegion(reg);if(first)setTimeout(()=>toast('할망 옆으로 가서 Space를 눌러 이야기해 봐요!'),300)}
+function startPlay(reg,first){nm.style.display='none';mode='play';ov=null;pressed.clear();world=null;enterRegion(reg);if(first)setTimeout(()=>toast('할망 옆으로 가서 Space를 눌러 이야기해 봐요!'),300)}
 
 /* ===== 장면: 플레이 ===== */
 function updPlay(dt){
@@ -1862,7 +1905,7 @@ ${gmCtx()}`;
   if(has('오일장','장날','장터'))return`오늘은 ${todayMarket}이 서는 날이여! 쌀이랑 재료도 사고, 모은 것도 팔 수 있주.`;
   if(has('추천'))return todaySpecial()?`오늘의 추천 메뉴는 ${josa(todaySpecial(),'이여','여')}. 손님한테 내주면 값을 두 배로 받는다이.`:'요리를 두 가지 넘게 만들면 날마다 추천 메뉴가 생긴다이.';
   if(has('버스','단체'))return'가끔 관광버스가 오면 50초 동안 손님이 몰려온다이. 그때 내주는 음식은 값이 1.5배라, 진열대를 미리 채워 두렴.';
-  if(has('레벨','돈','진행','얼마','등급'))return`지금 Lv.${S.lv}이고 돈은 ${S.coin}원 있주. 만든 요리는 ${RC.filter(x=>S.made[x.id]).length}가지, 가게는 "${shopRank()}"이여. 잘하고 있져!`;
+  if(has('레벨','돈','진행','얼마','등급')&&!has('벌','어떻게','방법','모으'))return`지금 Lv.${S.lv}이고 돈은 ${S.coin}원 있주. 만든 요리는 ${RC.filter(x=>S.made[x.id]).length}가지, 가게는 "${shopRank()}"이여. 잘하고 있져!`;
   if(has('제철','계절','날씨'))return`지금은 ${season().n}이여. 제철 재료로 만든 음식은 손님들이 더 좋아한다이.`;
   if(has('히든','숨겨'))return`히든 메뉴는 ${RC.filter(x=>x.hid).length}가지여. 지금까지 ${RC.filter(x=>x.hid&&S.made[x.id]).length}가지 찾았주. 낭푼에 재료를 이것저것 섞어 보렴.`;
   if(has('손님','장사','팔'))return'손님이 마당 자리에 앉으면 가까이 가서 Space로 음식을 내주렴. 진열대에 음식이 있어야 한다이.';
@@ -1875,7 +1918,7 @@ ${gmCtx()}`;
   if(has('누구','이름','몇살','나이'))return`할망은 이 정지(부엌)에서 평생 낭푼밥상 차려 온 우리 ${nmS} 할망이주. 나이는 비밀이여~ 할망 요리 비법은 몬딱 ${nmS}한테 물려줄 거라이.`;
   if(has('몇시','시간','지금'))return`지금은 ${clock().mo}월, ${phaseName(clock().hf)}이여. ${gmNext()}`;
   if(has('제주','여행','관광','구경','어디가','놀러'))return`제주는 바다도, 오름도, 돌담길도 몬딱 곱주. 이 게임에선 ${RG.filter(x=>x.lv&&x.lv<=S.lv&&x.px).map(x=>x.n).slice(0,4).join(', ')}에 갈 수 있다이. Tab 눌러 지도 보고 한 바퀴 돌아보렴.`;
-  if(has('부자','돈벌','돈많','벌어'))return`돈을 벌려면 요리를 진열대에 채워 두고 손님한테 내주는 게 최고여. 오늘의 추천 메뉴는 값이 두 배고, 관광버스 올 때는 1.5배라이. ${gmNext()}`;
+  if(has('부자','돈벌','돈많','벌어','벌','돈모으','돈어떻게'))return`돈을 벌려면 요리를 진열대에 채워 두고 손님한테 내주는 게 최고여. 오늘의 추천 메뉴는 값이 두 배고, 관광버스 올 때는 1.5배라이. ${gmNext()}`;
   if(has('안녕','반가','하이','할망'))return'오냐오냐, 우리 손주! 오늘도 맛있는 거 하영 만들어 보자이~';
   return pick([`허허, 우리 ${nmS} 궁금한 게 많구나.`,`그 이야긴 할망이 밭일하면서 천천히 생각해 보마.`,`오호, 그런 것도 궁금했구나!`])+' '+gmNext()}
  /* 지금 손주 상황에 맞춰 할 만한 일을 권해요 */
@@ -1895,13 +1938,13 @@ ${gmCtx()}`;
  CLOUD.on=!!sb;
  const chip=document.createElement('button');chip.id='acChip';chip.type='button';wrap.appendChild(chip);
  const box=document.createElement('div');box.id='acBox';box.setAttribute('role','dialog');box.setAttribute('aria-label','내 계정');
- box.innerHTML='<div class="card"><h3>몬딱 낭푼밥상</h3><div class="sub" id="acSub">아이디로 로그인하면 다른 컴퓨터에서도 이어서 할 수 있어요.</div><div class="tabs"><button type="button" id="acT0" class="on">로그인</button><button type="button" id="acT1">처음이에요 (가입)</button></div><form id="acForm"><div style="display:flex;flex-direction:column;gap:.8cqw"><label>아이디 (게임 속 이름, 2~10글자)<input id="acId" maxlength="10" autocomplete="username"></label><label>비밀번호 (6글자 이상)<input id="acPw" type="password" autocomplete="current-password"></label><button class="go" id="acGo" type="submit">로그인</button></div></form><div class="msg" id="acMsg" aria-live="polite"></div><div class="row" id="acImp" style="display:none"><button class="go" type="button" id="acImpY">가져오기</button><button class="guest" type="button" id="acImpN">새로 시작</button></div><button class="guest" type="button" id="acGuest">로그인 없이 하기 (이 브라우저에만 저장)</button></div>';
+ box.innerHTML='<div class="card" id="acLog"><h3>몬딱 낭푼밥상</h3><div class="sub" id="acSub">아이디로 로그인하면 다른 컴퓨터에서도 이어서 할 수 있어요.</div><div class="tabs"><button type="button" id="acT0" class="on">로그인</button><button type="button" id="acT1">처음이에요 (가입)</button></div><form id="acForm"><div style="display:flex;flex-direction:column;gap:.8cqw"><label>아이디 (게임 속 이름, 2~10글자)<input id="acId" maxlength="10" autocomplete="username"></label><label>비밀번호 (6글자 이상)<input id="acPw" type="password" autocomplete="current-password"></label><button class="go" id="acGo" type="submit">로그인</button></div></form><div class="msg" id="acMsg" aria-live="polite"></div><div class="row" id="acImp" style="display:none"><button class="go" type="button" id="acImpY">가져오기</button><button class="guest" type="button" id="acImpN">새로 시작</button></div><button class="guest" type="button" id="acGuest">로그인 없이 하기 (이 브라우저에만 저장)</button></div><div class="card" id="acRec" style="display:none"><h3 id="acRecT">내 기록</h3><div class="sub" id="acRecSum"></div><div id="acRecList" class="recl"></div><div class="row"><button class="go" type="button" id="acRecX">닫기</button><button class="guest" type="button" id="acOut">로그아웃</button></div></div>';
  wrap.appendChild(box);
  const $=id=>box.querySelector('#'+id),idI=$('acId'),pwI=$('acPw'),go=$('acGo'),msg=$('acMsg');let signup=false,busy=false;
- ['keydown','keyup','keypress'].forEach(t=>box.addEventListener(t,e=>e.stopPropagation()));
+ ['keydown','keyup','keypress'].forEach(t=>box.addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Escape'&&$('acRec').style.display!=='none')close()}));
  const setTab=v=>{signup=v;$('acT0').classList.toggle('on',!v);$('acT1').classList.toggle('on',v);go.textContent=v?'가입하고 시작':'로그인';pwI.autocomplete=v?'new-password':'current-password';msg.textContent=''};
  $('acT0').onclick=()=>setTab(false);$('acT1').onclick=()=>setTab(true);
- function open(){if(!CLOUD.on){toast('지금은 온라인 저장을 쓸 수 없어요. 이 브라우저에 저장돼요.');return}box.style.display='flex';$('acImp').style.display='none';$('acForm').style.display='';$('acGuest').style.display='';msg.textContent='';setTimeout(()=>idI.focus(),30)}
+ function open(){if(!CLOUD.on){toast('지금은 온라인 저장을 쓸 수 없어요. 이 브라우저에 저장돼요.');return}box.style.display='flex';$('acLog').style.display='';$('acRec').style.display='none';$('acImp').style.display='none';$('acForm').style.display='';$('acGuest').style.display='';msg.textContent='';setTimeout(()=>idI.focus(),30)}
  function close(){box.style.display='none';cv.focus()}
  $('acGuest').onclick=()=>{try{sessionStorage.setItem('mondak-guest','1')}catch(e){}close()};
  /* 아이디(한글 가능)를 Supabase 로그인용 이메일 형식으로 바꿔요. 실제 메일은 보내지 않아요 */
@@ -1923,20 +1966,46 @@ ${gmCtx()}`;
   refresh();close();toast(`${CLOUD.name}님, 반가워요! 이제 게임이 내 계정에 저장돼요.`)}
  function refresh(){hasSave=!!loadSave();tSel=hasSave?1:0;if(!hasSave&&CLOUD.user)nm.value=CLOUD.name;chipDraw()}
  async function logout(){await upload();try{await sb.auth.signOut()}catch(e){}CLOUD.user=null;CLOUD.save=null;CLOUD.rec=null;CLOUD.name='';refresh();toast('로그아웃했어요.')}
- function chipDraw(){chip.innerHTML=CLOUD.user?`<b>${CLOUD.name.replace(/[<>&]/g,'')}</b> 로그인됨 · 로그아웃`:'로그인 안 함 · <b>로그인 / 가입</b>'}
- chip.onclick=()=>{if(CLOUD.user){if(confirm('로그아웃할까요? 게임은 내 계정에 저장돼 있어요.'))logout()}else open()};
- setInterval(()=>{chip.style.display=CLOUD.on&&mode==='title'&&!ov?'flex':'none';if(mode!=='play'&&CLOUD.rec)CLOUD.rec=null},300);
+ const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+ function chipDraw(){chip.innerHTML=CLOUD.user?`<b>${esc(CLOUD.name)}</b> 로그인됨 · <b>내 기록</b>`:'로그인 안 함 · <b>로그인 / 가입</b>'}
+ chip.onclick=()=>{if(CLOUD.user)openRec();else open()};
+ /* 내 기록: 로그인한 사람의 놀이 기록을 최근 순으로 보여 줘요 (접근 규칙 때문에 자기 기록만 읽혀요) */
+ const fmtD=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()<12?'오전':'오후'} ${(d.getHours()%12)||12}:${String(d.getMinutes()).padStart(2,'0')}`};
+ async function openRec(){box.style.display='flex';$('acLog').style.display='none';$('acRec').style.display='';$('acRecT').textContent=`${CLOUD.name}님의 기록`;
+  const list=$('acRecList'),sum=$('acRecSum');list.innerHTML='<div class="sub">기록을 불러오는 중…</div>';sum.innerHTML='';setTimeout(()=>$('acRecX').focus(),30);
+  await upload();
+  try{const r=await sb.from('records').select('started_at,minutes,coin_earned,served,dishes_made,level_end').eq('user_id',CLOUD.user.id).order('started_at',{ascending:false}).limit(20);if(r.error)throw r.error;
+   const d=CLOUD.save||{},R=r.data||[];
+   sum.innerHTML=`<div class="sum"><div><big>Lv.${d.lv||1}</big>지금 레벨</div><div><big>${d.coin||0}원</big>가진 돈</div><div><big>${d.served||0}명</big>받은 손님</div><div><big>${R.length}번</big>놀았어요</div></div>`;
+   list.innerHTML=R.length?R.map(x=>`<div class="rec"><b>${fmtD(x.started_at)}</b><em>${x.minutes<1?'1분 미만':x.minutes+'분'} 놀았어요</em><span>번 돈 ${x.coin_earned}원 · 손님 ${x.served}명 · 새 요리 ${x.dishes_made}가지</span><em>Lv.${x.level_end||1}</em></div>`).join(''):'<div class="sub">아직 기록이 없어요. 게임을 하면 한 번 놀 때마다 여기에 남아요.</div>'}
+  catch(e){list.innerHTML='<div class="sub">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>'}}
+ $('acRecX').onclick=close;
+ $('acOut').onclick=async()=>{if(!confirm('로그아웃할까요? 게임은 내 계정에 저장돼 있어요.'))return;close();await logout()};
+ setInterval(()=>{chip.style.display=CLOUD.on&&mode==='title'&&!ov?'flex':'none';if(mode!=='play'&&CLOUD.rec&&!upBusy&&!CLOUD.fin){CLOUD.fin=1;upload().then(()=>{if(mode!=='play')CLOUD.rec=null;CLOUD.fin=0})}},300);
  /* 온라인 저장: 바뀐 게 있으면 몇 초마다 올리고, 놀이 기록(언제·얼마나·번 돈·손님·새 요리)도 함께 남겨요 */
  let upBusy=false;
  async function upload(){if(!CLOUD.user||!sb||upBusy)return;upBusy=true;try{
    if(mode==='play'&&!CLOUD.rec)CLOUD.rec={id:(crypto.randomUUID?crypto.randomUUID():null),t0:Date.now(),c0:S.allC||0,s0:S.served||0,m0:Object.keys(S.made||{}).length,at:new Date().toISOString()};
    if(CLOUD.dirty&&CLOUD.save){CLOUD.dirty=false;const d=CLOUD.save;const r=await sb.from('saves').upsert({user_id:CLOUD.user.id,data:d,level:d.lv,coin:d.coin,shop_rank:mode==='play'?shopRank():null,updated_at:new Date().toISOString()});if(r.error){CLOUD.dirty=true;throw r.error}}
-   const R=CLOUD.rec;if(R&&R.id&&mode==='play'){await sb.from('records').upsert({id:R.id,user_id:CLOUD.user.id,started_at:R.at,ended_at:new Date().toISOString(),minutes:Math.round((Date.now()-R.t0)/60000),coin_earned:Math.max(0,(S.allC||0)-R.c0),served:Math.max(0,(S.served||0)-R.s0),dishes_made:Math.max(0,Object.keys(S.made||{}).length-R.m0),level_end:S.lv})}
+   const R=CLOUD.rec;if(R&&R.id){await sb.from('records').upsert({id:R.id,user_id:CLOUD.user.id,started_at:R.at,ended_at:new Date().toISOString(),minutes:Math.round((Date.now()-R.t0)/60000),coin_earned:Math.max(0,(S.allC||0)-R.c0),served:Math.max(0,(S.served||0)-R.s0),dishes_made:Math.max(0,Object.keys(S.made||{}).length-R.m0),level_end:S.lv})}
   }catch(e){}upBusy=false}
  setInterval(upload,6000);document.addEventListener('visibilitychange',()=>{if(document.hidden)upload()});
  window.__acDebug={get CLOUD(){return CLOUD},upload,idMail};
  chipDraw();
  if(sb){sb.auth.getSession().then(({data})=>{const ss=data&&data.session;if(ss)afterLogin(ss.user,null);else{let g=false;try{g=sessionStorage.getItem('mondak-guest')==='1'}catch(e){}if(!g&&mode==='title')open()}}).catch(()=>{})}
+})();
+/* ===== 작은 화면(휴대폰) 맞춤: 로그인 창·할망 대화·계정 버튼을 읽기 좋은 크기로 꺼내기 ===== */
+(()=>{const layer=document.createElement('div');layer.id='phoneUI';document.body.appendChild(layer);
+ const note=document.createElement('div');note.id='phNote';note.innerHTML='<span>몬딱 낭푼밥상은 <b>키보드로 하는 PC 게임</b>이에요. 휴대폰에서는 둘러보기와 할망 대화, 로그인만 돼요. 가로로 돌리면 더 크게 보여요.</span><button type="button">알겠어요</button>';layer.appendChild(note);
+ try{if(sessionStorage.getItem('mondak-phnote')==='off')document.body.classList.add('phNoteOff')}catch(e){}
+ note.querySelector('button').onclick=()=>{document.body.classList.add('phNoteOff');try{sessionStorage.setItem('mondak-phnote','off')}catch(e){}};
+ const touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(hover:hover)').matches;document.body.classList.toggle('touch',touch);
+ const ids=['acBox','acChip','gmBtn','gmChat'];let ph=null;
+ function fit(){const small=wrap.getBoundingClientRect().width<900;if(small===ph)return;ph=small;document.body.classList.toggle('phone',small);
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)(small?layer:wrap).appendChild(el)})}
+ const setNH=()=>document.body.style.setProperty('--nh',(ph&&touch&&!document.body.classList.contains('phNoteOff')?note.offsetHeight+12:0)+'px');
+ note.querySelector('button').addEventListener('click',()=>setTimeout(setNH,0));
+ addEventListener('resize',()=>{fit();setNH()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();setNH()},200));fit();setNH();
 })();
 })();
 </script>
