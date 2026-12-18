@@ -96,6 +96,35 @@ body.phone #acBox .rec{font-size:14px;padding:9px 12px;border-radius:10px;gap:2p
 body.phone #acBox .rec b{font-size:15px}
 body.phone #acBox .sum{gap:6px}body.phone #acBox .sum div{padding:6px;border-radius:10px;font-size:13px}
 body.phone #acBox .sum big{font-size:19px}
+/* 터치 조작 (휴대폰·태블릿): 왼쪽 방향 패드 + 오른쪽 행동 버튼 */
+body.touch{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tpad{display:none}
+body.touch #tpad{display:block}
+body.touch.tpOff #tpad{display:none}
+#tdpad{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:var(--ds);height:var(--ds);border-radius:50%;background:radial-gradient(circle,#FFF6E0 0 30%,rgba(255,246,224,.82) 31%);border:3px solid #5B3F27;box-shadow:0 4px 12px rgba(0,0,0,.35);touch-action:none;z-index:41}
+#tdpad i{position:absolute;width:0;height:0;border:calc(var(--ds)*.09) solid transparent;opacity:.75}
+#tdpad .u{left:50%;top:7%;transform:translateX(-50%);border-bottom-color:#5B3F27;border-top-width:0}
+#tdpad .d{left:50%;bottom:7%;transform:translateX(-50%);border-top-color:#5B3F27;border-bottom-width:0}
+#tdpad .l{top:50%;left:7%;transform:translateY(-50%);border-right-color:#5B3F27;border-left-width:0}
+#tdpad .r{top:50%;right:7%;transform:translateY(-50%);border-left-color:#5B3F27;border-right-width:0}
+#tdpad i.on{opacity:1;filter:drop-shadow(0 0 4px #E8650C)}
+#tdpad b{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:#F28C28;border:2px solid #5B3F27;transition:transform .05s}
+#tbtns{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:calc(var(--bs)*3.1);height:calc(var(--bs)*3.1);z-index:41;pointer-events:none}
+#tbtns button{position:absolute;pointer-events:auto;width:var(--bs);height:var(--bs);border-radius:50%;border:3px solid #5B3F27;background:rgba(255,246,224,.92);color:#4A3423;font:calc(var(--bs)*.26) Jua,sans-serif;line-height:1.05;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.35);touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tbtns button small{font-size:.7em;color:#8C6A4A}
+#tbtns button.on{transform:scale(.92);background:#FFD9A8}
+#tbtns .go{width:calc(var(--bs)*1.45);height:calc(var(--bs)*1.45);right:0;bottom:0;background:#F28C28;color:#fff;font-size:calc(var(--bs)*.36)}
+#tbtns .go small{color:#FFE7CC}
+#tbtns .bag{right:calc(var(--bs)*1.62);bottom:0}
+#tbtns .eat{right:calc(var(--bs)*1.5);bottom:calc(var(--bs)*1.12)}
+#tbtns .map{right:calc(var(--bs)*.55);bottom:calc(var(--bs)*1.62)}
+#tbtns .menu{right:calc(var(--bs)*2.15);bottom:calc(var(--bs)*2.05)}
+#tpad{--ds:clamp(112px,34vmin,150px);--bs:clamp(44px,13vmin,56px)}
+@media (orientation:landscape){body.touch #tdpad,body.touch #tbtns button{opacity:.72}body.touch #tbtns button.on,body.touch #tdpad:active{opacity:1}}
+body.phone.touch #phNote{top:56px;bottom:auto}
+#phNote em{font-style:normal}@media (orientation:landscape){#phNote .rot{display:none}body.phone.touch #phNote{top:8px;left:90px;right:90px}}
+body.touch #gmBtn{position:fixed;bottom:calc(var(--bs,56px)*3.1 + 30px);right:12px;width:52px;height:52px}
+body.touch #gmChat{position:fixed;left:8px;right:8px;top:56px;bottom:auto;width:auto;height:min(52vh,420px);font-size:15px}
 </style>
 </head>
 <body>
@@ -1996,7 +2025,7 @@ ${gmCtx()}`;
 })();
 /* ===== 작은 화면(휴대폰) 맞춤: 로그인 창·할망 대화·계정 버튼을 읽기 좋은 크기로 꺼내기 ===== */
 (()=>{const layer=document.createElement('div');layer.id='phoneUI';document.body.appendChild(layer);
- const note=document.createElement('div');note.id='phNote';note.innerHTML='<span>몬딱 낭푼밥상은 <b>키보드로 하는 PC 게임</b>이에요. 휴대폰에서는 둘러보기와 할망 대화, 로그인만 돼요. 가로로 돌리면 더 크게 보여요.</span><button type="button">알겠어요</button>';layer.appendChild(note);
+ const note=document.createElement('div');note.id='phNote';note.innerHTML='<span><b>손가락으로 할 수 있어요!</b> 왼쪽 동그라미로 움직이고, 오른쪽 <b>하기</b>로 말 걸기·요리를 해요.<em class="rot"> 가로로 돌리면 더 크게 보여요.</em></span><button type="button">알겠어요</button>';layer.appendChild(note);
  try{if(sessionStorage.getItem('mondak-phnote')==='off')document.body.classList.add('phNoteOff')}catch(e){}
  note.querySelector('button').onclick=()=>{document.body.classList.add('phNoteOff');try{sessionStorage.setItem('mondak-phnote','off')}catch(e){}};
  const touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(hover:hover)').matches;document.body.classList.toggle('touch',touch);
@@ -2006,6 +2035,31 @@ ${gmCtx()}`;
  const setNH=()=>document.body.style.setProperty('--nh',(ph&&touch&&!document.body.classList.contains('phNoteOff')?note.offsetHeight+12:0)+'px');
  note.querySelector('button').addEventListener('click',()=>setTimeout(setNH,0));
  addEventListener('resize',()=>{fit();setNH()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();setNH()},200));fit();setNH();
+})();
+/* ===== 터치 조작: 화면 버튼을 누르면 키보드를 누른 것과 똑같이 게임에 전해요 ===== */
+(()=>{if(!document.body.classList.contains('touch'))return;
+ const layer=document.getElementById('phoneUI');const pad=document.createElement('div');pad.id='tpad';
+ pad.innerHTML='<div id="tdpad" aria-label="방향 패드"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div><div id="tbtns"><button type="button" class="go" data-k=" " data-c="Space" aria-label="하기">하기<small>Space</small></button><button type="button" class="bag" data-k="b" data-c="KeyB">구덕<small>B</small></button><button type="button" class="eat" data-k="e" data-c="KeyE">먹기<small>E</small></button><button type="button" class="map" data-k="Tab" data-c="Tab">지도<small>Tab</small></button><button type="button" class="menu" data-k="Escape" data-c="Escape">메뉴<small>Esc</small></button></div>';
+ layer.appendChild(pad);
+ const send=(t,key,code)=>window.dispatchEvent(new KeyboardEvent(t,{key,code,bubbles:true,cancelable:true}));
+ /* 행동 버튼 */
+ pad.querySelectorAll('#tbtns button').forEach(b=>{const k=b.dataset.k,c=b.dataset.c;let down=false;
+  const up=e=>{if(!down)return;down=false;b.classList.remove('on');send('keyup',k,c)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(down)return;down=true;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}if(navigator.vibrate)navigator.vibrate(8);send('keydown',k,c)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,up));b.addEventListener('contextmenu',e=>e.preventDefault())});
+ /* 방향 패드: 손가락 위치에 따라 ↑↓←→ (대각선은 두 개 같이) */
+ const dp=pad.querySelector('#tdpad'),knob=dp.querySelector('b'),ar={ArrowUp:dp.querySelector('.u'),ArrowDown:dp.querySelector('.d'),ArrowLeft:dp.querySelector('.l'),ArrowRight:dp.querySelector('.r')};let cur=new Set(),pid=null;
+ function setKeys(next){for(const k of cur)if(!next.has(k)){send('keyup',k,k);ar[k].classList.remove('on')}for(const k of next)if(!cur.has(k)){send('keydown',k,k);ar[k].classList.add('on')}cur=next}
+ function at(e){const r=dp.getBoundingClientRect(),R=r.width/2,dx=(e.clientX-r.left-R)/R,dy=(e.clientY-r.top-R)/R,d=Math.hypot(dx,dy),n=new Set();
+  const m=Math.min(d,1)/(d||1);knob.style.transform=`translate(${dx*m*R*.55}px,${dy*m*R*.55}px)`;
+  if(d>.28){const a=Math.atan2(dy,dx)*180/Math.PI;if(a>-67.5&&a<67.5)n.add('ArrowRight');if(a>112.5||a<-112.5)n.add('ArrowLeft');if(a>22.5&&a<157.5)n.add('ArrowDown');if(a<-22.5&&a>-157.5)n.add('ArrowUp')}setKeys(n)}
+ dp.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{dp.setPointerCapture(pid)}catch(_){}at(e)});
+ dp.addEventListener('pointermove',e=>{if(e.pointerId===pid)at(e)});
+ const rel=e=>{if(e.pointerId!==pid)return;pid=null;knob.style.transform='';setKeys(new Set())};['pointerup','pointercancel','lostpointercapture'].forEach(t=>dp.addEventListener(t,rel));
+ /* 할망 대화나 로그인 창이 열려 있으면 버튼을 잠깐 숨겨요 */
+ const gm=document.getElementById('gmChat'),ac=document.getElementById('acBox');
+ setInterval(()=>{const off=(gm&&!gm.hidden)||(ac&&ac.style.display==='flex');document.body.classList.toggle('tpOff',!!off);if(off&&(cur.size||pid!==null)){pid=null;knob.style.transform='';setKeys(new Set())}},200);
+ window.__touchDebug={send,setKeys};
 })();
 })();
 </script>
