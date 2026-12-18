@@ -332,7 +332,7 @@ function canvasTex(w,h,f){const cc=document.createElement('canvas');cc.width=w;c
 function skyTex(a,b){return canvasTex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)})}
 function lights(sc,night){const hm=new THREE.HemisphereLight(night?0x8098c8:0xffffff,night?0x203040:0x9a8a66,night?.45:.72);sc.add(hm);
  const sun=new THREE.DirectionalLight(night?0x9ab0ff:0xfff0d4,night?.35:.82);sun.position.set(-8,18,11);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const s=sun.shadow.camera;s.left=-24;s.right=24;s.top=18;s.bottom=-18;s.near=1;s.far=70;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sc.add(sun);sc.add(sun.target);sun.userData.hemi=hm;return sun}
-const ROOFT=canvasTex(512,256,(x,w,h)=>{x.fillStyle='#B39566';x.fillRect(0,0,w,h);const R=16;for(let j=-2;j<h;j+=R){const gy=x.createLinearGradient(0,j,0,j+R+6);gy.addColorStop(0,'#C7AA78');gy.addColorStop(.75,'#B09060');gy.addColorStop(1,'#8E7248');x.fillStyle=gy;x.fillRect(0,j,w,R+6);for(let i=0;i<w*1.6;i++){const k=j*977+i,a=pr(k)*w,l=R*.7+pr(k+1)*R*.6;x.strokeStyle=['#D2B887','#A88A5A','#C2A472','#97794D'][Math.floor(pr(k+2)*4)];x.globalAlpha=.55;x.lineWidth=1;x.beginPath();x.moveTo(a,j+pr(k+3)*4);x.lineTo(a+(pr(k+4)-.5)*2,j+l);x.stroke()}x.globalAlpha=1}});
+const ROOFT=canvasTex(512,256,(x,w,h)=>{x.fillStyle='#B39566';x.fillRect(0,0,w,h);const R=16;for(let j=-2;j<h;j+=R){const gy=x.createLinearGradient(0,j,0,j+R+6);gy.addColorStop(0,'#C7AA78');gy.addColorStop(.75,'#B09060');gy.addColorStop(1,'#A68A5E');x.fillStyle=gy;x.fillRect(0,j,w,R+6);for(let i=0;i<w*1.6;i++){const k=j*977+i,a=pr(k)*w,l=R*.7+pr(k+1)*R*.6;x.strokeStyle=['#D2B887','#A88A5A','#C2A472','#97794D'][Math.floor(pr(k+2)*4)];x.globalAlpha=.55;x.lineWidth=1;x.beginPath();x.moveTo(a,j+pr(k+3)*4);x.lineTo(a+(pr(k+4)-.5)*2,j+l);x.stroke()}x.globalAlpha=1}x.strokeStyle='rgba(240,226,196,.22)';x.lineWidth=1.5;for(let m=0;m<14;m++){const u=(m+.5)*w/14;x.beginPath();x.moveTo(u,0);x.lineTo(u,h);x.stroke()}[.27,.5,.7,.87].forEach(t=>{x.beginPath();x.moveTo(0,t*h);x.lineTo(w,t*h);x.stroke()})});
 function signTex(s,bg='#F4E2BA',cw=256){return canvasTex(cw,72,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle='#7A5A2A';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8);x.fillStyle='#4A3423';let fs=40;x.font=`${fs}px ${F}`;const m=x.measureText(s).width;if(m>w-30){fs=Math.floor(fs*(w-30)/m);x.font=`${fs}px ${F}`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+2)})}
 
 /* ===== 3D 소품 ===== */
@@ -358,14 +358,8 @@ function house(p,x,z){const g=grp(p,x,0,z),BAS=['#3B3530','#46403A','#514A42','#
  [-.27,.1,.47].forEach((dx,i)=>add(g,G.box(.36,1.38,.06),i===1?'#5E4028':'#6B4A30',dx,.69,1.53));[.35,1.05].forEach(dy=>add(g,G.box(1.08,.06,.04),'#4A3220',.1,dy,1.57,{cs:false}));add(g,G.sph(.03,6,5),'#2A2624',.42,.72,1.58,{cs:false});
  /* 살창 */
  g.userData.win=new THREE.MeshBasicMaterial({color:'#1E1A17'});add(g,G.box(1.06,.7,.1),'#4A3220',-1.6,1.05,1.53);add(g,G.box(.88,.54,.06),g.userData.win,-1.6,1.05,1.56);for(let i=0;i<6;i++)rod(g,V3(-1.98+i*.152,.8,1.59),V3(-1.98+i*.152,1.3,1.59),.018,'#6B4A30');add(g,G.box(1.14,.07,.18),'#4A3220',-1.6,.69,1.56);
- /* 초가지붕: 켜켜이 덮은 짚 + 가로·세로로 단정하게 엮은 집줄 (돌담과 같은 따뜻한 회갈색 톤) */
- const RX=3.25,RY=1.55,RZ=2.15,RC2='#5A4834',ON=(t,q,e)=>V3(Math.sin(t)*Math.cos(q)*(RX+e),1.55+Math.cos(t)*(RY+e),Math.sin(t)*Math.sin(q)*(RZ+e));
- add(g,HEMI,SM({map:ROOFT,color:'#BCA27C'}),0,1.55,0,{s:[RX,RY,RZ]});
- add(g,new THREE.TorusGeometry(1,.09,10,48),SM({color:'#7A6246'}),0,1.58,0,{s:[RX+.02,RZ+.02,1],r:[PI/2,0,0]});
- const tube=(pts,cl)=>add(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,cl),cl?64:24,.026,5,cl),RC2,0,0,0,{cs:false});
- for(let m=0;m<14;m++){const q=m/14*PI*2,pts=[];for(let i=0;i<=12;i++)pts.push(ON(.05+i/12*(PI/2-.1),q,.03));tube(pts,false)}
- [.42,.78,1.1,1.36].forEach(t=>{const pts=[];for(let i=0;i<40;i++)pts.push(ON(t,i/40*PI*2,.03));tube(pts,true)});
- add(g,G.sph(.16,12,8),SM({color:'#7A6246'}),0,1.55+RY+.02,0,{s:[1.4,.6,1.2]});
+ /* 초가지붕: 켜켜이 덮은 짚 위에 집줄 자리는 희미하고 연한 선으로만 (돌담과 같은 따뜻한 회갈색 톤) */
+ add(g,HEMI,SM({map:ROOFT,color:'#BCA27C'}),0,1.55,0,{s:[3.25,1.55,2.15]});
  const sg=add(g,new THREE.PlaneGeometry(1.4,.4),SM({map:signTex('할망 정지')}),.1,1.62,1.62,{cs:false});return g}
 function jar(p,x,z,s){const prof=[[0,0],[.22,.02],[.33,.2],[.35,.4],[.27,.58],[.19,.62],[.19,.66]].map(q=>new THREE.Vector2(q[0]*s,q[1]*s));const m=SMP({color:'#5E3220',shininess:50,specular:0x553322});add(p,new THREE.LatheGeometry(prof,20),m,x,.08,z);add(p,G.sph(.22*s,14,8),m,x,.08+.68*s,z,{s:[1,.35,1]})}
 const FRU=[[-.55,.45,.35],[.5,.6,.35],[.1,.95,.45],[-.25,.2,.6]];
@@ -450,18 +444,23 @@ const WTALK={
 '등산객':[['제주 이야기','한라산은 높이가 1,947미터래요. 정상 백록담까지 가려면 아침 일찍 출발해야 해요.'],['썰','오름을 하루에 세 개 올랐더니 다리가 후들후들해요. 그래도 꼭대기 바람이 최고예요!'],['제주 이야기','제주에는 오름이 360개가 넘는대요. 다 오르려면 일 년도 모자라겠어요.'],['한마디','봄비 내리고 나면 숲에 고사리가 쑥쑥 올라와요. 고사리 장마라고 부른대요.']],
 '사진 찍는 관광객':[['한마디','잠깐만요, 거기 그대로! 돌담이랑 같이 찍으니까 엽서 같아요.'],['썰','제 사진 계정 구독자가 만 명이에요. 오늘은 제주 향토음식 특집 올릴 거예요!'],['제주 이야기','돌하르방 앞에서 찍은 사진이 제일 인기 많아요. 코를 만지면 복이 온다는 말도 있대요.']],
 '해녀 삼춘':[['제주 이야기','물 위로 올라와서 "호오이~" 하고 숨 내쉬는 소리, 그게 숨비소리여.'],['썰','열다섯 살부터 물질했주. 바다는 무섭지만 정직하다이. 욕심내면 큰일 나주.'],['제주 이야기','불턱은 해녀들이 불 쬐면서 옷 갈아입고 이야기 나누던 곳이여. 거기서 배우는 게 많았주.'],['한마디','성게는 여름에 알이 꽉 차. 미역국에 넣으면 바다 맛이 그대로 난다이.'],['제주 이야기','제주 해녀 문화가 세계 무형유산이 됐다고들 하주. 할망들 고생이 인정받은 거여.']],
+'마을 삼촌':[['','할망네 낭푼밥상 냄새가 동네 어귀까지 난다이. 오늘은 뭐 끓염수꽈?'],['','옛날엔 집 앞 정낭에 나무가 세 개 걸쳐 있으면 멀리 나갔다는 뜻이었주.'],['','우리 집 지붕도 올해 새 짚으로 덮어야 하는디, 손이 모자라서 걱정이여.'],['','비 오는 날엔 할망네 몸국이 최고주. 그 생각만 하면 배가 고프다이.']],
+'교복 학생':[['','학교 끝나고 집에 가는 길이에요! 할머니 국수 냄새 맡고 잠깐 멈췄어요.'],['','내일 시험이라 걱정돼요… 맛있는 거 먹으면 공부가 잘될 것 같아요.'],['','친구들이랑 오름 소풍 가기로 했어요. 도시락으로 빙떡 싸 가면 좋겠다!'],['','우리 할머니도 제주말 쓰시는데, 저는 반만 알아들어요. 헤헤.']],
+'관광객':[['','렌터카 타고 해안 도로 달리다가 왔어요. 바다 색이 진짜 에메랄드예요!'],['','제주 음식은 다 처음 먹어 봐요. 뭐부터 먹어 봐야 할까요?'],['','공항 내리자마자 바람이 세서 모자 날아갈 뻔했어요.']],
 '낚시꾼 삼촌':[['썰','어제 요만한 옥돔 잡았는데 놓쳤어. 진짜 팔뚝만 했다니까! 허허.'],['제주 이야기','여름엔 자리돔이 많이 올라와. 자리물회 한 사발이면 더위가 싹 가지.'],['한마디','낚시는 기다림이야. 손주도 밤바다 낚시 한번 해 봐, 한치가 반짝반짝 올라온다.'],['썰','우리 마누라가 오늘 못 잡으면 저녁 없다더라. 그래서 아직 여기 있는 거여.']]};
+const WMARKET=[['오일장은 처음 와 봐요! 구경만 해도 시간 가는 줄 모르겠어요.','한라봉 시식했는데 너무 달아서 한 상자 사 버렸어요.','장날이라 사람이 엄청 많네요. 길 잃어버릴 것 같아요!','저기 빙떡 파는 곳 줄이 길던데, 그렇게 맛있어요?'],['장날엔 꼭 나와야 사람 사는 맛이 나주.','오늘 옥돔이 물이 좋더라. 하나 사 갈까 말까 고민 중이여.','오랜만에 장에서 옛 동무 만나서 한참 수다 떨었져.','장 볼 땐 아침 일찍 나와야 좋은 걸 고른다이.']];
 const WGIFT={'밭일 삼춘':'감저','수건 쓴 할망':'메밀','갈옷 삼춘':'무','해녀 삼춘':'미역','낚시꾼 삼촌':'자리돔','등산객':'고사리'},WCOL={tourist:'#E8650C',haenyeo:'#2F6A9E',uncle:'#6A7A3A',granny:'#9A5A7A',pj:'#7A8AC0',student:'#2E3A5C',hiker:'#C0452A',angler:'#4A6A8A'};
 function walkerObjs(){return(world.agents||[]).filter(s=>s.ty&&s.o).map(s=>({x:s.x,z:s.z,h:2.3,l:`${s.ty.n}에게 말 걸기`,f:()=>walkerTalk(s)}))}
 function walkerTalk(s){const L=WTALK[s.ty.n]||WTALK['감귤모자 관광객'],face=Object.assign({},s.o,{hat:null});s.tx=s.x;s.tz=s.z;s.wait=2;s.ry=Math.atan2(P.x-s.x,P.z-s.z);s.talkT=1.6;
- const base={type:'talk',who:s.ty.n,face,col:WCOL[s.ty.g]||'#7A5A3A',wk:s},ln=L[s.li%L.length];s.li++;
- if(s.li>L.length&&cAI&&Math.random()<.6){ov=Object.assign(base,{s:'음… 무슨 이야기를 해 줄까…',tag:'생각하는 중'});
+ const mk=region().t==='market'&&Math.random()<.5;
+ const base={type:'talk',who:s.ty.n,face,col:WCOL[s.ty.g]||'#7A5A3A',wk:s},ln=mk?['',pick(WMARKET[['tourist','pj','student','hiker'].includes(s.ty.g)?0:1])]:L[s.li%L.length];if(!mk)s.li++;
+ if(s.li>L.length&&cAI&&Math.random()<.6){ov=Object.assign(base,{s:'음… 무슨 이야기를 해 줄까…'});
   cAI([{role:'user',content:`제주 향토음식 게임 속 지나가는 사람 "${s.ty.n}"이 되어, 말을 건 손주에게 들려줄 짧은 개인 이야기(썰) 하나를 1~2문장, 70자 안으로 써. ${s.ty.g==='tourist'||s.ty.g==='hiker'||s.ty.g==='pj'||s.ty.g==='student'?'관광객다운 표준어 존댓말':'제주말을 조금 섞은 반말'}로. 지금은 ${season().n} ${phaseName(clock().hf)}. 이미 한 이야기와 겹치지 않게: ${L.map(x=>x[1]).join(' / ')}. 문장만 써.`}],{modelTier:'quick',cache:false})
-   .then(r=>{const t=String(r&&r.text||'').replace(/<[^>]*>|[*#`"]/g,'').replace(/\s+/g,' ').trim().slice(0,120);if(ov&&ov.wk===s){ov.s=t||ln[1];ov.tag=t?'썰':ln[0];ov.shown=0}})
-   .catch(()=>{if(ov&&ov.wk===s){ov.s=ln[1];ov.tag=ln[0];ov.shown=0}})}
- else ov=Object.assign(base,{s:ln[1],tag:ln[0]});
+   .then(r=>{const t=String(r&&r.text||'').replace(/<[^>]*>|[*#`"]/g,'').replace(/\s+/g,' ').trim().slice(0,120);if(ov&&ov.wk===s){ov.s=t||ln[1];ov.shown=0}})
+   .catch(()=>{if(ov&&ov.wk===s){ov.s=ln[1];ov.shown=0}})}
+ else ov=Object.assign(base,{s:ln[1]});
  const day=new Date().toDateString();if(S.wgD!==day){S.wgD=day;S.wg={}}S.wg=S.wg||{};
- if(!S.wg[s.ty.n]){S.wg[s.ty.n]=1;float3(s.x,2.2,s.z,'♥','#E25A7A');addXP(1);const gi=WGIFT[s.ty.n];if(gi&&giveItem(gi,s.x,0,s.z))toast(`${s.ty.n}: "이거 가져가서 맛있게 해 먹으라~" (${josa(gi,'을','를')} 받았어요)`);save()}}
+ if(!S.wg[s.ty.n]){S.wg[s.ty.n]=1;float3(s.x,2.2,s.z,'♥','#E25A7A');addXP(1);const gi=WGIFT[s.ty.n];if(gi&&Math.random()<.3&&giveItem(gi,s.x,0,s.z))toast(`${s.ty.n}: "이거 가져가서 맛있게 해 먹으라~" (${josa(gi,'을','를')} 받았어요)`);save()}}
 /* 마을 동물 */
 /* 마을 동물 — 몸통·주둥이·귀·꼬리를 각각 다른 형태로 */
 const HEART=(()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(-.05,.035,-.1,.09,-.055,.135);s.bezierCurveTo(-.025,.16,0,.13,0,.11);s.bezierCurveTo(0,.13,.025,.16,.055,.135);s.bezierCurveTo(.1,.09,.05,.035,0,0);return new THREE.ShapeGeometry(s,6)})();
@@ -656,7 +655,7 @@ function build(id){
   w.seats=[{x:5,z:-.4},{x:8.6,z:-.4},{x:6.8,z:2.1}];w.seats.forEach(s=>{table(g,s.x,s.z);colBox(w,s.x-.7,s.x+.7,s.z-.6,s.z+.6)});
   w.xseats=XSEATS.map(s=>{const g2=grp(g);table(g2,s.x,s.z);g2.visible=false;return{s,g:g2,on:false}});w.deco={};DECO.forEach(d=>{const g2=grp(g);d.mk(g2);g2.visible=false;w.deco[d.id]=g2});shopApply(w);
   add(g,G.box(.08,1.5,.08),'#6B4A2A',3.3,.75,-3.1);add(g,G.box(1.1,.62,.08),'#F3EAD0',3.3,1.45,-3.06);add(g,G.box(1.2,.72,.05),'#8A5A34',3.3,1.45,-3.11);add(g,G.box(.8,.12,.02),'#E2711D',3.3,1.6,-3.01,{cs:false});colC(w,3.3,-3.1,.3);
-  jeongnang(g,12,-3.3);colC(w,10.75,-3.3,.35);colC(w,13.25,-3.3,.35);harubang(g,9.8,-3.5);colC(w,9.8,-3.5,.4);addPet(w,'dog','누렁이','#D9A55A',4,3,[-12,12,-.6,4.1]);
+  jeongnang(g,12,-3.3);colC(w,10.75,-3.3,.35);colC(w,13.25,-3.3,.35);harubang(g,9.8,-3.5);colC(w,9.8,-3.5,.4);addPet(w,'dog','누렁이','#D9A55A',4,3,[-12,12,-.6,4.1]);addWalkers(w,['마을 삼촌','교복 학생'],[-12,-1.5,2.4,4.2]);
   eoksae(g,-15,-13.4,3.3,4.4,8,401);eoksae(g,6,9,-4.1,-3.8,6,431);
   camellia(g,-13,-2.6);camellia(g,13.6,3.8);cedar(g,-13.5,3.9,.9);
   scatter(g,320,-15,15,-4,5,11,(x,z)=>(Math.abs(z-2.6)<1.2)||(x>-8&&x<-5&&z>-1&&z<1.5)||(x>-6&&x<0&&z<-3.8));
@@ -754,8 +753,8 @@ function build(id){
   const SPOT=[-11,-6.6,2.2,6.6,11].flatMap(x=>[[x-.6,-2.75],[x+.6,-2.75]]).concat([[-7.4,3.2],[7.2,3.35],[4.6,3.35]]),UMB=['#3E6A8A','#B5553E','#5E7E5E','#C9A04A','#8A6A9A'];
   const sh=[0,1,2,3,4,5,6,7].map(i=>{const ty=CTYPES[(i*5)%CTYPES.length],o=npcLook(ty,i,false);const ch=makeChar(o);ch.gud.visible=i%2===0;g.add(ch.root);
    const u=grp(ch.root,.12,0,0);add(u,G.cyl(.015,.015,1.1,5),'#3A3632',0,1.5,0);add(u,G.cone(.62,.28,8),UMB[i%5],0,2.12,0,{flat:true});u.visible=false;
-   const s={ch,u,x:-12+i*3.3,z:-1.6+(i%3)*1.6,wait:Math.random()*3,ry:0,r:.3,spots:SPOT};s.tx=s.x;s.tz=s.z;return s});w.agents=(w.agents||[]).concat(sh);
-  w.anim.push(dt=>{wander(sh,dt,[-12.6,12.6,-2.7,3.6],1.3,(dx,dz)=>Math.atan2(dx,dz),w);const rain=!!ENV&&(ENV.kind==='rain'||ENV.kind==='snow');sh.forEach(s=>{if(!s.mv&&s.tz<-2.3){let da=PI-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*3)}s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;s.u.visible=rain;animChar(s.ch,dt,s.mv?1.3:0,null)});
+   const s={ch,u,ty,o,li:i%3,talkT:0,x:-12+i*3.3,z:-1.6+(i%3)*1.6,wait:Math.random()*3,ry:0,r:.3,spots:SPOT};s.tx=s.x;s.tz=s.z;return s});w.agents=(w.agents||[]).concat(sh);
+  w.anim.push(dt=>{wander(sh,dt,[-12.6,12.6,-2.7,3.6],1.3,(dx,dz)=>Math.atan2(dx,dz),w);const rain=!!ENV&&(ENV.kind==='rain'||ENV.kind==='snow');sh.forEach(s=>{if(ov&&ov.wk===s){s.tx=s.x;s.tz=s.z;s.wait=Math.max(s.wait,1.5);s.talkT=Math.max(s.talkT,.3)}if(s.talkT>0)s.talkT-=dt;if(!s.mv&&s.tz<-2.3&&!(s.talkT>0)){let da=PI-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*3)}s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;s.u.visible=rain;animChar(s.ch,dt,s.mv?1.3:0,s.talkT>0?'wave':null)});
    w.shout=(w.shout||2)-dt;if(w.shout<=0){w.shout=4+Math.random()*3;const v=pick([[-11,'감귤 맛보고 갑서~'],[-6.6,'당근 달다이~ 구좌 당근!'],[2.2,'브로콜리 싱싱허우다~'],[6.6,'옥돔 좋은 거 있수다!'],[11,'한라봉 하영 사 갑서~'],[-7.4,'빙떡 따끈따끈~']]);float3(v[0],2.9,v[0]===-7.4?3.6:-3.6,v[1],'#7A4A26')}});
   add(g,G.cyl(.05,.05,2.2,8),'#6A6A68',12.6,1.1,-3.4);add(g,new THREE.PlaneGeometry(1.3,.5),SM({map:signTex('버스 정류장','#CFE0EE')}),12.6,2,-3.35,{cs:false});colC(w,12.6,-3.4,.3);
   scatter(g,60,-15,15,5.2,6.6,601);
@@ -1775,13 +1774,13 @@ const go=()=>{cv.focus();requestAnimationFrame(frame)};
  [btn,send,box.querySelector('#gmX')].forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
  function add(cls,txt){const d=document.createElement('div');d.className='m '+cls;if(cls==='g'){const w=document.createElement('span');w.className='who';w.textContent='할망';d.appendChild(w)}d.appendChild(document.createTextNode(txt));log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
  function greet(){const nmS=(S&&S.name)||'손주',K=clock(),ph=phaseName(K.hf),hi=ph==='아침'?'아침 일찍 왔구나!':ph==='밤'?'밤늦게 왔구나!':'왔구나!';
-  return `아이고~ 우리 ${nmS} ${hi} 혼저 옵서예! 할망이 하영 보고 싶었져. 요리, 재료, 가는 길, 제주말… 궁금한 거 있으면 몬딱 물어보라이~`}
+  return `아이고~ 우리 ${nmS} ${hi} 혼저 옵서예! 궁금한 거 있으면 몬딱 물어보라이~`}
  function toggle(on){on=on===undefined?box.hidden:on;box.hidden=!on;btn.setAttribute('aria-expanded',on);const dot=btn.querySelector('.dot');if(dot)dot.remove();
   if(on){if(!opened){opened=true;add('g',greet())}setTimeout(()=>inp.focus(),30)}else{inp.blur();cv.focus()}}
  btn.addEventListener('click',()=>toggle());box.querySelector('#gmX').addEventListener('click',()=>toggle(false));
  form.addEventListener('submit',e=>{e.preventDefault();ask()});
  async function ask(){const q=inp.value.trim();if(!q||busy)return;inp.value='';add('u',q);busy=true;send.disabled=true;const th=add('g t','생각하는 중…');
-  let a='';try{a=await gmAnswer(q)}catch(e){a=''}if(!a){await new Promise(r=>setTimeout(r,600+Math.random()*500));a=gmLocal(q)}th.remove();add('g',a);hist.push({role:'user',content:q},{role:'assistant',content:a});while(hist.length>12)hist.shift();busy=false;send.disabled=false;inp.focus()}
+  let a='';try{a=await gmAnswer(q)}catch(e){a=''}if(!a){await new Promise(r=>setTimeout(r,600+Math.random()*500));a=gmLocal(q)}a=gmShort(a);th.remove();add('g',a);hist.push({role:'user',content:q},{role:'assistant',content:a});while(hist.length>12)hist.shift();busy=false;send.disabled=false;inp.focus()}
  /* 게임 정보 정리: 요리·재료·지역·가게·이벤트·방언·지금 손주의 진행 상황 */
  function gmCtx(){const K=clock(),w=wxNow(),sp=todaySpecial(),reg=region(S.reg||'home');
   const rc=RC.map(r=>`${r.id}(Lv.${r.lv}${r.hid?', 히든 메뉴-조합 비밀':''}): 재료 ${r.ing.join('+')}, ${r.p}원, 제철 ${MORE[r.id]?MORE[r.id][1]:'-'}, ${S.made[r.id]?'만들어 봄':'아직 안 만듦'}. 이야기: ${r.s} 알고 먹으면: ${r.h||''}`).join('\n');
@@ -1800,7 +1799,7 @@ const go=()=>{cv.focus();requestAnimationFrame(frame)};
 - 게임에 관한 질문은 아래 [게임 정보]를 바탕으로 정확히 대답해. 숫자(값, 레벨)는 게임 정보 그대로 써.
 - "모른다"로 끝내지 마. 게임 정보에 딱 맞는 답이 없으면 질문과 가장 가까운 게임 속 이야기(비슷한 요리, 재료, 가 볼 곳, 지금 할 만한 일)로 자연스럽게 이어 주고, 제주 생활·날씨·안부 같은 가벼운 이야기는 할망답게 정답게 받아 줘.
 - 손주의 지금 상황([지금 손주])을 보고, 할 만한 다음 일을 하나 슬쩍 권해 주면 좋아.
-- 제주말(-주, -여, -크라, 하영, 몬딱, 혼저 등)을 조금 섞은 다정한 할머니 반말로, 2~4문장으로 짧게.
+- 제주말(-주, -여, -크라, 하영, 몬딱, 혼저 등)을 조금 섞은 다정한 할머니 반말로, 딱 1~2문장(50자 안팎)으로 아주 짧게. 길게 설명하지 말고 핵심만.
 - 히든 메뉴는 손주가 아직 안 만들었으면 조합을 바로 알려 주지 말고 재료 하나만 힌트로 줘.
 - 음식 이야기·건강 정보는 게임 속 초안이니 단정하지 말고 "~라고들 하주" 정도로 전해.
 - 마크다운, 목록 기호, 이모지는 쓰지 마.
@@ -1844,10 +1843,12 @@ ${gmCtx()}`;
   return pick([`허허, 우리 ${nmS} 궁금한 게 많구나.`,`그 이야긴 할망이 밭일하면서 천천히 생각해 보마.`,`오호, 그런 것도 궁금했구나!`])+' '+gmNext()}
  /* 지금 손주 상황에 맞춰 할 만한 일을 권해요 */
  function gmNext(){const can=RC.filter(x=>!x.hid&&x.lv<=S.lv&&!S.made[x.id]),st=Object.keys(S.stock||{}).filter(k=>S.stock[k]>0).length,sp=todaySpecial();
-  if(can.length){const r=can[Math.floor(Math.random()*can.length)];return`아직 안 만든 ${josa(r.id,'이','가')} 있주! ${r.ing.join(', ')}만 모으면 된다이. 한번 해 보렴.`}
-  if(!st)return'진열대가 비었구나. 할망 집 낭푼에서 요리를 만들어 채워 두면 손님들이 몰려온다이.';
-  if(sp&&!(S.stock[sp]>0))return`오늘의 추천 메뉴 ${josa(sp,'을','를')} 만들어 두면 값을 두 배로 받는다이!`;
-  return pick(['밭이랑 바다를 한 바퀴 돌면서 재료를 모아 오렴. 지나가는 삼춘들한테 말도 걸어 보고~','도감을 열어 아직 못 모은 요리를 찾아보렴. 히든 메뉴도 숨어 있주.','가게 간판 앞에서 가게를 꾸며 보는 것도 재밌다이.'])}
+  if(can.length){const r=can[Math.floor(Math.random()*can.length)];return`아직 안 만든 ${r.id}, ${r.ing.join('·')}만 모아서 해 보렴.`}
+  if(!st)return'진열대가 비었으니 낭푼에서 요리를 만들어 채워 두렴.';
+  if(sp&&!(S.stock[sp]>0))return`오늘의 추천 ${josa(sp,'을','를')} 만들면 값이 두 배여!`;
+  return pick(['밭이랑 바다 돌면서 재료 모아 오렴.','도감에서 못 모은 요리를 찾아보렴.','지나가는 삼춘들한테 말도 걸어 보렴.'])}
+ /* 할망 대답은 2~3줄 안팎으로: 문장을 앞에서부터 58자까지만 */
+ function gmShort(t){t=String(t||'').trim().replace(/Lv\./g,'Lv§');const ps=t.match(/[^.!?~]+[.!?~]+|[^.!?~]+$/g)||[t];let o='';for(const p of ps){const x=p.trim();if(!x)continue;if(!o){o=x;continue}if((o+' '+x).length>58)break;o+=' '+x}o=o.replace(/Lv§/g,'Lv.');return o.length>90?o.slice(0,88)+'…':o}
  function gmMenu(){const ok=RC.filter(x=>!x.hid&&x.lv<=S.lv),nx=RC.filter(x=>!x.hid&&x.lv===S.lv+1);
   return`지금 만들 수 있는 건 ${ok.map(x=>x.id).join(', ')}이여.${nx.length?` 레벨이 하나 더 오르면 ${nx.map(x=>x.id).join(', ')}도 만들 수 있주.`:''} 히든 메뉴는 재료를 이것저것 섞어 보면 나온다이.`}
 })();
