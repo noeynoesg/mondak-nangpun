@@ -424,16 +424,30 @@ function pushOut(o,rad,w){let hitAny=false;for(const k of w.col){if(k.c){const x
 function freeSpot(w,x,z,rad){return!w.col.some(k=>k.c?Math.hypot(x-k.c[0],z-k.c[1])<k.c[2]+rad:x>k.b[0]-rad&&x<k.b[1]+rad&&z>k.b[2]-rad&&z<k.b[3]+rad)}
 function separate(L){for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.fix&&b.fix)continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),m=(a.r||.3)+(b.r||.3);
  if(d<m){const nx=d>1e-4?dx/d:1,nz=d>1e-4?dz/d:0,ov=m-d,ka=a.fix?0:b.fix?1:a.heavy&&!b.heavy?.2:b.heavy&&!a.heavy?.8:.5;a.x-=nx*ov*ka;a.z-=nz*ov*ka;b.x+=nx*ov*(1-ka);b.z+=nz*ov*(1-ka)}}}
-function pickTarget(s,box,w){if(s.spots&&Math.random()<.55){const q=pick(s.spots),x=q[0]+(Math.random()-.5)*.5,z=q[1];if(!w||freeSpot(w,x,z,(s.r||.3)+.05)){s.tx=x;s.tz=z;return}}for(let k=0;k<14;k++){const x=box[0]+Math.random()*(box[1]-box[0]),z=box[2]+Math.random()*(box[3]-box[2]);if(!w||freeSpot(w,x,z,(s.r||.3)+.2)){s.tx=x;s.tz=z;return}}s.tx=s.x;s.tz=s.z}
+/* 사람·흑돼지·고양이·강아지가 서로 길을 막지 않도록: 다른 친구들의 자리·목적지를 피해서 목적지를 고르고, 앞에 누가 있으면 옆으로 비켜 가요 */
+function movers(w){return[...new Set((w.agents||[]).concat(w.pets||[],w===world?customers:[]))]}
+function crowd(w,x,z,s,rad){for(const o of movers(w)){if(o===s)continue;const m=rad+(o.r||.3);if(Math.hypot(o.x-x,o.z-z)<m+.35)return true;if(o.tx!==undefined&&Math.hypot(o.tx-x,o.tz-z)<m+.5)return true}return false}
+function pickTarget(s,box,w){const rad=s.r||.3;if(s.spots&&Math.random()<.55){const q=pick(s.spots),x=q[0]+(Math.random()-.5)*.5,z=q[1];if(!w||(freeSpot(w,x,z,rad+.05)&&!crowd(w,x,z,s,rad))){s.tx=x;s.tz=z;return}}for(let k=0;k<18;k++){const x=box[0]+Math.random()*(box[1]-box[0]),z=box[2]+Math.random()*(box[3]-box[2]);if(!w||(freeSpot(w,x,z,rad+.2)&&(k>13||!crowd(w,x,z,s,rad)))){s.tx=x;s.tz=z;return}}s.tx=s.x;s.tz=s.z}
+function steer(s,vx,vz,w,dt){let ax=vx,az=vz,blocked=false;for(const o of movers(w)){if(o===s)continue;const ox=o.x-s.x,oz=o.z-s.z,od=Math.hypot(ox,oz),mm=(s.r||.3)+(o.r||.3)+.55;if(od>=mm||od<1e-3)continue;const fw=(ox*vx+oz*vz)/od;if(fw<.15)continue;
+  const px=-vz,pz=vx,sd=(ox*px+oz*pz)>=0?-1:1,k=(1-od/mm)*2.2+.4;ax+=px*sd*k;az+=pz*sd*k;if(od<(s.r||.3)+(o.r||.3)+.12&&fw>.6)blocked=true}
+ s.blk=blocked?(s.blk||0)+dt:0;const l=Math.hypot(ax,az)||1;return[ax/l,az/l]}
 function wander(list,dt,box,spd,face,w){list.forEach(s=>{const dx=s.tx-s.x,dz=s.tz-s.z,d=Math.hypot(dx,dz);let mv=0;
- if(d>.12){const v=Math.min(d,spd*dt),ox=s.x,oz=s.z;s.x+=dx/d*v;s.z+=dz/d*v;if(w)pushOut(s,s.r||.3,w);s.x=Math.max(box[0],Math.min(box[1],s.x));s.z=Math.max(box[2],Math.min(box[3],s.z));
+ if(d>.12){const v=Math.min(d,spd*dt),ox=s.x,oz=s.z;let [ux,uz]=w?steer(s,dx/d,dz/d,w,dt):[dx/d,dz/d];if(s.blk>.5){s.blk=0;s.wait=.4+Math.random()*.8;pickTarget(s,box,w)}s.x+=ux*v;s.z+=uz*v;if(w)pushOut(s,s.r||.3,w);s.x=Math.max(box[0],Math.min(box[1],s.x));s.z=Math.max(box[2],Math.min(box[3],s.z));
   const moved=Math.hypot(s.x-ox,s.z-oz);mv=moved>v*.3?1:0;s.stuck=moved<v*.4?(s.stuck||0)+dt:0;if(s.stuck>.45){s.stuck=0;pickTarget(s,box,w)}
   if(mv){const ta=face(s.x-ox,s.z-oz);let da=ta-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*6)}}
  else{if(s.wait<=0)s.wait=1+Math.random()*3;else{s.wait-=dt;if(s.wait<=0){pickTarget(s,box,w);s.wait=0}}}s.mv=mv})}
 /* 지나가는 마을 사람들: 지역마다 옷차림이 다른 사람들이 천천히 돌아다녀요 */
 function addWalkers(w,names,box){const L=names.map((n,i)=>{const ty=CTYPES.find(t=>t.n===n)||CTYPES[i%CTYPES.length],o=npcLook(ty,i+w.id.length,false),ch=makeChar(o);if(ty.suit)ch.tew.visible=true;w.g.add(ch.root);
   const s={ch,ty,o,li:Math.floor(Math.random()*3),talkT:0,x:box[0]+(i+.5)*(box[1]-box[0])/names.length,z:(box[2]+box[3])/2,wait:Math.random()*3,ry:0,r:.3};s.tx=s.x;s.tz=s.z;return s});
- w.agents=(w.agents||[]).concat(L);w.anim.push(dt=>{wander(L,dt,box,1.1,(dx,dz)=>Math.atan2(dx,dz),w);L.forEach(s=>{if(ov&&ov.wk===s){s.tx=s.x;s.tz=s.z;s.wait=Math.max(s.wait,1.5);s.talkT=Math.max(s.talkT,.3)}if(s.talkT>0)s.talkT-=dt;s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;animChar(s.ch,dt,s.mv?1.1:0,s.talkT>0?'wave':null)})})}
+ regWalkSet(w,L,box);w.agents=(w.agents||[]).concat(L);w.anim.push(dt=>{wander(L,dt,box,1.1,(dx,dz)=>Math.atan2(dx,dz),w);L.forEach(s=>{if(ov&&ov.wk===s){s.tx=s.x;s.tz=s.z;s.wait=Math.max(s.wait,1.5);s.talkT=Math.max(s.talkT,.3)}if(s.talkT>0)s.talkT-=dt;s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;animChar(s.ch,dt,s.mv?1.1:0,s.talkT>0?'wave':null)})})}
+/* 지나가는 사람은 지역에 들어올 때마다 새로 뽑아요 (옷차림·얼굴도 무작위). 오래 머물면 가끔 한 명씩 다른 사람으로 바뀌어요 */
+const WPOOL={home:['마을 삼촌','교복 학생','관광객','수건 쓴 할망','잠옷 손님','감귤모자 관광객','사진 찍는 관광객'],field:['밭일 삼춘','수건 쓴 할망','갈옷 삼춘','마을 삼촌','교복 학생','감귤모자 관광객'],ranch:['감귤모자 관광객','잠옷 손님','사진 찍는 관광객','관광객','갈옷 삼춘','마을 삼촌','교복 학생'],forest:['등산객','사진 찍는 관광객','관광객','수건 쓴 할망','교복 학생','감귤모자 관광객'],rock:['해녀 삼춘','낚시꾼 삼촌','감귤모자 관광객','사진 찍는 관광객','잠옷 손님','관광객']};
+function regWalkSet(w,L,box){const set={L,box,pool:WPOOL[w.id]||CTYPES.map(t=>t.n),t:60};(w.walkSets=w.walkSets||[]).push(set);
+ w.anim.push(dt=>{set.t-=dt;if(set.t>0)return;set.t=45+Math.random()*35;const c=set.L.filter(s=>!(ov&&ov.wk===s)&&Math.hypot(s.x-P.x,s.z-P.z)>5);if(!c.length)return;const s=pick(c),used=set.L.map(x=>x.ty.n),opt=set.pool.filter(n=>!used.includes(n));reskin(w,s,pick(opt.length?opt:set.pool));placeFree(w,s,set.box,true)})}
+function reskin(w,s,name){const ty=CTYPES.find(t=>t.n===name)||pick(CTYPES),o=npcLook(ty,0,true),ch=makeChar(o);if(ty.suit)ch.tew.visible=true;if(s.u)ch.root.add(s.u);if(s.shop)ch.gud.visible=Math.random()<.5;
+ w.g.remove(s.ch.root);w.g.add(ch.root);ch.root.position.set(s.x,0,s.z);Object.assign(s,{ch,ty,o,cnt:0,last:-1,talkT:0})}
+function placeFree(w,s,box,far){for(let k=0;k<24;k++){const x=box[0]+Math.random()*(box[1]-box[0]),z=box[2]+Math.random()*(box[3]-box[2]);if(freeSpot(w,x,z,(s.r||.3)+.15)&&!crowd(w,x,z,s,s.r||.3)&&(!far||Math.hypot(x-P.x,z-P.z)>4)){s.x=s.tx=x;s.z=s.tz=z;s.ry=Math.random()*PI*2;s.wait=Math.random()*2;return}}}
+function reshuffle(w){(w.walkSets||[]).forEach(set=>{let bag=set.pool.slice();set.L.forEach(s=>{if(!bag.length)bag=set.pool.slice();reskin(w,s,bag.splice(Math.floor(Math.random()*bag.length),1)[0])});set.L.forEach(s=>placeFree(w,s,set.box));set.t=45+Math.random()*35})}
 /* 지나가는 사람과 이야기: 사람마다 자기 이야기(썰)·제주 이야기·한마디, 하루 한 번 작은 선물 */
 const WTALK={
 '밭일 삼춘':[['썰','새벽 다섯 시부터 밭에 나왔주. 올해 감저가 하도 굵어서 삽이 다 휘어 불었져! 허허.'],['제주 이야기','제주 밭은 돌이 하도 많아서, 골라낸 돌로 밭 둘레에 담을 쌓았주. 그게 밭담이여.'],['한마디','밭일은 허리가 생명이여. 손주도 캘 때 무릎 굽혀서 하라이.'],['썰','우리 집 강생이가 밭에만 오면 감저를 파먹어서 큰일이여. 그래도 귀여우니 어쩌크라.'],['제주 이야기','돌담은 일부러 틈을 숭숭 내서 쌓는다이. 바람이 빠져나가야 태풍에도 안 무너지주.']],
@@ -453,8 +467,8 @@ const WGIFT={'밭일 삼춘':'감저','수건 쓴 할망':'메밀','갈옷 삼�
 function walkerObjs(){return(world.agents||[]).filter(s=>s.ty&&s.o).map(s=>({x:s.x,z:s.z,h:2.3,l:`${s.ty.n}에게 말 걸기`,f:()=>walkerTalk(s)}))}
 function walkerTalk(s){const L=WTALK[s.ty.n]||WTALK['감귤모자 관광객'],face=Object.assign({},s.o,{hat:null});s.tx=s.x;s.tz=s.z;s.wait=2;s.ry=Math.atan2(P.x-s.x,P.z-s.z);s.talkT=1.6;
  const mk=region().t==='market'&&Math.random()<.5;
- const base={type:'talk',who:s.ty.n,face,col:WCOL[s.ty.g]||'#7A5A3A',wk:s},ln=mk?['',pick(WMARKET[['tourist','pj','student','hiker'].includes(s.ty.g)?0:1])]:L[s.li%L.length];if(!mk)s.li++;
- if(s.li>L.length&&cAI&&Math.random()<.6){ov=Object.assign(base,{s:'음… 무슨 이야기를 해 줄까…'});
+ const base={type:'talk',who:s.ty.n,face,col:WCOL[s.ty.g]||'#7A5A3A',wk:s},ln=mk?['',pick(WMARKET[['tourist','pj','student','hiker'].includes(s.ty.g)?0:1])]:(()=>{let k=Math.floor(Math.random()*L.length);if(L.length>1&&k===s.last)k=(k+1+Math.floor(Math.random()*(L.length-1)))%L.length;s.last=k;return L[k]})();s.cnt=(s.cnt||0)+1;
+ if(s.cnt>1&&cAI&&Math.random()<.55){ov=Object.assign(base,{s:'음… 무슨 이야기를 해 줄까…'});
   cAI([{role:'user',content:`제주 향토음식 게임 속 지나가는 사람 "${s.ty.n}"이 되어, 말을 건 손주에게 들려줄 짧은 개인 이야기(썰) 하나를 1~2문장, 70자 안으로 써. ${s.ty.g==='tourist'||s.ty.g==='hiker'||s.ty.g==='pj'||s.ty.g==='student'?'관광객다운 표준어 존댓말':'제주말을 조금 섞은 반말'}로. 지금은 ${season().n} ${phaseName(clock().hf)}. 이미 한 이야기와 겹치지 않게: ${L.map(x=>x[1]).join(' / ')}. 문장만 써.`}],{modelTier:'quick',cache:false})
    .then(r=>{const t=String(r&&r.text||'').replace(/<[^>]*>|[*#`"]/g,'').replace(/\s+/g,' ').trim().slice(0,120);if(ov&&ov.wk===s){ov.s=t||ln[1];ov.shown=0}})
    .catch(()=>{if(ov&&ov.wk===s){ov.s=ln[1];ov.shown=0}})}
@@ -753,7 +767,7 @@ function build(id){
   const SPOT=[-11,-6.6,2.2,6.6,11].flatMap(x=>[[x-.6,-2.75],[x+.6,-2.75]]).concat([[-7.4,3.2],[7.2,3.35],[4.6,3.35]]),UMB=['#3E6A8A','#B5553E','#5E7E5E','#C9A04A','#8A6A9A'];
   const sh=[0,1,2,3,4,5,6,7].map(i=>{const ty=CTYPES[(i*5)%CTYPES.length],o=npcLook(ty,i,false);const ch=makeChar(o);ch.gud.visible=i%2===0;g.add(ch.root);
    const u=grp(ch.root,.12,0,0);add(u,G.cyl(.015,.015,1.1,5),'#3A3632',0,1.5,0);add(u,G.cone(.62,.28,8),UMB[i%5],0,2.12,0,{flat:true});u.visible=false;
-   const s={ch,u,ty,o,li:i%3,talkT:0,x:-12+i*3.3,z:-1.6+(i%3)*1.6,wait:Math.random()*3,ry:0,r:.3,spots:SPOT};s.tx=s.x;s.tz=s.z;return s});w.agents=(w.agents||[]).concat(sh);
+   const s={ch,u,ty,o,shop:true,li:i%3,talkT:0,x:-12+i*3.3,z:-1.6+(i%3)*1.6,wait:Math.random()*3,ry:0,r:.3,spots:SPOT};s.tx=s.x;s.tz=s.z;return s});regWalkSet(w,sh,[-12.6,12.6,-2.7,3.6]);w.agents=(w.agents||[]).concat(sh);
   w.anim.push(dt=>{wander(sh,dt,[-12.6,12.6,-2.7,3.6],1.3,(dx,dz)=>Math.atan2(dx,dz),w);const rain=!!ENV&&(ENV.kind==='rain'||ENV.kind==='snow');sh.forEach(s=>{if(ov&&ov.wk===s){s.tx=s.x;s.tz=s.z;s.wait=Math.max(s.wait,1.5);s.talkT=Math.max(s.talkT,.3)}if(s.talkT>0)s.talkT-=dt;if(!s.mv&&s.tz<-2.3&&!(s.talkT>0)){let da=PI-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*3)}s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;s.u.visible=rain;animChar(s.ch,dt,s.mv?1.3:0,s.talkT>0?'wave':null)});
    w.shout=(w.shout||2)-dt;if(w.shout<=0){w.shout=4+Math.random()*3;const v=pick([[-11,'감귤 맛보고 갑서~'],[-6.6,'당근 달다이~ 구좌 당근!'],[2.2,'브로콜리 싱싱허우다~'],[6.6,'옥돔 좋은 거 있수다!'],[11,'한라봉 하영 사 갑서~'],[-7.4,'빙떡 따끈따끈~']]);float3(v[0],2.9,v[0]===-7.4?3.6:-3.6,v[1],'#7A4A26')}});
   add(g,G.cyl(.05,.05,2.2,8),'#6A6A68',12.6,1.1,-3.4);add(g,new THREE.PlaneGeometry(1.3,.5),SM({map:signTex('버스 정류장','#CFE0EE')}),12.6,2,-3.35,{cs:false});colC(w,12.6,-3.4,.3);
@@ -885,7 +899,7 @@ function ensurePC(){const k=JSON.stringify(me())+suitOn;if(k!==pcKey||!PC){if(PC
 function goRegion(id,side){trans={t:0,to:id,side}}
 function enterRegion(id,side){
  if(world){customers.forEach(q=>world.g.remove(q.ch.root));PT.forEach(p=>p.sc.remove(p.m));}
- PT=[];customers=[];spawnT=2;P.act=null;S.reg=id;world=build(id);const r=region();const was=suitOn;suitOn=r.t==='sea'&&r.d>=1;ensurePC();world.g.add(PC.root);
+ PT=[];customers=[];spawnT=2;P.act=null;S.reg=id;world=build(id);reshuffle(world);const r=region();const was=suitOn;suitOn=r.t==='sea'&&r.d>=1;ensurePC();world.g.add(PC.root);
  const [x0,x1,z0,z1]=r.b;
  if(side==='l'){P.x=x1-.4;P.ry=-PI/2}else if(side==='r'){P.x=x0+.4;P.ry=PI/2}else{P.x=(x0+x1)/2;P.ry=0}
  P.z=Math.max(z0,Math.min(z1,(side==='l'||side==='r')?P.z:(z0+z1)/2+1));if(id==='home'&&!side){P.x=3;P.z=1.4}
@@ -1437,7 +1451,7 @@ function updPlay(dt){
  if((windT>0||(ENV&&ENV.windy))&&r.t!=='kitchen'&&r.t!=='sea'&&r.t!=='boat'){windT=Math.max(0,windT-dt);if(Math.random()<dt*10)puff(world.sc,P.x-9,1+Math.random()*2.5,P.z-4+Math.random()*7,{col:Math.random()<.5?'#6FA04E':'#E8C84A',vx:5+Math.random()*3,vy:(Math.random()-.5),s:.06,life:3,op:.9})}
  if(r.t==='home'){gmB.t-=dt;if(gmB.t<=0){gmB.n-=dt;if(gmB.n<=0){gmB.s=gmHasNews()?`${josa(S.name,'아','야')}, 할망이 할 말 있다!`:gmBubble();gmB.t=3.2;gmB.n=7+Math.random()*6}}}
  if(world.steam&&Math.random()<dt*3)puff(world.sc,world.steam[0]+(Math.random()-.5)*.4,world.steam[1],world.steam[2],{vy:.6,s:.08,grow:.25,life:1.3,op:.55});
- world.anim.forEach(f=>f(dt));customers.forEach(q=>{q.r=.3;q.fix=q.st==='sit'});if(world.agents||customers.length){const L=(world.agents||[]).concat(customers);separate(L);L.forEach(a=>{if(!a.fix&&!(a.st&&a.st!=='sit'))pushOut(a,a.r||.3,world)})}
+ world.anim.forEach(f=>f(dt));customers.forEach(q=>{q.r=.3;q.fix=q.st==='sit'});if(world.agents||world.pets||customers.length){const L=[...new Set((world.agents||[]).concat(world.pets||[],customers))];separate(L);L.forEach(a=>{if(!a.fix&&!(a.st&&a.st!=='sit'))pushOut(a,a.r||.3,world)})}
  let spd=0,pose=null;
  const done=()=>{const swim=r.t==='sea',wade=world.wade!==undefined&&P.z<world.wade;
   let y=world.floor+(swim?-.62+Math.sin(time*2.5)*.05:wade?-.3+Math.sin(time*3)*.015:0);
