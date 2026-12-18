@@ -332,7 +332,7 @@ function canvasTex(w,h,f){const cc=document.createElement('canvas');cc.width=w;c
 function skyTex(a,b){return canvasTex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)})}
 function lights(sc,night){const hm=new THREE.HemisphereLight(night?0x8098c8:0xffffff,night?0x203040:0x9a8a66,night?.45:.72);sc.add(hm);
  const sun=new THREE.DirectionalLight(night?0x9ab0ff:0xfff0d4,night?.35:.82);sun.position.set(-8,18,11);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const s=sun.shadow.camera;s.left=-24;s.right=24;s.top=18;s.bottom=-18;s.near=1;s.far=70;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sc.add(sun);sc.add(sun.target);sun.userData.hemi=hm;return sun}
-const ROOFT=canvasTex(256,128,(x,w,h)=>{x.fillStyle='#E2C17E';x.fillRect(0,0,w,h);for(let i=0;i<700;i++){x.strokeStyle=pr(i)<.5?'#C9A05A':'#F2DA9E';x.lineWidth=1.2;const a=pr(i+1)*w,b=pr(i+2)*h;x.beginPath();x.moveTo(a,b);x.lineTo(a+(pr(i+3)-.5)*4,b+9);x.stroke()}x.strokeStyle='#7A5A30';x.lineWidth=3;for(let i=0;i<=w;i+=21){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=14;j<h;j+=22){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}});
+const ROOFT=canvasTex(512,256,(x,w,h)=>{x.fillStyle='#B39566';x.fillRect(0,0,w,h);const R=16;for(let j=-2;j<h;j+=R){const gy=x.createLinearGradient(0,j,0,j+R+6);gy.addColorStop(0,'#C7AA78');gy.addColorStop(.75,'#B09060');gy.addColorStop(1,'#8E7248');x.fillStyle=gy;x.fillRect(0,j,w,R+6);for(let i=0;i<w*1.6;i++){const k=j*977+i,a=pr(k)*w,l=R*.7+pr(k+1)*R*.6;x.strokeStyle=['#D2B887','#A88A5A','#C2A472','#97794D'][Math.floor(pr(k+2)*4)];x.globalAlpha=.55;x.lineWidth=1;x.beginPath();x.moveTo(a,j+pr(k+3)*4);x.lineTo(a+(pr(k+4)-.5)*2,j+l);x.stroke()}x.globalAlpha=1}});
 function signTex(s,bg='#F4E2BA',cw=256){return canvasTex(cw,72,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle='#7A5A2A';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8);x.fillStyle='#4A3423';let fs=40;x.font=`${fs}px ${F}`;const m=x.measureText(s).width;if(m>w-30){fs=Math.floor(fs*(w-30)/m);x.font=`${fs}px ${F}`}x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+2)})}
 
 /* ===== 3D 소품 ===== */
@@ -347,7 +347,7 @@ const pick2=(a,i)=>a[Math.floor(pr(i*7.7)*a.length)];
 function backdrop(p,o){if(o.halla){const prof=[[42,0],[27,5],[14,11],[6,15.2],[.01,16]].map(q=>new THREE.Vector2(q[0],q[1]));add(p,new THREE.LatheGeometry(prof,48),'#86A7BA',o.hx||6,-1,-88,{cs:false});add(p,new THREE.LatheGeometry([[7.7,13.7],[5,15.3],[.01,16.06]].map(q=>new THREE.Vector2(q[0],q[1])),48),'#F6FAFC',o.hx||6,-1,-88,{cs:false})}
  (o.oreums||[]).forEach(q=>add(p,HEMI,q[4]||'#7FB06A',q[0],0,q[1],{s:[q[2],q[3],q[2]*.8],cs:false}))}
 /* 제주 초가 돌집: 검은 현무암 벽(문·창 자리는 비움), 나무 판자문, 살창, 새끼줄로 묶은 초가지붕 */
-function house(p,x,z){const g=grp(p,x,0,z),BAS=['#2A2725','#34302D','#3E3935','#262321','#45403B'];add(g,G.box(5.2,1.7,3),'#2E2B29',0,.85,0);const L=[];
+function house(p,x,z){const g=grp(p,x,0,z),BAS=['#3B3530','#46403A','#514A42','#36302B','#5A5249'];add(g,G.box(5.2,1.7,3),'#3A342F',0,.85,0);const L=[];
  const open=(sx,sy)=>(sx>-.5&&sx<.7&&sy<1.5)||(sx>-2.15&&sx<-1.05&&sy>.68&&sy<1.42);
  for(let r=0;r<7;r++){const sy=.14+r*.24,off=(r%2)*.17;
   for(let k=0;k<16;k++){const sx=-2.5+off+k*.335;if(sx>2.5)continue;const w=.15+pr(r*31+k)*.06,h=.1+pr(r*17+k*3)*.04;if(!open(sx,sy))L.push([sx,sy,1.5,[w,h,.07],0,0,pr(k+r)*.6,BAS[(r*3+k)%5]]);L.push([sx,sy,-1.5,[w,h,.07],0,0,pr(k*2+r)*.6,BAS[(r+k*2)%5]])}
@@ -358,10 +358,14 @@ function house(p,x,z){const g=grp(p,x,0,z),BAS=['#2A2725','#34302D','#3E3935','#
  [-.27,.1,.47].forEach((dx,i)=>add(g,G.box(.36,1.38,.06),i===1?'#5E4028':'#6B4A30',dx,.69,1.53));[.35,1.05].forEach(dy=>add(g,G.box(1.08,.06,.04),'#4A3220',.1,dy,1.57,{cs:false}));add(g,G.sph(.03,6,5),'#2A2624',.42,.72,1.58,{cs:false});
  /* 살창 */
  g.userData.win=new THREE.MeshBasicMaterial({color:'#1E1A17'});add(g,G.box(1.06,.7,.1),'#4A3220',-1.6,1.05,1.53);add(g,G.box(.88,.54,.06),g.userData.win,-1.6,1.05,1.56);for(let i=0;i<6;i++)rod(g,V3(-1.98+i*.152,.8,1.59),V3(-1.98+i*.152,1.3,1.59),.018,'#6B4A30');add(g,G.box(1.14,.07,.18),'#4A3220',-1.6,.69,1.56);
- /* 초가지붕 + 새끼줄 그물 */
- add(g,HEMI,SM({map:ROOFT,color:'#D2AE6E'}),0,1.55,0,{s:[3.25,1.55,2.15]});add(g,new THREE.TorusGeometry(1,.07,8,40),'#9A7438',0,1.6,0,{s:[3.25,2.15,1],r:[PI/2,0,0]});
- const RP='#6A4A26';[.35,.62,.84].forEach(t=>{const rr=Math.sqrt(1-t*t)*1.015;add(g,new THREE.TorusGeometry(1,.022,5,40),RP,0,1.55+1.55*t,0,{s:[3.25*rr,2.15*rr,1],r:[PI/2,0,0],cs:false})});
- [-2.5,-1.6,-.8,0,.8,1.6,2.5].forEach(x0=>{const k=Math.sqrt(1-(x0/3.25)**2)*1.015;add(g,new THREE.TorusGeometry(1,.022,5,30,PI),RP,x0,1.55,0,{s:[2.15*k,1.55*k,1],r:[0,PI/2,0],cs:false})});
+ /* 초가지붕: 켜켜이 덮은 짚 + 가로·세로로 단정하게 엮은 집줄 (돌담과 같은 따뜻한 회갈색 톤) */
+ const RX=3.25,RY=1.55,RZ=2.15,RC2='#5A4834',ON=(t,q,e)=>V3(Math.sin(t)*Math.cos(q)*(RX+e),1.55+Math.cos(t)*(RY+e),Math.sin(t)*Math.sin(q)*(RZ+e));
+ add(g,HEMI,SM({map:ROOFT,color:'#BCA27C'}),0,1.55,0,{s:[RX,RY,RZ]});
+ add(g,new THREE.TorusGeometry(1,.09,10,48),SM({color:'#7A6246'}),0,1.58,0,{s:[RX+.02,RZ+.02,1],r:[PI/2,0,0]});
+ const tube=(pts,cl)=>add(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,cl),cl?64:24,.026,5,cl),RC2,0,0,0,{cs:false});
+ for(let m=0;m<14;m++){const q=m/14*PI*2,pts=[];for(let i=0;i<=12;i++)pts.push(ON(.05+i/12*(PI/2-.1),q,.03));tube(pts,false)}
+ [.42,.78,1.1,1.36].forEach(t=>{const pts=[];for(let i=0;i<40;i++)pts.push(ON(t,i/40*PI*2,.03));tube(pts,true)});
+ add(g,G.sph(.16,12,8),SM({color:'#7A6246'}),0,1.55+RY+.02,0,{s:[1.4,.6,1.2]});
  const sg=add(g,new THREE.PlaneGeometry(1.4,.4),SM({map:signTex('할망 정지')}),.1,1.62,1.62,{cs:false});return g}
 function jar(p,x,z,s){const prof=[[0,0],[.22,.02],[.33,.2],[.35,.4],[.27,.58],[.19,.62],[.19,.66]].map(q=>new THREE.Vector2(q[0]*s,q[1]*s));const m=SMP({color:'#5E3220',shininess:50,specular:0x553322});add(p,new THREE.LatheGeometry(prof,20),m,x,.08,z);add(p,G.sph(.22*s,14,8),m,x,.08+.68*s,z,{s:[1,.35,1]})}
 const FRU=[[-.55,.45,.35],[.5,.6,.35],[.1,.95,.45],[-.25,.2,.6]];
@@ -433,9 +437,31 @@ function wander(list,dt,box,spd,face,w){list.forEach(s=>{const dx=s.tx-s.x,dz=s.
   if(mv){const ta=face(s.x-ox,s.z-oz);let da=ta-s.ry;da=Math.atan2(Math.sin(da),Math.cos(da));s.ry+=da*Math.min(1,dt*6)}}
  else{if(s.wait<=0)s.wait=1+Math.random()*3;else{s.wait-=dt;if(s.wait<=0){pickTarget(s,box,w);s.wait=0}}}s.mv=mv})}
 /* 지나가는 마을 사람들: 지역마다 옷차림이 다른 사람들이 천천히 돌아다녀요 */
-function addWalkers(w,names,box){const L=names.map((n,i)=>{const ty=CTYPES.find(t=>t.n===n)||CTYPES[i%CTYPES.length],ch=makeChar(npcLook(ty,i+w.id.length,false));if(ty.suit)ch.tew.visible=true;w.g.add(ch.root);
-  const s={ch,x:box[0]+(i+.5)*(box[1]-box[0])/names.length,z:(box[2]+box[3])/2,wait:Math.random()*3,ry:0,r:.3};s.tx=s.x;s.tz=s.z;return s});
- w.agents=(w.agents||[]).concat(L);w.anim.push(dt=>{wander(L,dt,box,1.1,(dx,dz)=>Math.atan2(dx,dz),w);L.forEach(s=>{s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;animChar(s.ch,dt,s.mv?1.1:0,null)})})}
+function addWalkers(w,names,box){const L=names.map((n,i)=>{const ty=CTYPES.find(t=>t.n===n)||CTYPES[i%CTYPES.length],o=npcLook(ty,i+w.id.length,false),ch=makeChar(o);if(ty.suit)ch.tew.visible=true;w.g.add(ch.root);
+  const s={ch,ty,o,li:Math.floor(Math.random()*3),talkT:0,x:box[0]+(i+.5)*(box[1]-box[0])/names.length,z:(box[2]+box[3])/2,wait:Math.random()*3,ry:0,r:.3};s.tx=s.x;s.tz=s.z;return s});
+ w.agents=(w.agents||[]).concat(L);w.anim.push(dt=>{wander(L,dt,box,1.1,(dx,dz)=>Math.atan2(dx,dz),w);L.forEach(s=>{if(ov&&ov.wk===s){s.tx=s.x;s.tz=s.z;s.wait=Math.max(s.wait,1.5);s.talkT=Math.max(s.talkT,.3)}if(s.talkT>0)s.talkT-=dt;s.ch.root.position.set(s.x,0,s.z);s.ch.root.rotation.y=s.ry;animChar(s.ch,dt,s.mv?1.1:0,s.talkT>0?'wave':null)})})}
+/* 지나가는 사람과 이야기: 사람마다 자기 이야기(썰)·제주 이야기·한마디, 하루 한 번 작은 선물 */
+const WTALK={
+'밭일 삼춘':[['썰','새벽 다섯 시부터 밭에 나왔주. 올해 감저가 하도 굵어서 삽이 다 휘어 불었져! 허허.'],['제주 이야기','제주 밭은 돌이 하도 많아서, 골라낸 돌로 밭 둘레에 담을 쌓았주. 그게 밭담이여.'],['한마디','밭일은 허리가 생명이여. 손주도 캘 때 무릎 굽혀서 하라이.'],['썰','우리 집 강생이가 밭에만 오면 감저를 파먹어서 큰일이여. 그래도 귀여우니 어쩌크라.'],['제주 이야기','돌담은 일부러 틈을 숭숭 내서 쌓는다이. 바람이 빠져나가야 태풍에도 안 무너지주.']],
+'수건 쓴 할망':[['썰','우리 손주는 서울 가서 소식이 없어. 너 보니까 우리 손주 생각나는구나.'],['제주 이야기','옛날엔 메밀을 맷돌에 갈아서 빙떡을 부쳤주. 제사 때면 동네 할망들이 몬딱 모였져.'],['한마디','햇볕 뜨거울 땐 수건 꼭 쓰라이. 제주 햇볕은 순하지 않다이.'],['제주 이야기','제주 사람들은 이웃 어른을 다 "삼춘"이라 불렀주. 남자든 여자든 정답게 말이여.'],['썰','할망 젊을 적엔 물허벅 지고 샘물까지 하루에도 몇 번씩 오갔주. 지금은 수도가 있어 편하다이.']],
+'갈옷 삼춘':[['제주 이야기','이 옷은 갈옷이여. 덜 익은 감 물을 들여서 볕에 말리면 이렇게 갈색이 되주.'],['썰','갈옷 입으면 땀이 차도 몸에 안 달라붙어서 밭일할 때 그만이여.'],['한마디','무는 겨울 무가 달다이. 국 끓일 때 숭덩숭덩 썰어 넣어 보라.'],['제주 이야기','삼다도라는 말 들어 봤나? 돌, 바람, 여자가 많다고 해서 붙은 말이주.']],
+'감귤모자 관광객':[['썰','이 모자 공항 앞에서 샀어요! 사진 찍으면 귀엽다고 다들 난리예요.'],['한마디','제주 처음 왔는데 공기부터 달라요. 바람에서 바다 냄새가 나요!'],['썰','어제 귤 따기 체험 갔다가 너무 많이 먹어서 손이 노래졌어요. 진짜예요!'],['한마디','여기 맛집 소문 듣고 왔어요. 낭푼밥상 집이 어디예요? 꼭 먹어 보고 갈래요.']],
+'잠옷 손님':[['썰','게스트하우스에서 막 일어났는데 배고파서 그냥 나왔어요. 잠옷인 거 비밀이에요!'],['한마디','아침에 뜨끈한 국물 한 그릇이면 소원이 없겠어요… 혹시 몸국 있어요?'],['썰','어젯밤 바닷가에서 별 보다가 늦게 잤어요. 제주 밤하늘 진짜 쏟아질 것 같아요.']],
+'등산객':[['제주 이야기','한라산은 높이가 1,947미터래요. 정상 백록담까지 가려면 아침 일찍 출발해야 해요.'],['썰','오름을 하루에 세 개 올랐더니 다리가 후들후들해요. 그래도 꼭대기 바람이 최고예요!'],['제주 이야기','제주에는 오름이 360개가 넘는대요. 다 오르려면 일 년도 모자라겠어요.'],['한마디','봄비 내리고 나면 숲에 고사리가 쑥쑥 올라와요. 고사리 장마라고 부른대요.']],
+'사진 찍는 관광객':[['한마디','잠깐만요, 거기 그대로! 돌담이랑 같이 찍으니까 엽서 같아요.'],['썰','제 사진 계정 구독자가 만 명이에요. 오늘은 제주 향토음식 특집 올릴 거예요!'],['제주 이야기','돌하르방 앞에서 찍은 사진이 제일 인기 많아요. 코를 만지면 복이 온다는 말도 있대요.']],
+'해녀 삼춘':[['제주 이야기','물 위로 올라와서 "호오이~" 하고 숨 내쉬는 소리, 그게 숨비소리여.'],['썰','열다섯 살부터 물질했주. 바다는 무섭지만 정직하다이. 욕심내면 큰일 나주.'],['제주 이야기','불턱은 해녀들이 불 쬐면서 옷 갈아입고 이야기 나누던 곳이여. 거기서 배우는 게 많았주.'],['한마디','성게는 여름에 알이 꽉 차. 미역국에 넣으면 바다 맛이 그대로 난다이.'],['제주 이야기','제주 해녀 문화가 세계 무형유산이 됐다고들 하주. 할망들 고생이 인정받은 거여.']],
+'낚시꾼 삼촌':[['썰','어제 요만한 옥돔 잡았는데 놓쳤어. 진짜 팔뚝만 했다니까! 허허.'],['제주 이야기','여름엔 자리돔이 많이 올라와. 자리물회 한 사발이면 더위가 싹 가지.'],['한마디','낚시는 기다림이야. 손주도 밤바다 낚시 한번 해 봐, 한치가 반짝반짝 올라온다.'],['썰','우리 마누라가 오늘 못 잡으면 저녁 없다더라. 그래서 아직 여기 있는 거여.']]};
+const WGIFT={'밭일 삼춘':'감저','수건 쓴 할망':'메밀','갈옷 삼춘':'무','해녀 삼춘':'미역','낚시꾼 삼촌':'자리돔','등산객':'고사리'},WCOL={tourist:'#E8650C',haenyeo:'#2F6A9E',uncle:'#6A7A3A',granny:'#9A5A7A',pj:'#7A8AC0',student:'#2E3A5C',hiker:'#C0452A',angler:'#4A6A8A'};
+function walkerObjs(){return(world.agents||[]).filter(s=>s.ty&&s.o).map(s=>({x:s.x,z:s.z,h:2.3,l:`${s.ty.n}에게 말 걸기`,f:()=>walkerTalk(s)}))}
+function walkerTalk(s){const L=WTALK[s.ty.n]||WTALK['감귤모자 관광객'],face=Object.assign({},s.o,{hat:null});s.tx=s.x;s.tz=s.z;s.wait=2;s.ry=Math.atan2(P.x-s.x,P.z-s.z);s.talkT=1.6;
+ const base={type:'talk',who:s.ty.n,face,col:WCOL[s.ty.g]||'#7A5A3A',wk:s},ln=L[s.li%L.length];s.li++;
+ if(s.li>L.length&&cAI&&Math.random()<.6){ov=Object.assign(base,{s:'음… 무슨 이야기를 해 줄까…',tag:'생각하는 중'});
+  cAI([{role:'user',content:`제주 향토음식 게임 속 지나가는 사람 "${s.ty.n}"이 되어, 말을 건 손주에게 들려줄 짧은 개인 이야기(썰) 하나를 1~2문장, 70자 안으로 써. ${s.ty.g==='tourist'||s.ty.g==='hiker'||s.ty.g==='pj'||s.ty.g==='student'?'관광객다운 표준어 존댓말':'제주말을 조금 섞은 반말'}로. 지금은 ${season().n} ${phaseName(clock().hf)}. 이미 한 이야기와 겹치지 않게: ${L.map(x=>x[1]).join(' / ')}. 문장만 써.`}],{modelTier:'quick',cache:false})
+   .then(r=>{const t=String(r&&r.text||'').replace(/<[^>]*>|[*#`"]/g,'').replace(/\s+/g,' ').trim().slice(0,120);if(ov&&ov.wk===s){ov.s=t||ln[1];ov.tag=t?'썰':ln[0];ov.shown=0}})
+   .catch(()=>{if(ov&&ov.wk===s){ov.s=ln[1];ov.tag=ln[0];ov.shown=0}})}
+ else ov=Object.assign(base,{s:ln[1],tag:ln[0]});
+ const day=new Date().toDateString();if(S.wgD!==day){S.wgD=day;S.wg={}}S.wg=S.wg||{};
+ if(!S.wg[s.ty.n]){S.wg[s.ty.n]=1;float3(s.x,2.2,s.z,'♥','#E25A7A');addXP(1);const gi=WGIFT[s.ty.n];if(gi&&giveItem(gi,s.x,0,s.z))toast(`${s.ty.n}: "이거 가져가서 맛있게 해 먹으라~" (${josa(gi,'을','를')} 받았어요)`);save()}}
 /* 마을 동물 */
 /* 마을 동물 — 몸통·주둥이·귀·꼬리를 각각 다른 형태로 */
 const HEART=(()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(-.05,.035,-.1,.09,-.055,.135);s.bezierCurveTo(-.025,.16,0,.13,0,.11);s.bezierCurveTo(0,.13,.025,.16,.055,.135);s.bezierCurveTo(.1,.09,.05,.035,0,0);return new THREE.ShapeGeometry(s,6)})();
@@ -1090,7 +1116,7 @@ function marketObjs(){return[{x:-2.2,z:-2.2,h:2.4,l:'오일장 이모와 이야�
 function homeObjs(){const a=[{x:-2.8,z:-3.5,h:2.2,l:'할망 정지 안으로 들어가기',f:()=>goRegion('kitchen',null)},{x:-6.5,z:1.6,h:1.6,l:'낭푼에서 요리하기',f:COOK},{x:-6.5,z:-1.0,h:1.6,l:'낭푼에서 요리하기',f:COOK},{x:-4.7,z:.3,h:1.6,l:'낭푼에서 요리하기',f:COOK},{x:-9,z:1.3,h:2,l:gmHasNews()?'할망과 이야기 (할 말 있대요!)':'할망과 이야기',f:talk},{x:1.6,z:-2,h:1.6,l:'도감 보기',f:()=>{ov={type:'book',tab:0,sel:0}}},{x:3.3,z:-2.4,h:2.2,l:'가게 관리 (매출·꾸미기·키우기)',f:()=>{ov={type:'shop',tab:0,sel:0}}},{x:12,z:-2.4,h:2,l:'정낭: 지도 열기',f:openMap},
  {x:9.8,z:-2.6,h:2.2,l:'돌하르방 살펴보기',f:()=>{ov={type:'talk',who:'할망',s:'돌하르방은 마을 어귀를 지켜 주던 돌 할아버지여. 구멍 숭숭 난 현무암을 깎아 만들었주. 커다란 눈이랑 두 손 모은 모습이 정겹지?'}}}];
  customers.filter(q=>q.st==='sit').forEach(q=>a.push({x:q.seat.x,z:q.seat.z+.95,h:2.4,l:S.stock[q.d]>0?`${q.d} 내주기`:`${q.d} 없음`,f:()=>serve(q)}));return a}
-function extraObjs(){const a=petObjs();for(const n of world.nodes)if(n.k==='clover')a.push({x:n.x,z:n.z,h:.9,l:'반짝반짝… 이게 뭐지?',f:()=>startAct('clover',.6,n)});return a}
+function extraObjs(){const a=petObjs().concat(walkerObjs());for(const n of world.nodes)if(n.k==='clover')a.push({x:n.x,z:n.z,h:.9,l:'반짝반짝… 이게 뭐지?',f:()=>startAct('clover',.6,n)});return a}
 function nearest(){const r=region();
  const OBJ=r.t==='home'?homeObjs():r.t==='kitchen'?kitchenObjs():r.t==='market'?marketObjs():null,EX=extraObjs();
  const near=(L,lim)=>{let b=null,bd=lim;for(const o of L){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<bd){bd=d;b=o}}return b&&Object.assign({},b,{d:bd})};
@@ -1771,7 +1797,9 @@ const go=()=>{cv.focus();requestAnimationFrame(frame)};
 [오늘] ${K.mo}월 ${K.d||''}일 ${phaseName(K.hf)}, ${season().n}, 날씨 ${w?(w.kind+(w.windy?' 바람 셈':'')):'모름'}, 오늘 열린 오일장 ${todayMarket}`}
  async function gmAnswer(q){if(!cAI)return'';const sys=`너는 제주 향토음식 요리 게임 「몬딱 낭푼밥상」 속 할망이야. 손주가 묻는 말에 대답만 해.
 규칙:
-- 아래 [게임 정보] 안의 내용으로만 대답해. 게임 정보에 없는 건 "그건 할망도 잘 모르크라"처럼 솔직히 말해.
+- 게임에 관한 질문은 아래 [게임 정보]를 바탕으로 정확히 대답해. 숫자(값, 레벨)는 게임 정보 그대로 써.
+- "모른다"로 끝내지 마. 게임 정보에 딱 맞는 답이 없으면 질문과 가장 가까운 게임 속 이야기(비슷한 요리, 재료, 가 볼 곳, 지금 할 만한 일)로 자연스럽게 이어 주고, 제주 생활·날씨·안부 같은 가벼운 이야기는 할망답게 정답게 받아 줘.
+- 손주의 지금 상황([지금 손주])을 보고, 할 만한 다음 일을 하나 슬쩍 권해 주면 좋아.
 - 제주말(-주, -여, -크라, 하영, 몬딱, 혼저 등)을 조금 섞은 다정한 할머니 반말로, 2~4문장으로 짧게.
 - 히든 메뉴는 손주가 아직 안 만들었으면 조합을 바로 알려 주지 말고 재료 하나만 힌트로 줘.
 - 음식 이야기·건강 정보는 게임 속 초안이니 단정하지 말고 "~라고들 하주" 정도로 전해.
@@ -1793,7 +1821,7 @@ ${gmCtx()}`;
   const rg=RG.find(x=>x.lv&&q.includes(x.n.replace(/\s/g,'')));
   if(rg)return`${josa(rg.n,'은','는')} Lv.${rg.lv}부터 갈 수 있다이.${rg.it?` 거기선 ${rg.it.join(', ')} 같은 걸 구할 수 있주.`:''} Tab 눌러서 지도를 열어 보렴.`;
   const dl=DIAL.slice().sort((a,b)=>b[0].length-a[0].length).find(d=>q.includes(d[0].replace(/\s/g,'')));
-  if(dl)return`"${dl[0]}"? 제주말로 "${dl[1]}"라는 뜻이여.`;
+  if(dl&&(has("뜻","의미","무슨말","뭐야","뭔말","뭐지")||q===dl[0].replace(/\s/g,"")))return`"${dl[0]}"? 제주말로 "${dl[1]}"라는 뜻이여.`;
   if(has('조작','키','움직','달리','어떻게해','방법'))return'방향키로 걷고, 두 번 누르면 달린다이. Space로 캐고 말 걸고 요리하고, B는 구덕, E는 먹기, Tab은 지도, Esc는 메뉴여.';
   if(has('오일장','장날','장터'))return`오늘은 ${todayMarket}이 서는 날이여! 쌀이랑 재료도 사고, 모은 것도 팔 수 있주.`;
   if(has('추천'))return todaySpecial()?`오늘의 추천 메뉴는 ${josa(todaySpecial(),'이여','여')}. 손님한테 내주면 값을 두 배로 받는다이.`:'요리를 두 가지 넘게 만들면 날마다 추천 메뉴가 생긴다이.';
@@ -1803,8 +1831,25 @@ ${gmCtx()}`;
   if(has('히든','숨겨'))return`히든 메뉴는 ${RC.filter(x=>x.hid).length}가지여. 지금까지 ${RC.filter(x=>x.hid&&S.made[x.id]).length}가지 찾았주. 낭푼에 재료를 이것저것 섞어 보렴.`;
   if(has('손님','장사','팔'))return'손님이 마당 자리에 앉으면 가까이 가서 Space로 음식을 내주렴. 진열대에 음식이 있어야 한다이.';
   if(has('가게','꾸미','자리','확장'))return`할망 집 마당 간판 앞에서 Space를 누르면 가게 관리가 열리주. 매출 장부, 꾸미기, 키우기가 있다이. ${DECO.slice(0,3).map(d=>d.n).join(', ')} 같은 걸로 꾸미면 손님이 더 오래 기다려 준다이.`;
+  const nmS=S.name||'손주';
+  if(has('뭐해','뭐하지','할일','할거','다음','심심','추천해','뭘해'))return gmNext();
+  if(has('배고','배불','먹고','맛있'))return`배고프면 진열대나 구덕에 있는 음식을 E 키로 먹으렴. 기운이 난다이! ${gmNext()}`;
+  if(has('메뉴','레시피','요리뭐','뭐만들','만들수'))return gmMenu();
+  if(has('고마','사랑','좋아','최고','예뻐','이뻐'))return pick([`아이고 우리 ${nmS}, 할망도 하영 사랑한다이~`,`그런 말 들으니 할망 어깨춤이 절로 나는구나! 고맙다이, ${nmS}.`,`할망은 우리 ${nmS}만 있으면 몬딱 좋주~`]);
+  if(has('누구','이름','몇살','나이'))return`할망은 이 정지(부엌)에서 평생 낭푼밥상 차려 온 우리 ${nmS} 할망이주. 나이는 비밀이여~ 할망 요리 비법은 몬딱 ${nmS}한테 물려줄 거라이.`;
+  if(has('몇시','시간','지금'))return`지금은 ${clock().mo}월, ${phaseName(clock().hf)}이여. ${gmNext()}`;
+  if(has('제주','여행','관광','구경','어디가','놀러'))return`제주는 바다도, 오름도, 돌담길도 몬딱 곱주. 이 게임에선 ${RG.filter(x=>x.lv&&x.lv<=S.lv&&x.px).map(x=>x.n).slice(0,4).join(', ')}에 갈 수 있다이. Tab 눌러 지도 보고 한 바퀴 돌아보렴.`;
+  if(has('부자','돈벌','돈많','벌어'))return`돈을 벌려면 요리를 진열대에 채워 두고 손님한테 내주는 게 최고여. 오늘의 추천 메뉴는 값이 두 배고, 관광버스 올 때는 1.5배라이. ${gmNext()}`;
   if(has('안녕','반가','하이','할망'))return'오냐오냐, 우리 손주! 오늘도 맛있는 거 하영 만들어 보자이~';
-  return'그건 할망도 잘 모르크라. 요리 이름, 재료, 가는 곳, 조작법, 제주말 같은 걸 물어보면 할망이 알려 주마.'}
+  return pick([`허허, 우리 ${nmS} 궁금한 게 많구나.`,`그 이야긴 할망이 밭일하면서 천천히 생각해 보마.`,`오호, 그런 것도 궁금했구나!`])+' '+gmNext()}
+ /* 지금 손주 상황에 맞춰 할 만한 일을 권해요 */
+ function gmNext(){const can=RC.filter(x=>!x.hid&&x.lv<=S.lv&&!S.made[x.id]),st=Object.keys(S.stock||{}).filter(k=>S.stock[k]>0).length,sp=todaySpecial();
+  if(can.length){const r=can[Math.floor(Math.random()*can.length)];return`아직 안 만든 ${josa(r.id,'이','가')} 있주! ${r.ing.join(', ')}만 모으면 된다이. 한번 해 보렴.`}
+  if(!st)return'진열대가 비었구나. 할망 집 낭푼에서 요리를 만들어 채워 두면 손님들이 몰려온다이.';
+  if(sp&&!(S.stock[sp]>0))return`오늘의 추천 메뉴 ${josa(sp,'을','를')} 만들어 두면 값을 두 배로 받는다이!`;
+  return pick(['밭이랑 바다를 한 바퀴 돌면서 재료를 모아 오렴. 지나가는 삼춘들한테 말도 걸어 보고~','도감을 열어 아직 못 모은 요리를 찾아보렴. 히든 메뉴도 숨어 있주.','가게 간판 앞에서 가게를 꾸며 보는 것도 재밌다이.'])}
+ function gmMenu(){const ok=RC.filter(x=>!x.hid&&x.lv<=S.lv),nx=RC.filter(x=>!x.hid&&x.lv===S.lv+1);
+  return`지금 만들 수 있는 건 ${ok.map(x=>x.id).join(', ')}이여.${nx.length?` 레벨이 하나 더 오르면 ${nx.map(x=>x.id).join(', ')}도 만들 수 있주.`:''} 히든 메뉴는 재료를 이것저것 섞어 보면 나온다이.`}
 })();
 })();
 </script>
