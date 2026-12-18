@@ -36,11 +36,29 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 #gmIn:focus{border-color:#E8650C}
 #gmForm button{border:0;border-radius:1cqw;background:#5B3F27;color:#FFF6E0;font:inherit;padding:0 1cqw;cursor:pointer}
 #gmForm button:disabled{opacity:.5;cursor:default}
+#acChip{position:absolute;right:1.6cqw;top:1.4cqw;z-index:20;display:none;align-items:center;gap:.6cqw;padding:.5cqw 1.1cqw;border-radius:2cqw;border:.22cqw solid #5B3F27;background:#FFF6E0;color:#4A3423;font:1.15cqw Jua,sans-serif;cursor:pointer;box-shadow:0 .4cqw .8cqw rgba(40,24,10,.25)}
+#acChip b{color:#C2410C;font-weight:normal}
+#acBox{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(40,26,14,.45);font-family:Jua,sans-serif;color:#4A3423}
+#acBox .card{width:30cqw;background:#FFFDF5;border:.3cqw solid #5B3F27;border-radius:1.8cqw;padding:1.8cqw 2cqw;box-shadow:0 1cqw 2.4cqw rgba(30,18,8,.45);display:flex;flex-direction:column;gap:.9cqw}
+#acBox h3{margin:0;font-weight:normal;font-size:2cqw;text-align:center;color:#5B3F27}
+#acBox .sub{font-size:1.05cqw;text-align:center;color:#8C6A4A;line-height:1.5}
+#acBox .tabs{display:flex;gap:.5cqw}
+#acBox .tabs button{flex:1;border:.2cqw solid #C9B48A;background:#FFF6E0;border-radius:1cqw;padding:.55cqw;font:inherit;font-size:1.2cqw;color:#8C6A4A;cursor:pointer}
+#acBox .tabs button.on{background:#F28C28;border-color:#C2410C;color:#fff}
+#acBox label{font-size:1.1cqw;display:flex;flex-direction:column;gap:.35cqw}
+#acBox input{border:.2cqw solid #C9B48A;border-radius:1cqw;padding:.6cqw .9cqw;font:inherit;font-size:1.3cqw;color:#4A3423;background:#fff;outline:none}
+#acBox input:focus{border-color:#E8650C}
+#acBox .go{border:0;border-radius:1.1cqw;background:#5B3F27;color:#FFF6E0;font:inherit;font-size:1.45cqw;padding:.75cqw;cursor:pointer}
+#acBox .go:disabled{opacity:.55;cursor:default}
+#acBox .guest{border:.2cqw dashed #C9B48A;background:transparent;border-radius:1.1cqw;color:#8C6A4A;font:inherit;font-size:1.2cqw;padding:.6cqw;cursor:pointer}
+#acBox .msg{min-height:1.4cqw;font-size:1.1cqw;text-align:center;color:#C2410C;line-height:1.4}
+#acBox .row{display:flex;gap:.6cqw}#acBox .row button{flex:1}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="load">몬딱 낭푼밥상 불러오는 중…</div><canvas id="gl" width="1280" height="720"></canvas><canvas id="cv" width="1280" height="720" tabindex="0" aria-label="몬딱 낭푼밥상 게임 화면"></canvas><input id="nm" maxlength="6" placeholder="이름" aria-label="손주 이름" autocomplete="off"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (()=>{
 if(typeof THREE==='undefined'){document.getElementById('load').textContent='3D 도구를 불러오지 못했어요. 새로고침해 주세요.';return}
@@ -201,8 +219,11 @@ let S=fresh(),mode='title',ov=null,time=0,trans=null;
 const P={x:0,z:2,vx:0,vz:0,ry:0,act:null,dust:0};
 let cloverT=20,windT=0,gmB={s:'',t:0,n:4},customers=[],spawnT=3,floats=[],toasts=[],lvQ=[],fly=[],world=null;
 let tSel=0,cRow=0,op=null,hasSave=false,newAsk=0;const HUDS={xp:0,lv:0,coin:0,coinT:null,coinAt:-9},BUMP={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2){const o=Object.assign(fresh(),s);if(o.hs===4)o.hs=1;if(o.fit===1)o.fit=0;return o}}catch(e){}return null};
+/* 저장: 로그인하면 내 계정(Supabase)에, 로그인 없이 하면 이 브라우저 안에 */
+const CLOUD={on:false,user:null,name:'',save:null,dirty:false,rec:null};
+const localKey=()=>CLOUD.user?KEY+'-u-'+CLOUD.user.id:KEY;
+const save=()=>{S.savedAt=Date.now();const j=JSON.stringify(S);try{localStorage.setItem(localKey(),j)}catch(e){}if(CLOUD.user){CLOUD.save=JSON.parse(j);CLOUD.dirty=true}};
+const loadSave=()=>{try{const raw=CLOUD.user&&CLOUD.save?JSON.stringify(CLOUD.save):localStorage.getItem(localKey());const s=JSON.parse(raw);if(s&&s.v===2){const o=Object.assign(fresh(),s);if(o.hs===4)o.hs=1;if(o.fit===1)o.fit=0;return o}}catch(e){}return null};
 const me=()=>({skin:SKIN[S.skin],hair:HAIRC[S.hc],hs:S.hs===4?11:S.hs===9?10:S.hs,fit:S.fit,top:TOPS[S.top],pat:S.pat||0,bot:BOTS[S.bot],eye:S.eye||0,face:S.face||0});
 const bagN=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
 const region=(id=S.reg)=>RG.find(r=>r.id===id);
@@ -1867,6 +1888,55 @@ ${gmCtx()}`;
  function gmShort(t){t=String(t||'').trim().replace(/Lv\./g,'Lv§');const ps=t.match(/[^.!?~]+[.!?~]+|[^.!?~]+$/g)||[t];let o='';for(const p of ps){const x=p.trim();if(!x)continue;if(!o){o=x;continue}if((o+' '+x).length>58)break;o+=' '+x}o=o.replace(/Lv§/g,'Lv.');return o.length>90?o.slice(0,88)+'…':o}
  function gmMenu(){const ok=RC.filter(x=>!x.hid&&x.lv<=S.lv),nx=RC.filter(x=>!x.hid&&x.lv===S.lv+1);
   return`지금 만들 수 있는 건 ${ok.map(x=>x.id).join(', ')}이여.${nx.length?` 레벨이 하나 더 오르면 ${nx.map(x=>x.id).join(', ')}도 만들 수 있주.`:''} 히든 메뉴는 재료를 이것저것 섞어 보면 나온다이.`}
+})();
+/* ===== 내 계정 (Supabase): 아이디·비밀번호로 가입·로그인 → 게임 저장과 놀이 기록을 온라인에 ===== */
+(()=>{const SB_URL='https://gfudeowovmuutbndecsp.supabase.co',SB_KEY='sb_publishable_sP9l7wJC0omQr5-1X1zucw_RQyS5tXC'; /* 공개용 키만 사용 (관리자 키는 넣지 않음) */
+ let sb=null;try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'mondak-auth'}})}catch(e){sb=null}
+ CLOUD.on=!!sb;
+ const chip=document.createElement('button');chip.id='acChip';chip.type='button';wrap.appendChild(chip);
+ const box=document.createElement('div');box.id='acBox';box.setAttribute('role','dialog');box.setAttribute('aria-label','내 계정');
+ box.innerHTML='<div class="card"><h3>몬딱 낭푼밥상</h3><div class="sub" id="acSub">아이디로 로그인하면 다른 컴퓨터에서도 이어서 할 수 있어요.</div><div class="tabs"><button type="button" id="acT0" class="on">로그인</button><button type="button" id="acT1">처음이에요 (가입)</button></div><form id="acForm"><div style="display:flex;flex-direction:column;gap:.8cqw"><label>아이디 (게임 속 이름, 2~10글자)<input id="acId" maxlength="10" autocomplete="username"></label><label>비밀번호 (6글자 이상)<input id="acPw" type="password" autocomplete="current-password"></label><button class="go" id="acGo" type="submit">로그인</button></div></form><div class="msg" id="acMsg" aria-live="polite"></div><div class="row" id="acImp" style="display:none"><button class="go" type="button" id="acImpY">가져오기</button><button class="guest" type="button" id="acImpN">새로 시작</button></div><button class="guest" type="button" id="acGuest">로그인 없이 하기 (이 브라우저에만 저장)</button></div>';
+ wrap.appendChild(box);
+ const $=id=>box.querySelector('#'+id),idI=$('acId'),pwI=$('acPw'),go=$('acGo'),msg=$('acMsg');let signup=false,busy=false;
+ ['keydown','keyup','keypress'].forEach(t=>box.addEventListener(t,e=>e.stopPropagation()));
+ const setTab=v=>{signup=v;$('acT0').classList.toggle('on',!v);$('acT1').classList.toggle('on',v);go.textContent=v?'가입하고 시작':'로그인';pwI.autocomplete=v?'new-password':'current-password';msg.textContent=''};
+ $('acT0').onclick=()=>setTab(false);$('acT1').onclick=()=>setTab(true);
+ function open(){if(!CLOUD.on){toast('지금은 온라인 저장을 쓸 수 없어요. 이 브라우저에 저장돼요.');return}box.style.display='flex';$('acImp').style.display='none';$('acForm').style.display='';$('acGuest').style.display='';msg.textContent='';setTimeout(()=>idI.focus(),30)}
+ function close(){box.style.display='none';cv.focus()}
+ $('acGuest').onclick=()=>{try{sessionStorage.setItem('mondak-guest','1')}catch(e){}close()};
+ /* 아이디(한글 가능)를 Supabase 로그인용 이메일 형식으로 바꿔요. 실제 메일은 보내지 않아요 */
+ const idMail=n=>'u'+[...new TextEncoder().encode(n.trim().toLowerCase())].map(b=>b.toString(16).padStart(2,'0')).join('')+'@mondak.game';
+ const KO=m=>/invalid login/i.test(m)?'아이디나 비밀번호가 맞지 않아요.':/already|registered|exists/i.test(m)?'이미 있는 아이디예요. 다른 아이디를 써 주세요.':/password/i.test(m)&&/6|short|weak/i.test(m)?'비밀번호는 6글자 이상으로 해 주세요.':/rate|too many/i.test(m)?'잠시 뒤에 다시 해 주세요.':/fetch|network/i.test(m)?'인터넷 연결을 확인해 주세요.':'잘 안 됐어요: '+m;
+ $('acForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const n=idI.value.trim(),pw=pwI.value;
+  if(n.length<2||n.length>10){msg.textContent='아이디는 2~10글자로 해 주세요.';return}if(pw.length<6){msg.textContent='비밀번호는 6글자 이상으로 해 주세요.';return}
+  busy=true;go.disabled=true;msg.style.color='#8C6A4A';msg.textContent=signup?'가입하는 중…':'로그인하는 중…';
+  try{const r=signup?await sb.auth.signUp({email:idMail(n),password:pw,options:{data:{username:n}}}):await sb.auth.signInWithPassword({email:idMail(n),password:pw});
+   if(r.error)throw r.error;if(!r.data.session)throw new Error('가입은 됐지만 로그인이 안 됐어요. 관리자에게 이메일 확인 설정을 물어봐 주세요.');
+   pwI.value='';await afterLogin(r.data.session.user,signup?n:null)}catch(err){msg.style.color='#C2410C';msg.textContent=KO(String(err&&err.message||err))}busy=false;go.disabled=false});
+ async function afterLogin(user,newName){CLOUD.user=user;CLOUD.save=null;CLOUD.rec=null;
+  try{const p=await sb.from('profiles').select('username').eq('id',user.id).maybeSingle();CLOUD.name=(p.data&&p.data.username)||newName||'손주'}catch(e){CLOUD.name=newName||'손주'}
+  try{const r=await sb.from('saves').select('data').eq('user_id',user.id).maybeSingle();if(r.data&&r.data.data)CLOUD.save=r.data.data}catch(e){}
+  if(!CLOUD.save){try{const c=JSON.parse(localStorage.getItem(KEY+'-u-'+user.id));if(c&&c.v===2){CLOUD.save=c;CLOUD.dirty=true}}catch(e){}}
+  const guest=(()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.v===2?g:null}catch(e){return null}})();
+  if(!CLOUD.save&&guest&&box.style.display==='flex'){$('acForm').style.display='none';$('acGuest').style.display='none';msg.style.color='#4A3423';msg.textContent=`${CLOUD.name}님, 이 브라우저에 로그인 없이 하던 게임(Lv.${guest.lv}, ${guest.coin}원)이 있어요. 내 계정으로 가져올까요?`;$('acImp').style.display='flex';
+   $('acImpY').onclick=()=>{CLOUD.save=guest;CLOUD.dirty=true;try{localStorage.setItem(localKey(),JSON.stringify(guest))}catch(e){}refresh();close();toast('하던 게임을 내 계정으로 가져왔어요!')};$('acImpN').onclick=()=>{refresh();close()};return}
+  refresh();close();toast(`${CLOUD.name}님, 반가워요! 이제 게임이 내 계정에 저장돼요.`)}
+ function refresh(){hasSave=!!loadSave();tSel=hasSave?1:0;if(!hasSave&&CLOUD.user)nm.value=CLOUD.name;chipDraw()}
+ async function logout(){await upload();try{await sb.auth.signOut()}catch(e){}CLOUD.user=null;CLOUD.save=null;CLOUD.rec=null;CLOUD.name='';refresh();toast('로그아웃했어요.')}
+ function chipDraw(){chip.innerHTML=CLOUD.user?`<b>${CLOUD.name.replace(/[<>&]/g,'')}</b> 로그인됨 · 로그아웃`:'로그인 안 함 · <b>로그인 / 가입</b>'}
+ chip.onclick=()=>{if(CLOUD.user){if(confirm('로그아웃할까요? 게임은 내 계정에 저장돼 있어요.'))logout()}else open()};
+ setInterval(()=>{chip.style.display=CLOUD.on&&mode==='title'&&!ov?'flex':'none';if(mode!=='play'&&CLOUD.rec)CLOUD.rec=null},300);
+ /* 온라인 저장: 바뀐 게 있으면 몇 초마다 올리고, 놀이 기록(언제·얼마나·번 돈·손님·새 요리)도 함께 남겨요 */
+ let upBusy=false;
+ async function upload(){if(!CLOUD.user||!sb||upBusy)return;upBusy=true;try{
+   if(mode==='play'&&!CLOUD.rec)CLOUD.rec={id:(crypto.randomUUID?crypto.randomUUID():null),t0:Date.now(),c0:S.allC||0,s0:S.served||0,m0:Object.keys(S.made||{}).length,at:new Date().toISOString()};
+   if(CLOUD.dirty&&CLOUD.save){CLOUD.dirty=false;const d=CLOUD.save;const r=await sb.from('saves').upsert({user_id:CLOUD.user.id,data:d,level:d.lv,coin:d.coin,shop_rank:mode==='play'?shopRank():null,updated_at:new Date().toISOString()});if(r.error){CLOUD.dirty=true;throw r.error}}
+   const R=CLOUD.rec;if(R&&R.id&&mode==='play'){await sb.from('records').upsert({id:R.id,user_id:CLOUD.user.id,started_at:R.at,ended_at:new Date().toISOString(),minutes:Math.round((Date.now()-R.t0)/60000),coin_earned:Math.max(0,(S.allC||0)-R.c0),served:Math.max(0,(S.served||0)-R.s0),dishes_made:Math.max(0,Object.keys(S.made||{}).length-R.m0),level_end:S.lv})}
+  }catch(e){}upBusy=false}
+ setInterval(upload,6000);document.addEventListener('visibilitychange',()=>{if(document.hidden)upload()});
+ window.__acDebug={get CLOUD(){return CLOUD},upload,idMail};
+ chipDraw();
+ if(sb){sb.auth.getSession().then(({data})=>{const ss=data&&data.session;if(ss)afterLogin(ss.user,null);else{let g=false;try{g=sessionStorage.getItem('mondak-guest')==='1'}catch(e){}if(!g&&mode==='title')open()}}).catch(()=>{})}
 })();
 })();
 </script>
