@@ -106,6 +106,33 @@
   #s4 .chips{position:absolute;left:0;right:0;bottom:200px;display:flex;justify-content:center;gap:12px}
   #s4 .chip b{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--gyul);color:#fff;align-items:center;justify-content:center;font-size:16px;font-weight:800}
 
+  /* ---------- 4-1 ~ 4-4 시연 단계 (사진 한 장 + 설명 + 누를 곳) ---------- */
+  .demo .head{position:absolute;left:90px;top:104px;display:flex;align-items:center;gap:20px}
+  .demo .head h2{font-size:52px}
+  .demo .stepno{font-size:22px;font-weight:800;color:var(--soft);letter-spacing:.02em}
+  .demo .shot{position:absolute;left:90px;top:214px;width:1160px;height:652px;border-radius:24px;overflow:hidden;background:#fff;
+              box-shadow:0 14px 34px rgba(58,36,20,.2)}
+  .demo .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  /* 누를 곳 표시: 깜빡이는 동그라미 + 말풍선 */
+  .demo .tap{position:absolute;width:0;height:0}
+  .demo .tap::before,.demo .tap::after{content:"";position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;
+              border:6px solid var(--gyul);box-sizing:border-box}
+  .demo .tap::after{animation:ping 1.4s ease-out infinite}
+  @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+  .demo .tap span{position:absolute;left:52px;top:-26px;white-space:nowrap;padding:8px 18px;border-radius:14px;background:var(--gyul);color:#fff;
+              font-size:24px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .demo .tap.l span{left:auto;right:52px}
+  .demo .side{position:absolute;left:1310px;right:70px;top:230px}
+  .demo .lead{font-size:40px;font-weight:700;color:var(--ink);line-height:1.4}
+  .demo .lead .acc{color:var(--gyul)}
+  .demo ol{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:20px}
+  .demo li{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:600;color:var(--text);line-height:1.35}
+  .demo kbd{flex:none;min-width:58px;padding:6px 12px;border-radius:10px;background:#fff;border:2px solid var(--ink);border-bottom-width:5px;
+            font-family:inherit;font-size:20px;font-weight:800;color:var(--ink);text-align:center}
+  .demo .places{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
+  .demo .places span{font-size:22px;font-weight:700;padding:6px 14px;border-radius:999px;background:#fff;color:var(--oreum);box-shadow:0 3px 10px rgba(58,36,20,.1)}
+  .demo .note{margin-top:36px;padding:18px 22px;border-radius:16px;background:rgba(78,154,58,.12);font-size:24px;font-weight:600;color:var(--oreum);line-height:1.45}
+
   /* ---------- 5 마무리 ---------- */
   #s5 .shade{background:radial-gradient(ellipse 62% 58% at center,rgba(255,246,224,.9) 0%,rgba(255,246,224,.72) 55%,rgba(255,246,224,.12) 100%)}
   #s5 .top{display:flex;align-items:center;gap:56px}
@@ -199,10 +226,82 @@
       <h2 class="up d1">지금 직접 해 볼게요</h2>
     </div>
     <div class="chips">
-      <span class="chip up d2"><b>1</b>할망 집 마을</span>
-      <span class="chip up d3"><b>2</b>메밀 + 무</span>
-      <span class="chip up d4"><b>3</b>요술 양푼 젓기</span>
-      <span class="chip up d5"><b>4</b>손님에게 빙떡</span>
+      <span class="chip up d2"><b>1</b>재료 수확</span>
+      <span class="chip up d3"><b>2</b>낭푼 요리 · 큐카드</span>
+      <span class="chip up d4"><b>3</b>큐카드로 공부</span>
+      <span class="chip up d5"><b>4</b>손님 서빙</span>
+    </div>
+  </section>
+
+  <!-- 4-1. 시연 1단계: 재료 수확 · 사진 자리: demo/1-1-밭수확.png -->
+  <section class="slide demo" id="d1">
+    <div class="head up"><span class="tag">시연 1</span><h2>재료 <span class="acc">수확</span></h2></div>
+    <div class="shot up d1">
+      <img src="demo/1-1-밭수확.png" alt="마을 밭에서 무를 캐는 장면">
+      <i class="tap" style="left:48.8%;top:61%"><span>Space 캐기</span></i>
+    </div>
+    <div class="side">
+      <p class="lead up d2">제주 곳곳을 돌며<br><span class="acc">재료를 직접</span> 모아요</p>
+      <ol class="up d3">
+        <li><kbd>← →</kbd>화살표로 걸어가기</li>
+        <li><kbd>Space</kbd>재료 앞에서 캐기 · 줍기</li>
+        <li><kbd>Tab</kbd>지도를 열어 다른 곳으로</li>
+      </ol>
+      <div class="places up d4"><span>메밀 · 무</span><span>보말</span><span>고사리</span><span>물질</span><span>낚시</span><span>오일장</span><span>목장</span></div>
+    </div>
+  </section>
+
+  <!-- 4-2. 시연 2단계: 낭푼 요리 · 큐카드 · 사진 자리: demo/2-2-젓기.png -->
+  <section class="slide demo" id="d2">
+    <div class="head up"><span class="tag org">시연 2</span><h2>낭푼에서 <span class="acc">요리</span>하고 큐카드 받기</h2></div>
+    <div class="shot up d1">
+      <img src="demo/2-2-젓기.png" alt="요술 양푼을 젓는 장면">
+      <i class="tap" style="left:61%;top:73.9%"><span>화살표 마구 눌러 100%</span></i>
+    </div>
+    <div class="side">
+      <p class="lead up d2">메밀 + 무를 넣고<br>저으면 <span class="acc">빙떡 완성!</span></p>
+      <ol class="up d3">
+        <li><kbd>Enter</kbd>구덕 속 재료를 낭푼에 넣기</li>
+        <li><kbd>Space</kbd>요리 시작</li>
+        <li><kbd>← ↑ → ↓</kbd>마구 눌러 100%까지 젓기</li>
+      </ol>
+      <p class="note up d4">완성하면 그 음식의 향토음식 큐카드가 NEW! 표시와 함께 나와요.</p>
+    </div>
+  </section>
+
+  <!-- 4-3. 시연 3단계: 큐카드로 공부 · 사진 자리: demo/3-1-도감.png -->
+  <section class="slide demo" id="d3">
+    <div class="head up"><span class="tag">시연 3</span><h2>큐카드로 <span class="acc">향토음식 공부</span></h2></div>
+    <div class="shot up d1">
+      <img src="demo/3-1-도감.png" alt="큐카드 도감 화면">
+      <i class="tap" style="left:11.9%;top:27.8%"><span>Enter 크게 보기</span></i>
+    </div>
+    <div class="side">
+      <p class="lead up d2">모은 카드로<br><span class="acc">유래 · 건강 상식</span>을 배워요</p>
+      <ol class="up d3">
+        <li><kbd>Space</kbd>할망 집 도감 앞에서 열기</li>
+        <li><kbd>Enter</kbd>카드를 크게 보기</li>
+        <li><kbd>→</kbd>뒷면 '더 알아보기'</li>
+      </ol>
+      <p class="note up d4">큐카드 20장 · 재료 도감 · 정지 도구 · 방언 사전까지 모을 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 4-4. 시연 4단계: 손님 서빙 · 사진 자리: demo/4-1-주문.png -->
+  <section class="slide demo" id="d4">
+    <div class="head up"><span class="tag org">시연 4</span><h2>손님에게 <span class="acc">서빙</span>하며 가게 키우기</h2></div>
+    <div class="shot up d1">
+      <img src="demo/4-1-주문.png" alt="손님 세 명이 주문하는 장면">
+      <i class="tap" style="left:50.4%;top:57%"><span>손님 옆에서 Space</span></i>
+    </div>
+    <div class="side">
+      <p class="lead up d2">말풍선 속 음식을<br><span class="acc">제때</span> 내주면 돈을 벌어요</p>
+      <ol class="up d3">
+        <li><kbd>← →</kbd>주문한 손님 옆으로 가기</li>
+        <li><kbd>Space</kbd>음식 내주기 → +39원</li>
+        <li><kbd>Tab</kbd>번 돈으로 오일장에서 구덕 · 재료 사기</li>
+      </ol>
+      <p class="note up d4">손님마다 제주 사투리로 주문하고, 다 먹으면 한마디씩 남겨요.</p>
     </div>
   </section>
 
