@@ -10,3 +10,4 @@ Desktop.ini
 # 비밀 정보
 .env
 .claude/settings.local.json
+presentation/raw/
