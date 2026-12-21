@@ -296,6 +296,12 @@ const CLOUD={on:false,user:null,name:'',save:null,dirty:false,rec:null};
 const localKey=()=>CLOUD.user?KEY+'-u-'+CLOUD.user.id:KEY;
 const save=()=>{S.savedAt=Date.now();const j=JSON.stringify(S);try{localStorage.setItem(localKey(),j)}catch(e){}if(CLOUD.user){CLOUD.save=JSON.parse(j);CLOUD.dirty=true}};
 const loadSave=()=>{try{const raw=CLOUD.user&&CLOUD.save?JSON.stringify(CLOUD.save):localStorage.getItem(localKey());const s=JSON.parse(raw);if(s&&s.v===2){const o=Object.assign(fresh(),s);if(o.hs===4)o.hs=1;if(o.fit===1)o.fit=0;return o}}catch(e){}return null};
+/* 시연 녹화용: 주소 끝에 #demo 를 붙여 열면 이 브라우저(로그인 없이 하기)에 시연용 저장을 만들어요. 원래 저장은 따로 보관했다가 #demo-undo 로 되돌려요 */
+(()=>{const h=location.hash,BK=KEY+'-backup';if(h!=='#demo'&&h!=='#demo-undo')return;history.replaceState(null,'',location.pathname+location.search);
+ if(h==='#demo-undo'){const b=localStorage.getItem(BK);if(b){localStorage.setItem(KEY,b);localStorage.removeItem(BK)}else localStorage.removeItem(KEY);return}
+ const cur=localStorage.getItem(KEY);if(cur&&localStorage.getItem(BK)===null)localStorage.setItem(BK,cur);
+ const D=['몸국','감저범벅','고기국수','성게미역국','오메기떡','전복죽','옥돔국','귤화채'],o=Object.assign(fresh(),{lv:4,xp:360,coin:500,cap:20,story:9,reg:'home',hs:10,hc:1,fit:2,top:9});
+ D.forEach(d=>{o.made[d]=true;o.seen[d]=true;o.stock[d]=5});localStorage.setItem(KEY,JSON.stringify(o))})();
 const me=()=>({skin:SKIN[S.skin],hair:HAIRC[S.hc],hs:S.hs===4?11:S.hs===9?10:S.hs,fit:S.fit,top:TOPS[S.top],pat:S.pat||0,bot:BOTS[S.bot],eye:S.eye||0,face:S.face||0});
 const bagN=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
 const region=(id=S.reg)=>RG.find(r=>r.id===id);
