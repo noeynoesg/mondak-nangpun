@@ -192,23 +192,7 @@
   </section>
 
   <!-- 4. 시연 -->
-  <section class="slide dark" id="s4">
-    <div class="bg" style="background-image:url(final-img/map.jpg)"></div>
-    <div class="shade"></div>
-    <div class="mid">
-      <span class="tag org live up">시연</span>
-      <h2 class="up d1">지금 직접 해 볼게요</h2>
-    </div>
-    <div class="chips">
-      <span class="chip up d2"><b>1</b>할망 집 마을</span>
-      <span class="chip up d3"><b>2</b>메밀 + 무</span>
-      <span class="chip up d4"><b>3</b>요술 양푼 젓기</span>
-      <span class="chip up d5"><b>4</b>손님에게 빙떡</span>
-    </div>
-  </section>
-
-  <!-- 5. 마무리 -->
-  <section class="slide dark" id="dv"><video class="full" src="final-img/demo-play.webm" muted playsinline preload="auto"></video></section>
+  <section class="slide dark" id="dv"><video class="full" src="final-img/demo-play.webm" muted playsinline preload="none"></video></section>
 
   <section class="slide" id="s5">
     <div class="bg" style="background-image:url(final-img/market.jpg)"></div>
@@ -242,7 +226,7 @@
     slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
     stage.classList.toggle('dark',slides[cur].classList.contains('dark'));
-    slides.forEach((s,i)=>{const v=s.querySelector('video.full');if(!v)return;if(i===cur){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
+    slides.forEach((s,i)=>{const v=s.querySelector('video.full');if(!v)return;if(i===cur+1&&v.preload!=='auto'){v.preload='auto';v.load()}if(i===cur){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
     history.replaceState(null,'','#'+(cur+1));}
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
