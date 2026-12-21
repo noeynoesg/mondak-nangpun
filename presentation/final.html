@@ -4,104 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>몬딱 낭푼밥상 · 최종 발표</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
     --cream:#FFF6E0; --gyul:#F28C28; --oreum:#4E9A3A;
-    --ink:#3A1C0A; --text:#3A2A1C;
+    --ink:#3A2414; --text:#4A3726; --soft:#8A6F55;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#1E140C;overflow:hidden}
-  body{font-family:Jua,sans-serif;color:var(--text)}
-  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--cream)}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--text);
+       letter-spacing:-.02em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--cream)}
 
-  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
   .slide.on{opacity:1;visibility:visible}
-  .bg{position:absolute;inset:-2%;background-size:cover;background-position:center;transform:scale(1.07);transition:transform 9s ease-out}
+  .bg{position:absolute;inset:-2%;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 9s ease-out}
   .slide.on .bg{transform:scale(1)}
   .shade{position:absolute;inset:0}
 
-  /* content pops in, one after another */
-  .up{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,1.4,.4,1)}
+  .up{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .6s cubic-bezier(.2,1,.3,1)}
   .slide.on .up{opacity:1;transform:none}
-  .slide.on .d1{transition-delay:.15s}.slide.on .d2{transition-delay:.3s}
-  .slide.on .d3{transition-delay:.45s}.slide.on .d4{transition-delay:.6s}.slide.on .d5{transition-delay:.75s}
+  .slide.on .d1{transition-delay:.12s}.slide.on .d2{transition-delay:.24s}
+  .slide.on .d3{transition-delay:.36s}.slide.on .d4{transition-delay:.48s}.slide.on .d5{transition-delay:.6s}
 
-  /* sticker text: outline is added by the script below, same look as the in-game logo */
-  .stk{color:#fff;line-height:1.12;letter-spacing:-1px}
-  .gyul{color:#FFA53A}.green{color:#8CCB55}.yellow{color:#FFD24A}
+  h1,h2{font-weight:800;color:var(--ink);letter-spacing:-.035em;line-height:1.2}
+  .acc{color:var(--gyul)}
+  .tag{display:inline-block;padding:8px 20px;border-radius:999px;font-size:24px;font-weight:700;color:#fff;background:var(--oreum)}
+  .tag.org{background:var(--gyul)}
+  .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.92);
+        font-size:26px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(58,36,20,.12)}
 
-  .pill{display:inline-flex;align-items:center;gap:14px;padding:14px 34px;border-radius:999px;background:#fff;
-        border:6px solid var(--ink);box-shadow:0 8px 0 rgba(58,28,10,.35);font-size:42px;color:var(--ink);white-space:nowrap}
-  .pill.org{background:var(--gyul);color:#fff}
-  .pill.grn{background:var(--oreum);color:#fff}
+  #dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;z-index:9}
+  #dots i{width:8px;height:8px;border-radius:50%;background:rgba(58,36,20,.25);transition:.3s}
+  #dots i.on{width:26px;border-radius:4px;background:var(--gyul)}
+  .dark #dots i{background:rgba(255,255,255,.4)}
 
-  /* page dots */
-  #dots{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:14px;z-index:9}
-  #dots i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.6);border:3px solid var(--ink);transition:.3s}
-  #dots i.on{width:54px;border-radius:9px;background:var(--gyul)}
+  /* 1 cover */
+  #s1 .shade{background:linear-gradient(180deg,rgba(255,246,224,.75) 0%,rgba(255,246,224,.15) 38%,rgba(0,0,0,0) 60%,rgba(40,24,10,.35) 100%)}
+  #s1 .logo{position:absolute;left:50%;top:40px;width:560px;transform:translateX(-50%)}
+  #s1 .slide.on .logo{transform:translateX(-50%)}
+  #s1 .bot{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;gap:14px}
 
-  /* ---------- 1 cover ---------- */
-  #s1 .shade{background:linear-gradient(180deg,rgba(255,246,224,.85) 0%,rgba(255,246,224,.25) 42%,rgba(0,0,0,0) 60%,rgba(40,24,10,.45) 100%)}
-  #s1 .logo{position:absolute;left:410px;top:10px;width:1100px;filter:drop-shadow(0 16px 0 rgba(58,28,10,.18))}
-  #s1 .bot{position:absolute;left:0;right:0;bottom:80px;display:flex;justify-content:center;gap:28px}
-  #s1 .bot .pill{font-size:50px;padding:18px 44px}
+  /* 2 why */
+  #s2 .shade{background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 50%,rgba(255,246,224,.7) 62%,rgba(255,246,224,0) 80%)}
+  #s2 .left{position:absolute;left:150px;top:50%;transform:translateY(-50%);width:880px}
+  #s2 .slide.on .left{transform:translateY(-50%)}
+  #s2 .foods{display:flex;gap:12px;margin-top:34px}
+  #s2 .foods span{font-size:30px;font-weight:700;padding:10px 24px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(58,36,20,.1)}
+  #s2 h2{font-size:64px;margin-top:22px}
+  #s2 .why{margin-top:40px;font-size:30px;font-weight:500;line-height:1.6;color:var(--soft)}
+  #s2 .why strong{display:block;margin-top:6px;font-size:38px;font-weight:700;color:var(--ink)}
+  #s2 .why strong em{font-style:normal;background:linear-gradient(transparent 62%,#FFD24A 62%)}
+  #s2 .card{position:absolute;right:170px;top:50%;width:430px;margin-top:-220px;border-radius:28px;box-shadow:0 20px 50px rgba(58,36,20,.25);transform:rotate(3deg)}
+  #s2 .slide.on .card{transform:rotate(3deg)}
 
-  /* ---------- 2 why ---------- */
-  #s2 .shade{background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 48%,rgba(255,246,224,.7) 60%,rgba(255,246,224,0) 80%)}
-  #s2 .left{position:absolute;left:120px;top:110px;width:1080px}
-  #s2 .foods{display:flex;gap:24px;margin-top:44px}
-  #s2 .foods span{font-size:64px;padding:14px 38px;border-radius:26px;background:#fff;border:6px solid var(--ink);box-shadow:0 8px 0 rgba(58,28,10,.3)}
-  #s2 .foods span:nth-child(1){transform:rotate(-3deg)}
-  #s2 .foods span:nth-child(2){transform:rotate(2deg)}
-  #s2 .foods span:nth-child(3){transform:rotate(-1.5deg)}
-  #s2 h2{font-size:120px;margin-top:30px}
-  #s2 .why{margin-top:56px;font-size:54px;line-height:1.4}
-  #s2 .why b{font-weight:normal;color:var(--gyul)}
-  #s2 .why .arrow{display:block;font-size:54px;color:var(--oreum);margin:4px 0 8px}
-  #s2 .big{font-size:62px;color:var(--ink);white-space:nowrap}
-  #s2 .big em{font-style:normal;background:linear-gradient(transparent 58%,#FFD24A 58%)}
-  #s2 .card{position:absolute;right:110px;top:150px;width:620px;border-radius:44px;border:8px solid var(--ink);
-            box-shadow:0 26px 0 rgba(58,28,10,.28);transform:rotate(4deg)}
-  #s2 .slide.on .card{transform:rotate(4deg)}
+  /* 3 loop */
+  #s3 .bg{filter:blur(10px);opacity:.2}
+  #s3 .head{position:absolute;left:0;right:0;top:120px;text-align:center}
+  #s3 h2{font-size:56px;margin-top:16px}
+  #s3 .row{position:absolute;left:0;right:0;top:360px;display:flex;justify-content:center;align-items:flex-start;gap:22px}
+  #s3 .step{width:300px;text-align:center}
+  #s3 .ph{position:relative;width:300px;height:300px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(58,36,20,.18)}
+  #s3 .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.2) brightness(1.05)}
+  #s3 .num{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--gyul);color:#fff;
+           display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+  #s3 .lb{margin-top:24px;font-size:32px;font-weight:700;color:var(--ink)}
+  #s3 .sub{margin-top:6px;font-size:22px;font-weight:500;color:var(--soft)}
+  #s3 .ar{margin-top:132px;font-size:26px;color:var(--oreum)}
 
-  /* ---------- 3 game loop ---------- */
-  #s3 .bg{filter:blur(8px);opacity:.25}
-  #s3 h2{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:100px}
-  #s3 .row{position:absolute;left:80px;right:80px;top:310px;display:flex;align-items:flex-start;justify-content:space-between}
-  #s3 .step{width:390px;text-align:center}
-  #s3 .ph{position:relative;width:390px;height:390px;border-radius:40px;border:8px solid var(--ink);background:#fff;box-shadow:0 14px 0 rgba(58,28,10,.3)}
-  #s3 .ph .im{position:absolute;inset:0;border-radius:32px;overflow:hidden}
-  #s3 .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.25) brightness(1.06)}
-  #s3 .num{position:absolute;left:-28px;top:-32px;width:96px;height:96px;border-radius:50%;background:var(--gyul);border:7px solid var(--ink);
-           display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;box-shadow:0 6px 0 rgba(58,28,10,.35)}
-  #s3 .step:nth-child(4n+1) .ph{transform:rotate(-2.5deg)}
-  #s3 .step:nth-child(4n+3) .ph{transform:rotate(2.5deg)}
-  #s3 .lb{margin-top:46px;font-size:60px;color:var(--ink);white-space:nowrap;letter-spacing:-1px}
-  #s3 .sub{margin-top:6px;font-size:42px;color:#8A6A4A}
-  #s3 .ar{margin-top:160px;font-size:70px;color:var(--oreum);flex:0 0 auto}
-
-  /* ---------- 4 demo ---------- */
-  #s4 .shade{background:radial-gradient(ellipse at center,rgba(20,40,60,.4) 0%,rgba(18,28,42,.82) 78%)}
-  #s4 .mid{position:absolute;left:0;right:0;top:170px;text-align:center}
-  #s4 .live{font-size:54px;padding:14px 44px}
-  #s4 .live::before{content:"";width:26px;height:26px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+  /* 4 demo */
+  #s4 .bg{filter:blur(5px)}
+  #s4 .shade{background:radial-gradient(ellipse at center,rgba(20,40,60,.45) 0%,rgba(18,28,42,.85) 78%)}
+  #s4 .mid{position:absolute;left:0;right:0;top:300px;text-align:center}
+  #s4 .live{display:inline-flex;align-items:center;gap:10px}
+  #s4 .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.2}}
-  #s4 h2{font-size:160px;margin-top:50px}
-  #s4 .steps{position:absolute;left:0;right:0;bottom:140px;display:flex;justify-content:center;gap:26px}
-  #s4 .steps .pill{font-size:46px;padding:16px 36px 16px 18px}
-  #s4 .steps .pill b{font-weight:normal;display:inline-flex;width:66px;height:66px;border-radius:50%;background:var(--gyul);color:#fff;
-                     align-items:center;justify-content:center;border:5px solid var(--ink);font-size:40px}
+  #s4 h2{font-size:84px;color:#fff;margin-top:24px}
+  #s4 .steps{position:absolute;left:0;right:0;bottom:200px;display:flex;justify-content:center;gap:12px}
+  #s4 .chip b{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--gyul);color:#fff;align-items:center;justify-content:center;font-size:17px;font-weight:800}
 
-  /* ---------- 5 end ---------- */
-  #s5 .shade{background:linear-gradient(180deg,rgba(255,246,224,.92) 0%,rgba(255,246,224,.6) 45%,rgba(40,24,10,.5) 100%)}
-  #s5 .logo{position:absolute;left:560px;top:20px;width:800px}
-  #s5 .msg{position:absolute;left:0;right:0;top:420px;text-align:center}
-  #s5 .msg .l1{font-size:84px}
-  #s5 .msg .l2{font-size:210px;margin-top:4px}
-  #s5 .url{position:absolute;left:0;right:0;bottom:96px;text-align:center}
-  #s5 .url .pill{font-size:56px;padding:20px 54px}
+  /* 5 end */
+  #s5 .shade{background:linear-gradient(180deg,rgba(255,246,224,.9) 0%,rgba(255,246,224,.6) 50%,rgba(40,24,10,.4) 100%)}
+  #s5 .logo{position:absolute;left:50%;top:90px;width:420px;transform:translateX(-50%)}
+  #s5 .slide.on .logo{transform:translateX(-50%)}
+  #s5 .msg{position:absolute;left:0;right:0;top:400px;text-align:center}
+  #s5 .l1{font-size:34px;font-weight:600;color:var(--oreum)}
+  #s5 h1{font-size:110px;margin-top:10px}
+  #s5 .url{position:absolute;left:0;right:0;bottom:130px;text-align:center}
 </style>
 </head>
 <body>
@@ -113,8 +102,8 @@
     <div class="shade"></div>
     <img class="logo up" src="final-img/logo.png" alt="몬딱 낭푼밥상">
     <div class="bot">
-      <span class="pill org up d2">제주 향토음식 3D 요리 게임</span>
-      <span class="pill up d3">발표 · 문성연</span>
+      <span class="chip up d2">제주 향토음식 3D 요리 게임</span>
+      <span class="chip up d3">발표 · 문성연</span>
     </div>
   </section>
 
@@ -123,13 +112,12 @@
     <div class="bg" style="background-image:url(final-img/village-3d.jpg);background-position:80% center"></div>
     <div class="shade"></div>
     <div class="left">
-      <span class="pill grn up">왜 만들었나요?</span>
+      <span class="tag up">왜 만들었나요?</span>
       <div class="foods up d1"><span>빙떡</span><span>몸국</span><span>감저범벅</span></div>
-      <h2 class="stk gyul up d2" data-o="13">들어 봤나요?</h2>
+      <h2 class="up d2">혹시 <span class="acc">들어 봤나요?</span></h2>
       <div class="why up d3">
-        이름도, 만드는 법도 낯선 <b>제주 향토음식</b>
-        <span class="arrow">▼</span>
-        <span class="big"><em>게임으로 쉽고 재미있게</em> 알리고 싶었어요</span>
+        이름도, 만드는 법도 낯선 제주 향토음식
+        <strong><em>게임으로 쉽고 재미있게</em> 알리고 싶었어요</strong>
       </div>
     </div>
     <img class="card up d4" src="final-img/card.png" alt="빙떡 큐카드">
@@ -138,43 +126,46 @@
   <!-- 3. 게임 소개 -->
   <section class="slide" id="s3">
     <div class="bg" style="background-image:url(final-img/title-3d.jpg)"></div>
-    <h2 class="stk gyul up" data-o="12">한 바퀴 돌면 음식 하나를 배워요</h2>
+    <div class="head">
+      <span class="tag org up">게임 소개</span>
+      <h2 class="up d1">한 바퀴 돌면 <span class="acc">음식 하나</span>를 배워요</h2>
+    </div>
     <div class="row">
       <div class="step up d1">
-        <div class="ph"><div class="im"><img src="final-img/ranch-3d.jpg" alt="" style="object-position:22% 50%"></div><span class="num">1</span></div>
+        <div class="ph"><img src="final-img/ranch-3d.jpg" alt="" style="object-position:22% 50%"><span class="num">1</span></div>
         <div class="lb">재료 모으기</div><div class="sub">밭 · 바다 · 목장</div>
       </div>
       <div class="ar up d1">▶</div>
       <div class="step up d2">
-        <div class="ph"><div class="im"><img src="final-img/stir-done.png" alt="" style="transform:scale(1.35) translateY(4%)"></div><span class="num">2</span></div>
+        <div class="ph"><img src="final-img/stir-done.png" alt="" style="transform:scale(1.35) translateY(4%)"><span class="num">2</span></div>
         <div class="lb">낭푼에서 요리</div><div class="sub">요술 양푼 젓기</div>
       </div>
       <div class="ar up d2">▶</div>
       <div class="step up d3">
-        <div class="ph"><div class="im"><img src="final-img/serve.jpg" alt="" style="object-position:64% 40%"></div><span class="num">3</span></div>
+        <div class="ph"><img src="final-img/serve.jpg" alt="" style="object-position:64% 40%"><span class="num">3</span></div>
         <div class="lb">손님 대접</div><div class="sub">사투리 쓰는 손님</div>
       </div>
       <div class="ar up d3">▶</div>
       <div class="step up d4">
-        <div class="ph"><div class="im"><img src="final-img/card.png" alt="" style="object-position:50% 0%"></div><span class="num">4</span></div>
+        <div class="ph"><img src="final-img/card.png" alt="" style="object-position:50% 0%"><span class="num">4</span></div>
         <div class="lb">큐카드로 배우기</div><div class="sub">유래 · 건강 상식</div>
       </div>
     </div>
   </section>
 
   <!-- 4. 시연 -->
-  <section class="slide" id="s4">
+  <section class="slide dark" id="s4">
     <div class="bg" style="background-image:url(final-img/map.jpg)"></div>
     <div class="shade"></div>
     <div class="mid">
-      <span class="pill org live up">시연</span>
-      <h2 class="stk yellow up d1" data-o="16">지금 직접 해 볼게요!</h2>
+      <span class="tag org live up">시연</span>
+      <h2 class="up d1">지금 직접 해 볼게요</h2>
     </div>
     <div class="steps">
-      <span class="pill up d2"><b>1</b>할망 집 마을</span>
-      <span class="pill up d3"><b>2</b>메밀 + 무</span>
-      <span class="pill up d4"><b>3</b>요술 양푼 젓기</span>
-      <span class="pill up d5"><b>4</b>손님에게 빙떡</span>
+      <span class="chip up d2"><b>1</b>할망 집 마을</span>
+      <span class="chip up d3"><b>2</b>메밀 + 무</span>
+      <span class="chip up d4"><b>3</b>요술 양푼 젓기</span>
+      <span class="chip up d5"><b>4</b>손님에게 빙떡</span>
     </div>
   </section>
 
@@ -184,23 +175,16 @@
     <div class="shade"></div>
     <img class="logo up" src="final-img/logo.png" alt="몬딱 낭푼밥상">
     <div class="msg">
-      <div class="l1 stk green up d1" data-o="11">제주의 맛을 몬딱 만나 보세요!</div>
-      <div class="l2 stk gyul up d2" data-o="19">감사합니다</div>
+      <div class="l1 up d1">제주의 맛을 몬딱 만나 보세요</div>
+      <h1 class="up d2">감사합니다</h1>
     </div>
-    <div class="url"><span class="pill up d3">mondak-nangpun.vercel.app</span></div>
+    <div class="url"><span class="chip up d3">mondak-nangpun.vercel.app</span></div>
   </section>
 
   <div id="dots"></div>
 </div>
 
 <script>
-  // sticker outline like the in-game logo: white inner ring, dark outer ring, then a drop shadow
-  function ring(r,col,n){const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push(`${(Math.cos(t)*r).toFixed(1)}px ${(Math.sin(t)*r).toFixed(1)}px 0 ${col}`)}return a}
-  document.querySelectorAll('.stk').forEach(el=>{
-    const o=+(el.dataset.o||10), w=Math.round(o*.42);
-    el.style.textShadow=[...ring(w,'#fff',16),...ring(w*1.6,'#fff',20),...ring(o,'#3A1C0A',28),...ring(o*.75,'#3A1C0A',24),`0 ${o+10}px 0 rgba(58,28,10,.35)`].join(',');
-  });
-
   const stage=document.getElementById('stage');
   function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
   addEventListener('resize',fit);fit();
@@ -211,6 +195,7 @@
   function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+    stage.classList.toggle('dark',slides[cur].classList.contains('dark'));
     history.replaceState(null,'','#'+(cur+1));}
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
