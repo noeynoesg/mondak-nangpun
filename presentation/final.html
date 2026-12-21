@@ -40,23 +40,41 @@
   .dark #dots i{background:rgba(255,255,255,.4)}
 
   /* 1 cover */
-  #s1 .shade{background:linear-gradient(180deg,rgba(255,246,224,.75) 0%,rgba(255,246,224,.15) 38%,rgba(0,0,0,0) 60%,rgba(40,24,10,.35) 100%)}
-  #s1 .logo{position:absolute;left:50%;top:40px;width:560px;transform:translateX(-50%)}
-  #s1 .slide.on .logo{transform:translateX(-50%)}
-  #s1 .bot{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;gap:14px}
+  #s1 video.bg{width:104%;height:104%;object-fit:cover}
+  #s1 .shade{background:linear-gradient(180deg,rgba(255,246,224,.55) 0%,rgba(255,246,224,0) 30%,rgba(0,0,0,0) 65%,rgba(40,24,10,.32) 100%)}
+  #s1 .logo{position:absolute;left:50%;top:150px;width:560px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 10px 18px rgba(58,36,20,.18))}
+  #s1 .bot{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;gap:14px;z-index:3}
+  /* 양옆: 게임 속 다른 장면이 희미하게 */
+  #s1 .side{position:absolute;top:0;bottom:0;width:470px;z-index:2;pointer-events:none}
+  #s1 .side.l{left:0;background:linear-gradient(90deg,rgba(255,246,224,.85) 0%,rgba(255,246,224,.45) 55%,rgba(255,246,224,0) 100%)}
+  #s1 .side.r{right:0;background:linear-gradient(270deg,rgba(255,246,224,.85) 0%,rgba(255,246,224,.45) 55%,rgba(255,246,224,0) 100%)}
+  #s1 .side img{position:absolute;width:300px;height:190px;object-fit:cover;border-radius:18px;opacity:.78;
+                box-shadow:0 10px 26px rgba(58,36,20,.16);animation:bob 6s ease-in-out infinite}
+  #s1 .side.l img{left:44px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  #s1 .side.r img{right:44px;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}
+  #s1 .side img:nth-child(1){top:80px;transform:rotate(-4deg)}
+  #s1 .side img:nth-child(2){top:300px;transform:rotate(3deg);animation-delay:-2s}
+  @keyframes bob{50%{translate:0 -8px}}
 
   /* 2 why */
-  #s2 .shade{background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 50%,rgba(255,246,224,.7) 62%,rgba(255,246,224,0) 80%)}
-  #s2 .left{position:absolute;left:150px;top:50%;transform:translateY(-50%);width:880px}
-  #s2 .slide.on .left{transform:translateY(-50%)}
+  #s2 .bg{left:600px;right:-4%;top:-3%;bottom:-3%;background-position:center 40%}
+  #s2 .shade{background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 27%,rgba(255,246,224,.7) 35%,rgba(255,246,224,0) 46%)}
+  #s2 .left{position:absolute;left:120px;top:150px;width:640px}
   #s2 .foods{display:flex;gap:12px;margin-top:34px}
   #s2 .foods span{font-size:30px;font-weight:700;padding:10px 24px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(58,36,20,.1)}
-  #s2 h2{font-size:64px;margin-top:22px}
-  #s2 .why{margin-top:40px;font-size:30px;font-weight:500;line-height:1.6;color:var(--soft)}
-  #s2 .why strong{display:block;margin-top:6px;font-size:38px;font-weight:700;color:var(--ink)}
+  #s2 h2{font-size:60px;margin-top:22px}
+  #s2 .why{margin-top:36px;font-size:28px;font-weight:500;line-height:1.6;color:var(--soft)}
+  #s2 .why strong{display:block;margin-top:6px;font-size:34px;font-weight:700;color:var(--ink)}
   #s2 .why strong em{font-style:normal;background:linear-gradient(transparent 62%,#FFD24A 62%)}
-  #s2 .card{position:absolute;right:170px;top:50%;width:430px;margin-top:-220px;border-radius:28px;box-shadow:0 20px 50px rgba(58,36,20,.25);transform:rotate(3deg)}
-  #s2 .slide.on .card{transform:rotate(3deg)}
+  /* 큐카드 여러 장: 식당이 보이도록 아래쪽에 부채꼴로 */
+  #s2 .cards{position:absolute;left:700px;right:40px;bottom:-30px;height:330px}
+  #s2 .cards img{position:absolute;bottom:0;width:250px;border-radius:18px;box-shadow:0 14px 30px rgba(58,36,20,.28);transform-origin:50% 100%}
+  #s2 .cards img:nth-child(1){left:0;rotate:-9deg;bottom:-10px}
+  #s2 .cards img:nth-child(2){left:225px;rotate:-4deg;bottom:12px}
+  #s2 .cards img:nth-child(3){left:450px;rotate:0deg;bottom:24px}
+  #s2 .cards img:nth-child(4){left:675px;rotate:4deg;bottom:12px}
+  #s2 .cards img:nth-child(5){left:900px;rotate:9deg;bottom:-10px}
+  #s2 .cnote{position:absolute;right:56px;bottom:330px}
 
   /* 3 loop */
   #s3 .bg{filter:blur(10px);opacity:.2}
@@ -84,13 +102,17 @@
   #s4 .chip b{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--gyul);color:#fff;align-items:center;justify-content:center;font-size:17px;font-weight:800}
 
   /* 5 end */
-  #s5 .shade{background:linear-gradient(180deg,rgba(255,246,224,.9) 0%,rgba(255,246,224,.6) 50%,rgba(40,24,10,.4) 100%)}
+  #s5 .shade{background:linear-gradient(180deg,rgba(255,246,224,.92) 0%,rgba(255,246,224,.78) 62%,rgba(255,246,224,.35) 82%,rgba(40,24,10,.3) 100%)}
   #s5 .logo{position:absolute;left:50%;top:90px;width:420px;transform:translateX(-50%)}
   #s5 .slide.on .logo{transform:translateX(-50%)}
-  #s5 .msg{position:absolute;left:0;right:0;top:400px;text-align:center}
-  #s5 .l1{font-size:34px;font-weight:600;color:var(--oreum)}
-  #s5 h1{font-size:110px;margin-top:10px}
-  #s5 .url{position:absolute;left:0;right:0;bottom:130px;text-align:center}
+  #s5 .msg{position:absolute;left:0;right:0;top:330px;text-align:center}
+  #s5 .hi{font-size:40px;font-weight:800;color:var(--oreum)}
+  #s5 .pitch{margin-top:12px;font-size:36px;font-weight:700;color:var(--ink)}
+  #s5 .pitch b{color:var(--gyul);font-weight:800}
+  #s5 .tr{margin-top:8px;font-size:22px;font-weight:500;color:var(--soft)}
+  #s5 h1{font-size:110px;margin-top:40px}
+  #s5 h1 small{display:block;font-size:26px;font-weight:600;color:var(--soft);margin-top:6px;letter-spacing:0}
+  #s5 .url{position:absolute;left:0;right:0;bottom:120px;text-align:center}
 </style>
 </head>
 <body>
@@ -98,8 +120,16 @@
 
   <!-- 1. 인사 · 한 줄 소개 -->
   <section class="slide" id="s1">
-    <div class="bg" style="background-image:url(final-img/title-3d.jpg)"></div>
+    <video class="bg" src="final-img/title-loop.webm" poster="final-img/title-3d.jpg" autoplay muted loop playsinline></video>
     <div class="shade"></div>
+    <div class="side l">
+      <img src="final-img/stir-done.png" alt="" style="object-position:50% 55%">
+      <img src="final-img/cardbook.png" alt="" style="object-position:20% 30%">
+    </div>
+    <div class="side r">
+      <img src="final-img/serve.jpg" alt="" style="object-position:66% 40%">
+      <img src="final-img/map.jpg" alt="" style="object-position:45% 55%">
+    </div>
     <img class="logo up" src="final-img/logo.png" alt="몬딱 낭푼밥상">
     <div class="bot">
       <span class="chip up d2">제주 향토음식 3D 요리 게임</span>
@@ -109,7 +139,7 @@
 
   <!-- 2. 만든 이유 -->
   <section class="slide" id="s2">
-    <div class="bg" style="background-image:url(final-img/village-3d.jpg);background-position:80% center"></div>
+    <div class="bg" style="background-image:url(final-img/shop-3d.jpg)"></div>
     <div class="shade"></div>
     <div class="left">
       <span class="tag up">왜 만들었나요?</span>
@@ -120,7 +150,14 @@
         <strong><em>게임으로 쉽고 재미있게</em> 알리고 싶었어요</strong>
       </div>
     </div>
-    <img class="card up d4" src="final-img/card.png" alt="빙떡 큐카드">
+    <span class="chip cnote up d4">요리할 때마다 모이는 향토음식 큐카드</span>
+    <div class="cards up d4">
+      <img src="final-img/card-gamjeo.png" alt="감저범벅 큐카드">
+      <img src="final-img/card-momguk.png" alt="몸국 큐카드">
+      <img src="final-img/card.png" alt="빙떡 큐카드">
+      <img src="final-img/card-seonge.png" alt="성게미역국 큐카드">
+      <img src="final-img/card-omegi.png" alt="오메기떡 큐카드">
+    </div>
   </section>
 
   <!-- 3. 게임 소개 -->
@@ -128,27 +165,27 @@
     <div class="bg" style="background-image:url(final-img/title-3d.jpg)"></div>
     <div class="head">
       <span class="tag org up">게임 소개</span>
-      <h2 class="up d1">한 바퀴 돌면 <span class="acc">음식 하나</span>를 배워요</h2>
+      <h2 class="up d1">제주에서 <span class="acc">직접 수확한 재료</span>로 향토음식을 만들어요</h2>
     </div>
     <div class="row">
       <div class="step up d1">
         <div class="ph"><img src="final-img/ranch-3d.jpg" alt="" style="object-position:22% 50%"><span class="num">1</span></div>
-        <div class="lb">재료 모으기</div><div class="sub">밭 · 바다 · 목장</div>
+        <div class="lb">재료 수확</div><div class="sub">밭 · 바다 · 목장</div>
       </div>
       <div class="ar up d1">▶</div>
       <div class="step up d2">
         <div class="ph"><img src="final-img/stir-done.png" alt="" style="transform:scale(1.35) translateY(4%)"><span class="num">2</span></div>
-        <div class="lb">낭푼에서 요리</div><div class="sub">요술 양푼 젓기</div>
+        <div class="lb">낭푼에서 요리</div><div class="sub">다양한 조합법으로 요리</div>
       </div>
       <div class="ar up d2">▶</div>
       <div class="step up d3">
-        <div class="ph"><img src="final-img/serve.jpg" alt="" style="object-position:64% 40%"><span class="num">3</span></div>
-        <div class="lb">손님 대접</div><div class="sub">사투리 쓰는 손님</div>
+        <div class="ph"><img src="final-img/card.png" alt="" style="object-position:50% 0%"><span class="num">3</span></div>
+        <div class="lb">큐카드로 배우기</div><div class="sub">유래 · 건강 상식</div>
       </div>
       <div class="ar up d3">▶</div>
       <div class="step up d4">
-        <div class="ph"><img src="final-img/card.png" alt="" style="object-position:50% 0%"><span class="num">4</span></div>
-        <div class="lb">큐카드로 배우기</div><div class="sub">유래 · 건강 상식</div>
+        <div class="ph"><img src="final-img/serve.jpg" alt="" style="object-position:64% 40%"><span class="num">4</span></div>
+        <div class="lb">할망 가게 운영</div><div class="sub">다양한 제주 향토음식 판매</div>
       </div>
     </div>
   </section>
@@ -175,10 +212,12 @@
     <div class="shade"></div>
     <img class="logo up" src="final-img/logo.png" alt="몬딱 낭푼밥상">
     <div class="msg">
-      <div class="l1 up d1">제주의 맛을 몬딱 만나 보세요</div>
-      <h1 class="up d2">감사합니다</h1>
+      <div class="hi up d1">혼저 옵서예~</div>
+      <div class="pitch up d2">할망 낭푼밥상에서 제주 향토음식, <b>몬딱 먹어봅서!</b></div>
+      <div class="tr up d2">어서 오세요~ 할머니 낭푼밥상에서 제주 향토음식을 모두 맛보세요!</div>
+      <h1 class="up d3">고맙수다!<small>감사합니다</small></h1>
     </div>
-    <div class="url"><span class="chip up d3">mondak-nangpun.vercel.app</span></div>
+    <div class="url"><span class="chip up d4">mondak-nangpun.vercel.app</span></div>
   </section>
 
   <div id="dots"></div>
