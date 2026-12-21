@@ -361,14 +361,14 @@ const DSTOP={
 '자리물회':()=>{[[-12,-5,.3],[-3,-6,-.2],[6,-3,.25],[13,-6,-.3]].forEach(p=>{c.save();c.translate(p[0],p[1]);c.rotate(p[2]);el(0,0,4,1.6,'#E8E4DC','#7A8090',.8);ln([[-3,-.6],[3,-.6]],'#5A6070',.8);c.restore()});el(-6,-1,4,1.6,'#4E8A3A','#2E5A22',.8,.4);[[4,0],[11,-1]].forEach(p=>rr(p[0]-3.5,p[1]-.8,7,1.6,.8,'#7AAE5A',null));ci(1,-7,.7,'#F4ECD8',null)},
 '멜국':()=>{[[-12,-4,.2],[-4,-6,-.3],[5,-3,.4],[12,-6,-.1]].forEach(p=>{c.save();c.translate(p[0],p[1]);c.rotate(p[2]);el(0,0,4,1.1,'#C8D0D8','#7A8696',.7);ci(-3,-.2,.5,'#1E1E1E',null);c.restore()});el(-2,0,5,1.8,'#9AC06A','#5A8A3A',.8,-.2);dsGreenOnion([[9,-1],[-15,-1]])}};
 function dish(id,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);
- if(id==='빙떡'){dsPlate('#F7F3EC');const CR1='#C9B8A3',CR2='#A08C76',OL='#6E5A46',spk=(n,x0,w,y0,h)=>{for(let k=0;k<n;k++)ci(x0+(k*7.3)%w,y0+(k*3.7)%h,.5,'rgba(100,80,60,.5)',null)};
-  /* 뒤에 누운 빙떡 */
-  c.save();c.translate(-4,5);c.rotate(-.16);rr(-19,-5.5,34,11,5.5,vg(-5.5,11,CR1,CR2),OL,1.3);spk(12,-16,30,-3.5,7);ln([[-12,-5],[-9,5]],'rgba(110,90,70,.35)',.9);c.restore();
-  /* 앞쪽 썬 빙떡: 메밀전 껍질 안에 하얀 무채 */
-  c.save();c.translate(6,-3);c.rotate(.22);rr(-15,-7.5,17,15,6,vg(-7.5,15,CR1,CR2),OL,1.3);spk(8,-13,13,-5,10);
-  el(2,0,7.6,8.2,'#BBA994',OL,1.3);el(2.3,.2,6,6.6,'#F7F2E6',null);
-  for(let k=0;k<10;k++){const a=k*2.3,r=(k%3+1)*1.6;ln([[2+Math.cos(a)*r,Math.sin(a)*r],[2+Math.cos(a)*r+1.6,Math.sin(a)*r+.5]],k%2?'#E3D9C2':'#EDE6D3',.9)}
-  [[0,-2],[4,1.5],[1.5,3]].forEach(p=>el(p[0],p[1],.7,.45,'#D9BE86',null));c.beginPath();c.ellipse(2,0,7.6,8.2,0,-1.2,1.6);c.lineWidth=1;c.strokeStyle='rgba(160,140,118,.9)';c.stroke();c.restore()}
+ if(id==='빙떡'){dsPlate('#C98D52');c.save();c.translate(1,3);c.scale(.88,.54);
+  /* 넓고 납작하게 접어 만 메밀전: 비스듬히 나란히 눕히고, 썬 두 조각은 무채·쪽파 속이 보여요 */
+  const roll=(x,y,r,len,wd,cut)=>{c.save();c.translate(x,y);c.rotate(r);rr(-len/2+1.2,-wd/2+2.4,len,wd,2.4,'rgba(80,45,15,.28)',null);
+   rr(-len/2,-wd/2,len,wd,2.4,vg(-wd/2,wd,'#F0E6CE','#CDBD9C'),'#9C8462',1);ln([[-len/2+1.5,-wd/2+2.4],[len/2-1.5,-wd/2+2.1]],'rgba(150,125,90,.55)',.9);ln([[-len/2+2,wd/2-1.6],[len/2-2,wd/2-1.8]],'rgba(255,255,255,.35)',1);
+   for(let k=0;k<len*.6;k++)ci(-len/2+1+(k*5.3)%(len-2),-wd/2+1+(k*2.9)%(wd-2),.35,'rgba(120,95,65,.35)',null);
+   if(cut){const ex=-len/2;el(ex,0,2.4,wd/2+.4,'#E9DDC3','#9C8462',1);el(ex-.2,.3,1.7,wd/2-1.2,'#FBF7EE',null);[[-.6,-1.5,'#5FA041'],[.3,1.2,'#5FA041'],[-.2,-.1,'#E6DFCC'],[.4,2.6,'#E6DFCC'],[-.5,-2.9,'#E6DFCC']].forEach(q=>rr(ex+q[0]-.6,q[1]-.6,1.2,1.2,.3,q[2],null))}c.restore()};
+  roll(10,-9,.6,34,11);roll(4,1,.6,36,11);roll(-3,11,.6,34,11);
+  roll(-13,-9,1.15,13,9,true);roll(-20,1,.95,12,9,true);c.restore()}
  else if(id==='감저범벅'){el(0,10,24,5,'rgba(40,25,15,.22)',null);el(0,6,23,8,'#2A221E','#14100E',1.6);el(0,4.5,20,6,'#3C322C',null);el(-8,3,6,1.4,'rgba(255,255,255,.12)',null);
   /* 메밀가루를 입힌 감저 덩이: 자주색 껍질 + 노란 속살 */
   [[-11,1,.3],[-1,2,-.2],[10,1,.2],[-6,-5,-.4],[5,-5,.35],[0,-11,.1],[-13,-5,.5],[12,-6,-.3]].forEach((p,i)=>{c.save();c.translate(p[0],p[1]);c.rotate(p[2]);rr(-5.5,-4.5,11,9,2.6,'#F0CE76','#7A5A34',1);
