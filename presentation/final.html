@@ -106,6 +106,10 @@
   #s4 .chips{position:absolute;left:0;right:0;bottom:200px;display:flex;justify-content:center;gap:12px}
   #s4 .chip b{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--gyul);color:#fff;align-items:center;justify-content:center;font-size:16px;font-weight:800}
 
+  /* ---------- 4-0 시연 영상: 화면 가득 ---------- */
+  #dv{background:#000}
+  #dv video.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
   /* ---------- 4-1 ~ 4-4 시연 단계 (사진 한 장 + 설명 + 누를 곳) ---------- */
   .demo .head{position:absolute;left:90px;top:104px;display:flex;align-items:center;gap:20px}
   .demo .head h2{font-size:52px}
@@ -233,6 +237,11 @@
     </div>
   </section>
 
+  <!-- 4-0. 시연 영상 (한 번 플레이한 장면을 빠른 컷으로, 화면 가득) · 영상 자리: final-img/demo-play.webm -->
+  <section class="slide dark" id="dv">
+    <video class="full" src="final-img/demo-play.webm" muted loop playsinline preload="auto"></video>
+  </section>
+
   <!-- 4-1. 시연 1단계: 재료 수확 · 사진 자리: demo/1-1-밭수확.png -->
   <section class="slide demo" id="d1">
     <div class="head up"><span class="tag">시연 1</span><h2>재료 <span class="acc">수확</span></h2></div>
@@ -338,6 +347,8 @@
     slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
     stage.classList.toggle('dark',slides[cur].classList.contains('dark'));
+    // 시연 영상: 그 장에 오면 처음부터 재생, 떠나면 멈춰요
+    slides.forEach((s,i)=>{const v=s.querySelector('video.full');if(!v)return;if(i===cur){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
     history.replaceState(null,'','#'+(cur+1));}
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
