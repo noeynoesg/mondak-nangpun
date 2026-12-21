@@ -499,6 +499,16 @@ function boat(p,night){const sh=new THREE.Shape();sh.moveTo(-7.4,-2.6);sh.lineTo
 
 function harubang(p,x,z){const g=grp(p,x,0,z),C='#5E5A55';add(g,G.cyl(.3,.36,.85,14),C,0,.43,0,{flat:true});add(g,G.sph(.32,14,10),C,0,1.1,0,{s:[1,1.25,1],flat:true});add(g,G.cyl(.37,.37,.06,16),C,0,1.42,0,{flat:true});add(g,G.sph(.25,14,8),C,0,1.47,0,{s:[1,.85,1],flat:true});add(g,G.sph(.085,10,8),C,0,1.06,.3,{s:[1,1.35,1]});[-1,1].forEach(s=>{add(g,G.sph(.075,10,8),C,s*.13,1.22,.25);add(g,G.box(.3,.1,.1),C,s*.06,.6+(s>0?.15:0),.32)});return g}
 function bangsatap(p,x,z){const L=[];for(let r=0;r<6;r++){const rad=.95-r*.13,n=Math.max(4,Math.floor(rad*9));for(let i=0;i<n;i++){const a=i/n*PI*2+r;L.push([x+Math.cos(a)*rad,.18+r*.3,z+Math.sin(a)*rad,[.22,.17,.2],a,r,0,STC[(i+r)%4]])}}inst(p,ICO1,L,'#ffffff',true);add(p,G.cyl(.5,.95,1.7,10),'#4A4642',x,.85,z,{flat:true});add(p,ICO1,'#5A5652',x,1.95,z,{flat:true,s:[.25,.35,.22]})}
+/* 제주 풍경 더하기: 하늘을 나는 갈매기·까마귀, 갯바위에 말리는 한치, 오일장 감귤 상자 */
+function addBirds(w,r){if(w.night||w.indoor||['kitchen','sea','forest'].includes(r.t))return;const gull=r.t==='rock'||r.t==='boat',col=gull?'#F2F4F6':'#26262C',tip=gull?'#5A6068':'#1C1C22',L=[],n=gull?4:3;
+ for(let i=0;i<n;i++){const b=grp(w.g);add(b,G.sph(.11,8,6),col,0,0,0,{s:[2,.75,.85],cs:false});add(b,G.sph(.065,6,5),col,.22,.03,0,{cs:false});add(b,G.cone(.025,.09,4),gull?'#E8B030':'#3A3A40',.31,.03,0,{r:[0,0,-PI/2],cs:false});
+  const ws=[1,-1].map(sd=>{const wg=grp(b,0,.02,.06*sd);add(wg,G.box(.22,.02,.42),col,0,0,.21*sd,{cs:false});add(wg,G.box(.16,.018,.2),tip,-.03,0,.5*sd,{cs:false});return wg});
+  L.push({b,ws,dir:pr(i*13+r.t.length)<.5?1:-1,x:-24+pr(i*3+r.t.length)*48,y:1.9+pr(i*5)*.9,z:-5-pr(i*9)*3,sp:1.6+pr(i*11)*1.2,ph:i*1.7})}
+ if(!gull){const h=L[0];L.forEach((s,i)=>{s.dir=h.dir;s.x=h.x-i*1.1*h.dir;s.y=h.y+(i%2)*.4;s.z=h.z-i*.3;s.sp=h.sp})}
+ w.anim.push(dt=>{L.forEach(s=>{s.x+=s.dir*s.sp*dt;if(s.x>26)s.x=-26;if(s.x<-26)s.x=26;const f=Math.sin(time*(gull?5:7)+s.ph),gl=gull&&Math.sin(time*.6+s.ph)>.3?.15:1;s.ws[0].rotation.x=-f*.7*gl-(gull?.12:0);s.ws[1].rotation.x=f*.7*gl+(gull?.12:0);s.b.position.set(s.x,s.y+Math.sin(time*1.3+s.ph)*.18,s.z);s.b.rotation.y=s.dir>0?0:PI;s.b.rotation.z=Math.sin(time*.8+s.ph)*.08})})}
+function squidLine(p,x0,x1,z){[x0,x1].forEach(x=>add(p,G.cyl(.05,.06,1.7,6),'#7A5A3A',x,.85,z));add(p,G.cyl(.012,.012,x1-x0,4),'#D8CFC0',(x0+x1)/2,1.62,z,{r:[0,0,PI/2],cs:false});const n=Math.floor((x1-x0)/.42);
+ for(let i=1;i<n;i++){const g=grp(p,x0+i*(x1-x0)/n,1.58,z);BSW.push(g);add(g,G.cone(.11,.16,4),'#F3E6CC',0,-.04,0,{s:[1,1,.3]});add(g,G.box(.19,.38,.03),'#F1E2C6',0,-.3,0);for(let k=-1;k<=1;k++)add(g,G.box(.025,.24,.02),'#E3CDA6',k*.06,-.6,0)}}
+function gyulCrates(p,x,z){[[0,0,0],[.64,0,.04],[.32,.42,0]].forEach(q=>{const g=grp(p,x+q[0],q[1],z+q[2]);add(g,G.box(.58,.38,.42),'#C9925A',0,.19,0);add(g,G.box(.6,.05,.44),'#A8743E',0,.36,0);for(let k=0;k<6;k++)add(g,G.sph(.085,8,6),'#F28C1E',-.18+(k%3)*.18,.41,k<3?-.1:.1,{s:[1,.85,1]});add(g,G.box(.3,.12,.01),'#FFF6E0',0,.2,.215,{cs:false})})}
 function eoksae(p,x0,x1,z0,z1,n,k){const st=[],pl=[];for(let i=0;i<n;i++){const x=x0+pr(k+i*2)*(x1-x0),z=z0+pr(k+i*2+1)*(z1-z0);for(let j=0;j<5;j++){const a=(j-2)*.2+(pr(i+j)-.5)*.2,h=.7+pr(i*3+j)*.45;st.push([x+Math.sin(a)*h*.5,h/2,z,[.012,h,.012],0,0,-a,'#A89A6A']);pl.push([x+Math.sin(a)*h,h+.04,z,[.05,.17,.05],0,0,-a,'#E8DFC8'])}}inst(p,G.cyl(1,1,1,4),st,'#A89A6A',false,false);inst(p,SPH1,pl,'#E8DFC8',false,false)}
 function makePig(p){const g=grp(p),b=grp(g),C='#2E2A2A';add(b,G.sph(.5,18,12),C,0,.55,0,{s:[1.3,.85,.95]});const hd=grp(b,.62,.62,0);add(hd,G.sph(.32,16,12),C);add(hd,G.cyl(.13,.14,.12,14),'#5E4A4A',.3,-.04,0,{r:[0,0,PI/2]});
  [-1,1].forEach(s=>{add(hd,G.sph(.025,6,4),'#1A1414',.37,-.03,s*.05,{cs:false});add(hd,G.sph(.04,8,6),'#0E0C0C',.24,.1,s*.17,{cs:false});add(hd,G.cone(.1,.18,6),C,0,.3,s*.17,{r:[s*.3,0,-.4]})});
@@ -866,6 +876,7 @@ function build(id){
  }
  if(r.t==='market'){w=newWorld(id,{});const g=w.g;backdrop(g,{halla:true,hx:14,oreums:[[-22,-30,9,3.5]]});ground(g,'#B8AA8E','#A89A7E');
   for(let x=-16;x<=16;x+=1.6)cedar(g,x+(pr(x+40)-.5)*.4,-8-pr(x+43),1+pr(x+45)*.3);
+  gyulCrates(g,-13.9,5.75);colBox(w,-14.2,-12.95,5.5,6.05);
   const L=[];wallList(L,-15,15,-6.4,9);inst(g,ICO1,L,'#ffffff',true);
   /* 시멘트 장터 길 + 현무암 경계석 */
   add(g,new THREE.PlaneGeometry(29,8.2),'#ABA59B',0,.012,.75,{r:[-PI/2,0,0],cs:false});for(let x=-13;x<=13;x+=2.6)add(g,G.box(.04,.005,8.2),'#9C968C',x,.016,.75,{cs:false});
@@ -909,6 +920,7 @@ function build(id){
   w.water=waterMesh(g,'#3FA8C2',.68,.16,110,90,-45.6);w.wade=-.5;
   w.legRing=add(g,new THREE.TorusGeometry(.3,.035,6,24),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.7}),0,.17,0,{r:[PI/2,0,0],cs:false});w.legRing.visible=false;addPet(w,'cat','까망이','#3A3634',-6,3.6,[-13,13,1.4,4.4]);const teu=grp(g,12.6,0,3.9);for(let i=0;i<7;i++)add(teu,G.cyl(.13,.13,2.6,8),'#8A6A44',0,.15,-.48+i*.16,{r:[0,0,PI/2]});rod(teu,V3(0,.3,0),V3(0,1.5,0),.04,'#6B4A2E');colBox(w,11.3,13.9,3.3,4.5);w.nodes.push({k:'info',x:12.4,z:2.6,h:1.8,l:'테우 살펴보기',s:'테우는 통나무 여러 개를 엮어 만든 제주 전통 뗏목이여. 가까운 바다에서 자리돔을 잡거나 해초를 실어 나를 때 썼단다.'});
   const sb=[];for(let i=0;i<70;i++)sb.push([-16+pr(i*7)*32,-.05,-1-pr(i*7+1)*6,[.2+pr(i)*.4,.08,.2+pr(i+2)*.3],pr(i+3)*3,0,0,pr(i+4)<.5?'#8E8A70':'#6E6A5A']);inst(g,ICO1,sb,'#ffffff',true,false);
+  squidLine(g,-12.8,-10.2,3.9);colC(w,-12.8,3.9,.25);colC(w,-10.2,3.9,.25);
   add(g,HEMI,'#6A8A72',-14,0,-55,{s:[5,1.6,3],cs:false});
   const rk=[];for(let i=0;i<60;i++){const x=-15+pr(i*4)*30,z=.6+pr(i*4+1)*4.6;if(Math.abs(z-3.2)<.6&&Math.abs(x-10)<2)continue;rk.push([x,.08,z,[.25+pr(i)*.35,.15+pr(i+1)*.2,.25+pr(i+2)*.3],pr(i+3)*3,pr(i+4),0,STC[i%4]])}inst(g,ICO1,rk,'#ffffff',true);
   for(let i=0;i<10;i++){const a=i/10*PI*2;add(g,ICO1,STC[i%4],10+Math.cos(a)*1.1,.2,3.3+Math.sin(a)*.55,{flat:true,s:[.32,.28,.26],r:[i,i*2,0]})}colC(w,10,3.3,1.1);
@@ -929,7 +941,7 @@ function build(id){
   if(night){add(g,G.sph(3,20,14),new THREE.MeshBasicMaterial({color:'#FFF3C4',fog:false}),30,26,-90,{cs:false});const st=[];for(let i=0;i<120;i++)st.push([-80+pr(i)*160,10+pr(i+1)*40,-95,.12+pr(i+2)*.15,0,0,0,'#FFFFFF']);inst(g,SPH1,st,'#FFFFFF',false,false)}
   else add(g,G.cyl(5,7.5,3.6,24),'#6E8E72',-18,-.6,-60,{cs:false});
  }
- if(['home','field','ranch','forest','market'].includes(r.t))edgeDetail(w,r);w.sway=BSW;w.grounds=BGR.filter(m=>m.material.emissive);if(!w.fixed&&!w.indoor&&r.t!=='sea'&&r.t!=='boat')cloudShadows(w,r.t==='rock'?.2:.04);WORLDS[id]=w;return w;
+ addBirds(w,r);if(['home','field','ranch','forest','market'].includes(r.t))edgeDetail(w,r);w.sway=BSW;w.grounds=BGR.filter(m=>m.material.emissive);if(!w.fixed&&!w.indoor&&r.t!=='sea'&&r.t!=='boat')cloudShadows(w,r.t==='rock'?.2:.04);WORLDS[id]=w;return w;
 }
 function poolNode(w){const g=grp(w.g);const rings=[0,1].map(i=>add(g,RING,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.7,side:THREE.DoubleSide}),0,.2,0,{r:[-PI/2,0,0],s:.3,cs:false}));[-.12,.12].forEach((x,i)=>add(g,G.sph(.09,10,8),'#3A3632',x,.12,i*.08,{s:[1,.8,1]}));const n={k:'pool',id:'보말',g,rings,on:true,t:0};placePool(n);return n}
 function placePool(n){n.x=-12+Math.random()*24;n.z=-3.3+Math.random()*2.3;n.g.position.set(n.x,0,n.z)}
@@ -1217,12 +1229,37 @@ const DIAL=[['몬딱','모두, 전부'],['낭푼','양푼. 넓고 큰 그릇'],[
 const DIALU=[];DIAL.forEach(d=>{if(!DIALU.some(x=>x[1]===d[1]))DIALU.push(d)});
 function dialIn(s){if(!s)return[];const out=[];for(const d of DIAL){if(s.includes(d[0])&&!out.some(x=>x[1]===d[1]))out.push(d)}return out.slice(0,3)}
 function dialSee(s){const L=dialIn(s);S.dial=S.dial||{};let n=0;L.forEach(d=>{if(!S.dial[d[1]]){S.dial[d[1]]=1;n++}});return L}
-let OPT={brief:false,easy:false,sfx:true};try{Object.assign(OPT,JSON.parse(localStorage.getItem('mondak-nangpun-opt')||'{}'))}catch(e){}
+let OPT={brief:false,easy:false,sfx:true,bgm:true};try{Object.assign(OPT,JSON.parse(localStorage.getItem('mondak-nangpun-opt')||'{}'))}catch(e){}
 /* 효과음: 소리 파일 없이 브라우저가 바로 만들어 내는 짧고 부드러운 소리 (설정에서 끌 수 있어요) */
-let AC=null;function acGet(){if(!OPT.sfx)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
-['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>{if(OPT.sfx)acGet()},{passive:true}));
+let AC=null;function acGet(){if(!OPT.sfx)return null;return acRaw()}
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>{if(OPT.sfx||OPT.bgm)acRaw()},{passive:true}));
 function tone(f,d=.12,type='sine',vol=.1,delay=0,f2){const a=acGet();if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 const SFX={stir:p=>tone(300+p*420,.09,'sine',.08,0,380+p*480),done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.1,i*.08)),coin:()=>{tone(988,.08,'square',.035);tone(1319,.2,'square',.035,.07)},open:()=>tone(520,.07,'sine',.05,0,700),lv:()=>[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.24,'triangle',.1,i*.1)),pop:()=>tone(660,.09,'sine',.07,0,1040)};
+/* 배경 소리: 제주 바람·파도·새소리·까마귀·갈매기·해녀 숨비소리와 가야금 느낌의 잔잔한 배경 음악.
+   모두 브라우저가 직접 만드는 소리예요. 배경 음악은 새로 지은 짧은 가락이에요 (실제 민요가 아니에요). */
+function acRaw(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function tn(f,d,type,vol,delay=0,f2,lp){const a=AC;if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0006,t+d);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(AMB.out);o.start(t);o.stop(t+d+.05)}catch(e){}}
+let AMB=null;
+function ambInit(a){const len=a.sampleRate*3,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}
+ const out=a.createGain();out.gain.value=1;out.connect(a.destination);
+ const mk=(type,f,q)=>{const s=a.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=.8+Math.random()*.4;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(out);s.start();return{fl,g}};
+ AMB={out,wind:mk('bandpass',450,.7),wave:mk('lowpass',650,.4),rain:mk('highpass',1500,.3),nt:{bird:2,crow:6,gull:3,sumbi:12,cricket:0,horse:15},next:0,i:0}}
+function sumbi(){const a=AC,t=a.currentTime,o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();o.type='sine';o.frequency.setValueAtTime(1350,t);o.frequency.linearRampToValueAtTime(2050,t+.4);o.frequency.exponentialRampToValueAtTime(1250,t+1.4);v.frequency.value=6;vg.gain.value=22;v.connect(vg);vg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.028,t+.25);g.gain.exponentialRampToValueAtTime(.0006,t+1.5);o.connect(g);g.connect(AMB.out);o.start(t);v.start(t);o.stop(t+1.6);v.stop(t+1.6)}
+const MEL=[4,-1,3,2,3,-1,1,-1,2,3,4,5,4,-1,-1,-1,5,-1,4,3,2,-1,3,-1,1,2,1,0,1,-1,-1,-1],SCL=[392,440,523,587,659,784,880],BAS=[196,220,262,196];
+function updAmb(dt){if(!AC||AC.state!=='running')return;if(!AMB)ambInit(AC);const on=OPT.bgm,now=AC.currentTime,r=(mode==='title'||!world)?{t:'home'}:region(),t=r.t,out=t!=='kitchen',coast=['rock','sea','boat'].includes(t),night=!!(world&&world.night),rain=!!(ENV&&ENV.kind==='rain'),windy=!!((ENV&&ENV.windy)||windT>0);
+ const set=(n,v,f)=>{n.g.gain.setTargetAtTime(v,now,.5);if(f)n.fl.frequency.setTargetAtTime(f,now,.6)};
+ set(AMB.wind,on&&out?(coast?.045:t==='ranch'?.055:.03)*(windy?2.2:1)*(.55+.45*Math.sin(time*.23)*Math.sin(time*.37+1)):0,380+240*Math.sin(time*.31));
+ set(AMB.wave,on&&coast?(t==='sea'?.06:.11)*(.3+.7*Math.pow(Math.max(0,Math.sin(time*.85)),2)):0);
+ set(AMB.rain,on&&out&&rain?.05:0);
+ if(!on)return;const n=AMB.nt;for(const k in n)n[k]-=dt;
+ if(out&&!coast&&!night&&!rain&&n.bird<=0){n.bird=1.5+Math.random()*4;const f=2800+Math.random()*900;tn(f,.07,'sine',.02,0,f*1.3);tn(f*1.1,.06,'sine',.016,.1,f*.8)}
+ if(out&&!coast&&!night&&t!=='forest'&&n.crow<=0){n.crow=14+Math.random()*16;for(let k=0;k<2;k++)tn(560,.22,'sawtooth',.018,k*.32,380,900)}
+ if(coast&&!night&&n.gull<=0){n.gull=5+Math.random()*8;for(let k=0;k<3;k++)tn(1500-k*80,.28,'triangle',.022,k*.24,900)}
+ if((t==='rock'||t==='sea')&&n.sumbi<=0){n.sumbi=22+Math.random()*20;sumbi()}
+ if(t==='ranch'&&n.horse<=0){n.horse=25+Math.random()*20;tn(700,.9,'sawtooth',.014,0,420,1200)}
+ if(night&&n.cricket<=0){n.cricket=.6+Math.random()*.8;for(let k=0;k<3;k++)tn(4300,.03,'sine',.012,k*.06)}
+ /* 배경 음악: 가야금처럼 튕기는 소리로 천천히 */
+ if(AMB.next<now)AMB.next=now+.1;while(AMB.next<now+.25){const st=AMB.i%32,m=MEL[st],dl=AMB.next-now;if(m>=0){const f=SCL[m];tn(f*.985,.9,'triangle',.022,dl,f,2400)}if(st%8===0)tn(BAS[(st/8)|0],1.6,'sine',.02,dl);AMB.i++;AMB.next+=.42}}
 function saveOpt(){try{localStorage.setItem('mondak-nangpun-opt',JSON.stringify(OPT))}catch(e){}}
 /* 큐카드 '더 보기' 이야기와 제철 (초안) */
 const MORE={
@@ -1712,7 +1749,7 @@ function updOv(dt){const o=ov,t=o.type;
  if(t==='talk'&&(o.shown||0)<o.s.length&&OK()){o.shown=o.s.length;return}
  if(t==='talk'||t==='lv'||t==='suit'||t==='tool'||t==='event'){if(OK()||hit('Escape'))ov=null;return}
  if(t==='card'){if(hit('ArrowRight')||hit('ArrowLeft')||hit('Tab'))o.more=!o.more;else if(OK()||hit('Escape'))ov=o.back||null;return}
- if(t==='settings'){const NS=6;if(hit('ArrowUp'))o.sel=(o.sel+NS-1)%NS;if(hit('ArrowDown'))o.sel=(o.sel+1)%NS;const lr=hit('ArrowLeft')||hit('ArrowRight');if(o.sel===1&&lr){const L=WXOPT.length,d=pressed.has('ArrowLeft')?-1:1;wxPref=(WXOPT.indexOf(wxPref)+d+L)%L;wxPref=WXOPT[wxPref];try{localStorage.setItem(KEY+'-wx',wxPref)}catch(e){}envDirty=true}if(o.sel>=2&&o.sel<=4&&(lr||OK())){const k=['brief','easy','sfx'][o.sel-2];OPT[k]=!OPT[k];saveOpt();if(k==='sfx'&&OPT.sfx)SFX.pop();return}if(hit('Escape'))ov=null;if(OK()&&(o.sel===0||o.sel===5)){pressAt=time;if(o.sel===0){try{localStorage.removeItem(KEY)}catch(e){}hasSave=false;toast('저장 데이터를 지웠어요.')}ov=null}return}
+ if(t==='settings'){const NS=7;if(hit('ArrowUp'))o.sel=(o.sel+NS-1)%NS;if(hit('ArrowDown'))o.sel=(o.sel+1)%NS;const lr=hit('ArrowLeft')||hit('ArrowRight');if(o.sel===1&&lr){const L=WXOPT.length,d=pressed.has('ArrowLeft')?-1:1;wxPref=(WXOPT.indexOf(wxPref)+d+L)%L;wxPref=WXOPT[wxPref];try{localStorage.setItem(KEY+'-wx',wxPref)}catch(e){}envDirty=true}if(o.sel>=2&&o.sel<=5&&(lr||OK())){const k=['brief','easy','sfx','bgm'][o.sel-2];OPT[k]=!OPT[k];saveOpt();if(k==='sfx'&&OPT.sfx)SFX.pop();return}if(hit('Escape'))ov=null;if(OK()&&(o.sel===0||o.sel===6)){pressAt=time;if(o.sel===0){try{localStorage.removeItem(KEY)}catch(e){}hasSave=false;toast('저장 데이터를 지웠어요.')}ov=null}return}
  if(t==='pause'){if(hit('ArrowUp'))o.sel=(o.sel+2)%3;if(hit('ArrowDown'))o.sel=(o.sel+1)%3;if(hit('Escape'))ov=null;
   if(OK()){pressAt=time;if(o.sel===0)ov=null;else if(o.sel===1){save();toast('저장했어요!');ov=null}else{save();hasSave=true;tSel=1;ov=null;mode='title'}}return}
  if(t==='eat')return updEatOv(o);if(t==='shop')return updShop(o);if(t==='bag')return updBag(o);if(t==='map')return updMap(o);if(t==='market')return updMarket(o);if(t==='book')return updBook(o);if(t==='cook')return updCook(o,dt);
@@ -1731,8 +1768,8 @@ function drawOvBody(o){const t=o.type;
  if(t==='suit'){panel(320,486,640,140,28);pill('해녀 삼춘',356,494,18,'#2B2D35');T('깊은 바다는 해녀복(물옷)으로 갈아입고 들어가요!',640,548,23,'#4A3423','center');T('테왁을 챙기고, 물거품이 올라오는 곳에서 물질해요.',640,586,17,'#8C6A4A','center');T('Enter 확인',934,610,15,'#8C6A4A','right')}
  if(t==='tool'){const D=TOOLS[o.id];dim(.5);panel(300,140,680,440,32);pill('할망 정지 도구',336,180,16,'#7A4A26');T(o.id,640,240,56,O,'center');pill(`표준어로는 "${D.std}"`,640,300,18,'#9A6A3E',CR,'center');wrapT(D.d,350,360,580,22,34,'#4A3423');T('※ 설명은 확인 중인 초안이에요',640,515,15,'#8C6A4A','center');T('Enter 닫기',640,548,16,'#8C6A4A','center')}
  if(t==='settings'){dim();panel(380,130,520,520,32);T('설정',640,176,34,O,'center');T('조작: 방향키 이동 · Space 하기 · B 구덕 · E 먹기 · Tab 지도 · Esc 메뉴',640,216,15,'#4A3423','center');
-  ['저장 데이터 지우기',`날씨 연출: ${WXPN[wxPref]}`,`음식·방언 설명: ${OPT.brief?'간단히':'자세히'}`,`요리 미니게임: ${OPT.easy?'쉬움':'보통'}`,`효과음: ${OPT.sfx?'켜기':'끄기'}`,'닫기'].forEach((s,i)=>menuBtn('set'+i,460,236+i*58,360,48,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;if(i===0||i===5)pressed.add('Enter');else pressed.add('ArrowRight')}));
-  T(['저장된 게임을 처음부터 다시 시작해요','실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요',OPT.brief?'간단히: 큐카드 팝업·말풀이·이름 풀이를 줄여요 (도감에선 볼 수 있어요)':'자세히: 큐카드와 방언 말풀이를 함께 보여 줘요','쉬움: 양푼을 덜 저어도 완성돼요','젓기·완성·동전·레벨업 때 짧은 효과음이 나요','설정은 이 기기에 저장돼요'][o.sel],640,604,14,'#8C6A4A','center');if(o.sel>=1&&o.sel<=4){const yy=260+o.sel*58;T('◀',476,yy,18,'#FFF1D6','center');T('▶',804,yy,18,'#FFF1D6','center')}}
+  ['저장 데이터 지우기',`날씨 연출: ${WXPN[wxPref]}`,`음식·방언 설명: ${OPT.brief?'간단히':'자세히'}`,`요리 미니게임: ${OPT.easy?'쉬움':'보통'}`,`효과음: ${OPT.sfx?'켜기':'끄기'}`,`제주 배경 소리·음악: ${OPT.bgm?'켜기':'끄기'}`,'닫기'].forEach((s,i)=>menuBtn('set'+i,460,232+i*52,360,44,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;if(i===0||i===6)pressed.add('Enter');else pressed.add('ArrowRight')}));
+  T(['저장된 게임을 처음부터 다시 시작해요','실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요',OPT.brief?'간단히: 큐카드 팝업·말풀이·이름 풀이를 줄여요 (도감에선 볼 수 있어요)':'자세히: 큐카드와 방언 말풀이를 함께 보여 줘요','쉬움: 양푼을 덜 저어도 완성돼요','젓기·완성·동전·레벨업 때 짧은 효과음이 나요','바람·파도·새소리·해녀 숨비소리와 잔잔한 가야금 가락이 흘러요','설정은 이 기기에 저장돼요'][o.sel],640,614,14,'#8C6A4A','center');if(o.sel>=1&&o.sel<=5){const yy=254+o.sel*52;T('◀',476,yy,18,'#FFF1D6','center');T('▶',804,yy,18,'#FFF1D6','center')}}
  if(t==='pause'){dim();panel(460,180,360,360,32);T('잠깐 쉬기',640,232,34,O,'center');['계속하기','저장하기','저장하고 타이틀로'].forEach((s,i)=>menuBtn('pz'+i,510,280+i*76,260,56,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;pressed.add('Enter')}))}
  if(t==='eat')drawEatOv(o);if(t==='shop')drawShop(o);if(t==='bag')drawBag(o);if(t==='map')drawMap(o);if(t==='market')drawMarket(o);if(t==='book')drawBook(o);if(t==='cook')drawCook(o);
 }
@@ -1935,7 +1972,7 @@ function drawCook(o){dim(.55);T('낭푼 정지',640,50,38,'#FFFFFF','center',O,8
 function resize(){nm.style.fontSize=(wrap.clientWidth/1280*22)+'px'}addEventListener('resize',resize);resize();
 let last=performance.now();
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;lastDt=dt;
+ const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;lastDt=dt;try{updAmb(dt)}catch(e){}
  toasts.forEach(t=>t.t-=dt);toasts=toasts.filter(t=>t.t>0);floats.forEach(f=>f.t-=dt);floats=floats.filter(f=>f.t>0);
  c.clearRect(0,0,W,H);HZ=[];envTick();
  try{
