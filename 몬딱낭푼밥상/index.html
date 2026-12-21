@@ -1075,7 +1075,7 @@ function giveItem(id,x,y,z){SFX.pop();
  save();return true;
 }
 function startAct(k,dur,n,extra){P.act=Object.assign({k,t:0,dur,n},extra||{});if(n&&n.x!==undefined)P.ry=Math.atan2(n.x-P.x,n.z-P.z)}
-function updAct(dt){const a=P.act,n=a.n,sc=world.sc;a.t+=dt;
+function updAct(dt){const a=P.act,n=a.n,sc=world.sc;a.t+=dt;actSnd(a,dt);
  if(a.k==='splash'&&a.t>.18&&!a.did){a.did=1;splash(sc,n.x,.2,n.z,18);float3(n.x,1.4,n.z,'첨벙!','#1F6FA8')}
  if(a.k==='pull'&&a.t>.3&&!a.did){a.did=1;dirt(sc,n.x,.35,n.z,n.rock?'#DDF4FF':'#8A6040')}
  if(a.k==='dive'){if(a.t>.05&&!a.d1){a.d1=1;splash(sc,P.x,0,P.z,16);float3(P.x,1.6,P.z,'풍덩!','#1F6FA8')}if(a.t>.35&&a.t<1.1&&Math.random()<.4)puff(sc,P.x+(Math.random()-.5)*.4,0,P.z+(Math.random()-.5)*.4,{s:.06,vy:.3,life:.5});if(a.t>1.1&&!a.d2){a.d2=1;splash(sc,P.x,0,P.z,14)}}
@@ -1235,31 +1235,122 @@ let AC=null;function acGet(){if(!OPT.sfx)return null;return acRaw()}
 ['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>{if(OPT.sfx||OPT.bgm)acRaw()},{passive:true}));
 function tone(f,d=.12,type='sine',vol=.1,delay=0,f2){const a=acGet();if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 const SFX={stir:p=>tone(300+p*420,.09,'sine',.08,0,380+p*480),done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.1,i*.08)),coin:()=>{tone(988,.08,'square',.035);tone(1319,.2,'square',.035,.07)},open:()=>tone(520,.07,'sine',.05,0,700),lv:()=>[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.24,'triangle',.1,i*.1)),pop:()=>tone(660,.09,'sine',.07,0,1040)};
-/* 배경 소리: 제주 바람·파도·새소리·까마귀·갈매기·해녀 숨비소리와 가야금 느낌의 잔잔한 배경 음악.
-   모두 브라우저가 직접 만드는 소리예요. 배경 음악은 새로 지은 짧은 가락이에요 (실제 민요가 아니에요). */
+/* 배경 소리와 음악: 장소마다 다른 가락과 주변 소리(바람·파도·새·장터 소리·불 타는 소리 등).
+   모두 브라우저가 직접 만드는 소리예요. 가락은 새로 지은 짧은 곡이에요 (실제 민요가 아니에요). */
 function acRaw(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
-function tn(f,d,type,vol,delay=0,f2,lp){const a=AC;if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0006,t+d);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(AMB.out);o.start(t);o.stop(t+d+.05)}catch(e){}}
-let AMB=null;
+let AMB=null,NZB=null;
+function nzBuf(a){if(!NZB){const len=a.sampleRate*2,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;NZB=b}return NZB}
+/* 가락 음 하나 (dest를 주면 그쪽으로, 아니면 주변 소리 통로로) */
+function tn(f,d,type,vol,delay=0,f2,lp,dest){const a=AC;if(!a||!AMB)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0006,t+d);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(dest||AMB.out);o.start(t);o.stop(t+d+.05)}catch(e){}}
+/* 바스락·첨벙 같은 잡음 소리 (dest가 없으면 효과음으로 바로 내보내요) */
+function nz(dur,vol,type,f,f2,q,delay=0,dest,att){const a=AC;if(!a)return;try{const t=a.currentTime+delay,s=a.createBufferSource();s.buffer=nzBuf(a);s.playbackRate.value=.9+Math.random()*.2;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||1;const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(att||.006));g.gain.exponentialRampToValueAtTime(.0005,t+dur);s.connect(fl);fl.connect(g);g.connect(dest||a.destination);s.start(t,Math.random()*1.4);s.stop(t+dur+.05)}catch(e){}}
 function ambInit(a){const len=a.sampleRate*3,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}
  const out=a.createGain();out.gain.value=1;out.connect(a.destination);
+ const mus=a.createGain();mus.gain.value=0;mus.connect(out);
+ const dly=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dly.delayTime.value=.34;fb.gain.value=.32;wet.gain.value=0;mus.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(out);
  const mk=(type,f,q)=>{const s=a.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=.8+Math.random()*.4;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(out);s.start();return{fl,g}};
- AMB={out,wind:mk('bandpass',450,.7),wave:mk('lowpass',650,.4),rain:mk('highpass',1500,.3),nt:{bird:2,crow:6,gull:3,sumbi:12,cricket:0,horse:15},next:0,i:0}}
+ AMB={out,mus,wet,wind:mk('bandpass',450,.7),wave:mk('lowpass',650,.4),rain:mk('highpass',1500,.3),crowd:mk('bandpass',520,.9),leaf:mk('highpass',2600,.5),under:mk('lowpass',170,.6),lap:mk('bandpass',900,.6),
+  nt:{bird:2,crow:6,gull:3,sumbi:12,cricket:0,horse:15,fire:0,pot:1,bell:6,coin:4,pig:5,clop:9,kkwong:10,peck:8,cuckoo:5,owl:6,bub:1,creak:3,frog:2},song:null,sw:0,next:0,i:0}}
 function sumbi(){const a=AC,t=a.currentTime,o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();o.type='sine';o.frequency.setValueAtTime(1350,t);o.frequency.linearRampToValueAtTime(2050,t+.4);o.frequency.exponentialRampToValueAtTime(1250,t+1.4);v.frequency.value=6;vg.gain.value=22;v.connect(vg);vg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.028,t+.25);g.gain.exponentialRampToValueAtTime(.0006,t+1.5);o.connect(g);g.connect(AMB.out);o.start(t);v.start(t);o.stop(t+1.6);v.stop(t+1.6)}
-const MEL=[4,-1,3,2,3,-1,1,-1,2,3,4,5,4,-1,-1,-1,5,-1,4,3,2,-1,3,-1,1,2,1,0,1,-1,-1,-1],SCL=[392,440,523,587,659,784,880],BAS=[196,220,262,196];
-function updAmb(dt){if(!AC||AC.state!=='running')return;if(!AMB)ambInit(AC);const on=OPT.bgm,now=AC.currentTime,r=(mode==='title'||!world)?{t:'home'}:region(),t=r.t,out=t!=='kitchen',coast=['rock','sea','boat'].includes(t),night=!!(world&&world.night),rain=!!(ENV&&ENV.kind==='rain'),windy=!!((ENV&&ENV.windy)||windT>0);
+function creak(dest){tn(85+Math.random()*30,.55,'sawtooth',.012,0,140,650,dest);tn(120,.4,'sawtooth',.006,.25,95,500,dest)}
+/* 악기: 가야금·대금(피리)·종·오르골·퉁기는 소리·휘파람·잔잔한 바탕음 */
+const INST={
+ gayageum:(f,dl)=>tn(f*.985,.9,'triangle',.022,dl,f,2400,AMB.mus),
+ flute:(f,dl,s)=>{tn(f,s.step*1.8,'sine',.02,dl,f*1.004,0,AMB.mus);tn(f*2,s.step*.9,'sine',.003,dl,0,0,AMB.mus);nz(.08,.004,'bandpass',f*2,0,3,dl,AMB.mus)},
+ bell:(f,dl)=>{tn(f,1.9,'sine',.016,dl,0,0,AMB.mus);tn(f*2.76,.55,'sine',.005,dl,0,0,AMB.mus)},
+ box:(f,dl)=>{tn(f*2,.8,'sine',.014,dl,0,0,AMB.mus);tn(f*4,.25,'sine',.004,dl,0,0,AMB.mus)},
+ pluck:(f,dl)=>tn(f,.38,'triangle',.022,dl,f*.995,1900,AMB.mus),
+ whistle:(f,dl,s)=>{tn(f*2,s.step*1.4,'sine',.014,dl,f*2.01,0,AMB.mus);tn(f*2.01,s.step*.8,'square',.002,dl,0,1400,AMB.mus)},
+ pad:(f,dl,s)=>{tn(f,s.step*5,'sine',.014,dl,0,0,AMB.mus);tn(f*1.5,s.step*4,'sine',.005,dl+.2,0,0,AMB.mus)},
+ bass:(f,dl)=>tn(f,1.6,'sine',.02,dl,0,0,AMB.mus),
+ thump:(f,dl)=>tn(f,.3,'triangle',.022,dl,f*.98,600,AMB.mus)
+};
+/* 장단: 오일장 장구, 밭 흔들개, 목장 말발굽 */
+const PERC={
+ janggu:(st,dl)=>{const p=st%8;if(p===0||p===5)tn(105,.22,'sine',.04,dl,62,0,AMB.mus);if(p===2||p===3||p===6||p===7)nz(.04,.02,'bandpass',3400,0,2.5,dl,AMB.mus)},
+ shaker:(st,dl)=>{nz(st%2?.06:.04,st%2?.012:.006,'highpass',6500,0,.7,dl,AMB.mus)},
+ clop:(st,dl)=>{if(st%2===0)tn(st%4?620:760,.06,'triangle',.014,dl,0,0,AMB.mus)},
+ drop:(st,dl)=>{if(st%16===8)tn(700,.12,'sine',.01,dl,1400,0,AMB.mus)}
+};
+const SONGS={
+ home:{inst:'gayageum',step:.42,scl:[392,440,523,587,659,784,880],mel:[4,-1,3,2,3,-1,1,-1,2,3,4,5,4,-1,-1,-1,5,-1,4,3,2,-1,3,-1,1,2,1,0,1,-1,-1,-1],bas:[196,220,262,196],bar:8},
+ kitchen:{inst:'box',step:.5,scl:[262,294,330,392,440,523],mel:[2,-1,4,-1,3,-1,1,-1,2,-1,4,5,4,-1,-1,-1,3,-1,2,-1,1,-1,2,-1,0,-1,1,2,0,-1,-1,-1],bas:[131,110,147,131],bar:8,echo:.18},
+ field:{inst:'pluck',step:.28,scl:[392,440,494,587,659,784,880],mel:[0,2,4,2,5,4,2,-1,3,4,3,1,2,-1,0,-1,4,5,6,5,4,2,4,-1,3,2,1,2,0,-1,-1,-1],bas:[196,247,220,196],bar:8,perc:'shaker'},
+ ranch:{inst:'whistle',step:.3,scl:[349,392,440,523,587,698,784],mel:[0,-1,2,3,4,-1,3,2,1,-1,2,-1,0,-1,-1,-1,3,-1,4,5,6,-1,5,4,3,-1,4,2,3,-1,-1,-1],bas:[175,262,196,262],bar:4,bi:'thump',perc:'clop'},
+ forest:{inst:'flute',step:.6,scl:[440,523,587,659,784,880,1047],mel:[3,-1,-1,4,2,-1,-1,-1,1,-1,2,-1,0,-1,-1,-1,4,-1,5,-1,4,3,-1,-1,2,-1,3,1,-1,-1,-1,-1],bas:[220,175,196,165],bar:8,bi:'pad',echo:.25},
+ market:{inst:'pluck',step:.25,scl:[294,330,370,440,494,587,659,740],mel:[3,3,5,-1,4,3,1,-1,2,3,4,-1,3,-1,-1,-1,5,6,7,6,5,3,4,-1,3,2,1,2,0,-1,-1,-1],bas:[147,220,196,147],bar:8,bi:'thump',perc:'janggu'},
+ rock:{inst:'flute',step:.42,scl:[523,587,659,784,880,1047],mel:[2,-1,3,4,-1,3,2,-1,1,-1,2,-1,0,-1,-1,-1,3,-1,4,5,4,-1,3,-1,2,1,2,-1,-1,-1,-1,-1],bas:[262,220,196,262],bar:8,echo:.2},
+ shallow:{inst:'bell',step:.45,scl:[392,440,523,587,659,784,880,1047],mel:[0,2,4,7,-1,4,2,-1,1,3,5,6,-1,5,3,-1,0,2,4,6,-1,5,4,-1,3,1,2,0,-1,-1,-1,-1],bas:[196,175,220,196],bar:8,bi:'pad',echo:.35},
+ deep:{inst:'pad',step:1.1,scl:[110,131,147,165,196,220],mel:[0,-1,-1,-1,3,-1,-1,-1,2,-1,-1,-1,4,-1,1,-1],bas:[55,65],bar:8,echo:.4,perc:'drop'},
+ far:{inst:'pluck',step:.3,scl:[294,330,392,440,494,587,659],mel:[2,-1,4,3,-1,2,1,-1,2,0,-1,-1,4,-1,5,6,-1,5,4,-1,3,2,-1,-1],bas:[147,196,147],bar:6,bi:'bass',echo:.15},
+ night:{inst:'bell',step:.7,scl:[220,262,294,330,392,440,523],mel:[4,-1,3,-1,2,-1,-1,-1,1,-1,2,-1,0,-1,-1,-1,5,-1,4,-1,3,-1,4,-1,2,-1,-1,-1,-1,-1,-1,-1],bas:[110,98,131,110],bar:8,bi:'pad',echo:.4}
+};
+function updAmb(dt){if(!AC||AC.state!=='running')return;if(!AMB)ambInit(AC);const on=OPT.bgm,now=AC.currentTime,ttl=mode==='title'||!world,r=ttl?{t:'home',id:'home'}:region(),t=r.t,out=t!=='kitchen',coast=['rock','sea','boat'].includes(t),deep=t==='sea'&&r.d>=1,night=!!(world&&world.night),rain=!!(ENV&&ENV.kind==='rain'),windy=!!((ENV&&ENV.windy)||windT>0);
+ AMB.out.gain.setTargetAtTime(on?1:0,now,.3);
  const set=(n,v,f)=>{n.g.gain.setTargetAtTime(v,now,.5);if(f)n.fl.frequency.setTargetAtTime(f,now,.6)};
- set(AMB.wind,on&&out?(coast?.045:t==='ranch'?.055:.03)*(windy?2.2:1)*(.55+.45*Math.sin(time*.23)*Math.sin(time*.37+1)):0,380+240*Math.sin(time*.31));
- set(AMB.wave,on&&coast?(t==='sea'?.06:.11)*(.3+.7*Math.pow(Math.max(0,Math.sin(time*.85)),2)):0);
- set(AMB.rain,on&&out&&rain?.05:0);
+ set(AMB.wind,out&&!deep?(coast?.045:t==='ranch'||t==='forest'?.055:.03)*(windy?2.2:1)*(.55+.45*Math.sin(time*.23)*Math.sin(time*.37+1)):0,380+240*Math.sin(time*.31));
+ set(AMB.wave,coast&&!deep?(t==='sea'?.05:t==='boat'?.08:.11)*(.3+.7*Math.pow(Math.max(0,Math.sin(time*.85)),2)):0);
+ set(AMB.rain,out&&rain&&!deep?.05:0);
+ set(AMB.crowd,t==='market'?.07*(.65+.35*Math.sin(time*.7)*Math.sin(time*1.3+2)):0,480+180*Math.sin(time*.9));
+ set(AMB.leaf,t==='forest'?.028*(.45+.55*Math.pow(Math.sin(time*.4),2)):(t==='home'||t==='field')&&windy?.014:0);
+ set(AMB.under,deep?.16:0);
+ set(AMB.lap,(t==='sea'&&!deep)||t==='boat'?.05*(.35+.65*Math.pow(Math.max(0,Math.sin(time*1.7)),2)):0,700+300*Math.sin(time*1.1));
  if(!on)return;const n=AMB.nt;for(const k in n)n[k]-=dt;
- if(out&&!coast&&!night&&!rain&&n.bird<=0){n.bird=1.5+Math.random()*4;const f=2800+Math.random()*900;tn(f,.07,'sine',.02,0,f*1.3);tn(f*1.1,.06,'sine',.016,.1,f*.8)}
- if(out&&!coast&&!night&&t!=='forest'&&n.crow<=0){n.crow=14+Math.random()*16;for(let k=0;k<2;k++)tn(560,.22,'sawtooth',.018,k*.32,380,900)}
- if(coast&&!night&&n.gull<=0){n.gull=5+Math.random()*8;for(let k=0;k<3;k++)tn(1500-k*80,.28,'triangle',.022,k*.24,900)}
+ const land=out&&!coast;
+ if(land&&!night&&!rain&&t!=='market'&&n.bird<=0){n.bird=(t==='forest'?.8:1.5)+Math.random()*4;const f=2800+Math.random()*900;tn(f,.07,'sine',.02,0,f*1.3);tn(f*1.1,.06,'sine',.016,.1,f*.8)}
+ if(land&&!night&&t!=='forest'&&t!=='market'&&n.crow<=0){n.crow=14+Math.random()*16;for(let k=0;k<2;k++)tn(560,.22,'sawtooth',.018,k*.32,380,900)}
+ if(coast&&!deep&&!night&&n.gull<=0){n.gull=5+Math.random()*8;for(let k=0;k<3;k++)tn(1500-k*80,.28,'triangle',.022,k*.24,900)}
  if((t==='rock'||t==='sea')&&n.sumbi<=0){n.sumbi=22+Math.random()*20;sumbi()}
  if(t==='ranch'&&n.horse<=0){n.horse=25+Math.random()*20;tn(700,.9,'sawtooth',.014,0,420,1200)}
- if(night&&n.cricket<=0){n.cricket=.6+Math.random()*.8;for(let k=0;k<3;k++)tn(4300,.03,'sine',.012,k*.06)}
- /* 배경 음악: 가야금처럼 튕기는 소리로 천천히 */
- if(AMB.next<now)AMB.next=now+.1;while(AMB.next<now+.25){const st=AMB.i%32,m=MEL[st],dl=AMB.next-now;if(m>=0){const f=SCL[m];tn(f*.985,.9,'triangle',.022,dl,f,2400)}if(st%8===0)tn(BAS[(st/8)|0],1.6,'sine',.02,dl);AMB.i++;AMB.next+=.42}}
+ if(t==='ranch'&&n.pig<=0){n.pig=6+Math.random()*9;const c=2+(Math.random()*2|0);for(let k=0;k<c;k++){tn(130+Math.random()*30,.12,'sawtooth',.02,k*.16,95,520);nz(.1,.012,'bandpass',400,0,2,k*.16,AMB.out)}}
+ if(t==='ranch'&&n.clop<=0){n.clop=14+Math.random()*12;for(let k=0;k<6;k++)tn(k%2?520:600,.05,'triangle',.012,k*.19)}
+ if(t==='field'&&!night&&n.kkwong<=0){n.kkwong=18+Math.random()*18;for(let k=0;k<2;k++)tn(900,.14,'square',.009,k*.2,640,1600)}
+ if(t==='forest'&&!night&&n.peck<=0){n.peck=12+Math.random()*14;for(let k=0;k<9;k++)tn(1100,.03,'triangle',.014,k*.055)}
+ if(t==='forest'&&!night&&n.cuckoo<=0){n.cuckoo=9+Math.random()*10;tn(740,.32,'sine',.02,0,700);tn(587,.45,'sine',.02,.38,560)}
+ if(land&&night&&n.owl<=0){n.owl=9+Math.random()*9;tn(392,.4,'sine',.02,0,370);tn(392,.6,'sine',.018,.55,350)}
+ if(land&&night&&n.cricket<=0){n.cricket=.6+Math.random()*.8;for(let k=0;k<3;k++)tn(4300,.03,'sine',.012,k*.06)}
+ if((t==='field'||t==='home')&&rain&&n.frog<=0){n.frog=1.5+Math.random()*2;tn(300,.12,'square',.006,0,240,900);tn(320,.1,'square',.005,.16,250,900)}
+ if(t==='kitchen'){if(n.fire<=0){n.fire=.04+Math.random()*.22;nz(.02+Math.random()*.03,.02+Math.random()*.03,'highpass',2500+Math.random()*2500,0,.7,0,AMB.out)}if(n.pot<=0){n.pot=.25+Math.random()*.6;const f=160+Math.random()*120;tn(f,.09,'sine',.02,0,f*2.2)}}
+ if(t==='market'){if(n.bell<=0){n.bell=10+Math.random()*12;for(let k=0;k<3;k++){tn(1760,.3,'sine',.012,k*.13);tn(2350,.2,'sine',.005,k*.13)}}if(n.coin<=0){n.coin=5+Math.random()*7;tn(2600,.12,'sine',.008);tn(3300,.15,'sine',.006,.05)}}
+ if(deep&&n.bub<=0){n.bub=.6+Math.random()*1.8;const c=1+(Math.random()*3|0);for(let k=0;k<c;k++){const f=250+Math.random()*350;tn(f,.08,'sine',.018,k*.09,f*2.5)}}
+ if(t==='boat'&&n.creak<=0){n.creak=4+Math.random()*6;creak()}
+ /* 배경 음악: 장소가 바뀌면 살짝 줄였다가 그 장소의 가락으로 바꿔요 */
+ const key=ttl?'home':(SONGS[r.id]?r.id:'home');
+ if(AMB.song!==key){if(!AMB.sw){AMB.sw=now+.8;AMB.mus.gain.cancelScheduledValues(now);AMB.mus.gain.setTargetAtTime(0,now,.2)}else if(now>=AMB.sw){AMB.song=key;AMB.sw=0;AMB.i=0;AMB.next=now+.1;AMB.mus.gain.cancelScheduledValues(now);AMB.mus.gain.setTargetAtTime(1,now,.5);AMB.wet.gain.setTargetAtTime(SONGS[key].echo||0,now,.3)}return}
+ const sg=SONGS[key];if(AMB.next<now)AMB.next=now+.1;
+ while(AMB.next<now+.3){const st=AMB.i%sg.mel.length,m=sg.mel[st],dl=AMB.next-now;if(m>=0)INST[sg.inst](sg.scl[m],dl,sg);if(sg.bas&&st%sg.bar===0)INST[sg.bi||'bass'](sg.bas[((st/sg.bar)|0)%sg.bas.length],dl,sg);if(sg.perc)PERC[sg.perc](st,dl,sg);AMB.i++;AMB.next+=sg.step}}
+/* ===== 발소리: 밟는 땅에 따라 달라요 ===== */
+const STEP={
+ grass:()=>{nz(.14,.07,'highpass',3000,0,.7);nz(.1,.035,'bandpass',1300,0,1.2,.03)},
+ dirt:()=>{nz(.1,.12,'lowpass',950,320,.8);nz(.05,.03,'bandpass',2600,0,1.5,.012)},
+ stone:()=>{nz(.05,.075,'bandpass',2100,0,2.2);tone(135,.06,'sine',.06,0,90)},
+ rock:()=>{for(let i=0;i<3;i++)nz(.03,.055,'bandpass',2600+Math.random()*1900,0,3,i*.024)},
+ mud:()=>{nz(.17,.13,'lowpass',620,170,1.6);tone(95,.12,'sine',.05,.02,60)},
+ wood:()=>{tone(190,.08,'triangle',.06,0,120);nz(.05,.04,'bandpass',820,0,2)},
+ deck:()=>{tone(150,.1,'triangle',.07,0,100);nz(.06,.04,'bandpass',620,0,2);if(Math.random()<.15)creak(AC.destination)},
+ wade:()=>{nz(.3,.1,'bandpass',1700,380,1.2,0,0,.02);tone(700+Math.random()*350,.06,'sine',.03,.09,1450)},
+ swim:()=>{nz(.5,.14,'lowpass',3300,420,.8,0,0,.03);nz(.26,.06,'bandpass',1900,600,1.5,.12);for(let i=0;i<2;i++)tone(480+Math.random()*520,.05,'sine',.025,.2+i*.07,1250)}
+};
+function surf(r){if(r.t==='sea')return r.d>=1?'swim':'wade';if(world.wade!==undefined&&P.z<world.wade)return'wade';return{home:'grass',field:'dirt',ranch:'mud',forest:'grass',market:'stone',kitchen:'wood',rock:'rock',boat:'deck'}[r.t]||'dirt'}
+function stepSnd(r,dt,spd){if(!OPT.sfx||!acGet())return;const s=surf(r);P.st=(P.st||0)-dt;
+ if(spd>1){if(P.st<=0){P.st=s==='swim'?(running?.42:.6):s==='wade'?(running?.3:.42):Math.max(.2,Math.min(.42,1.45/spd));STEP[s]()}}
+ else if(s==='swim'||s==='wade'){if(P.st<=0){P.st=1.6+Math.random();nz(.5,.03,'lowpass',1100,350,.7,0,0,.1)}}
+ else P.st=Math.min(P.st,.05)}
+/* ===== 하는 일 소리: 빗자루·캐기·물질·낚시·나무 흔들기 ===== */
+function splashSnd(s){nz(.5*s,.15*Math.min(1.2,s),'lowpass',3500,400,.7,0,0,.01);nz(.3*s,.07,'bandpass',2200,700,1.3,.05);for(let i=0;i<3;i++)tone(450+Math.random()*600,.06,'sine',.03,.15+i*.08,1300)}
+function actSnd(a,dt){if(!OPT.sfx||!acGet())return;const k=a.k;a.sn=(a.sn||0)-dt;
+ if(k==='sweep'&&a.sn<=0){a.sn=.31;const hi=(a.sw=!a.sw);nz(.2,.09,'bandpass',hi?4200:2800,hi?1800:1300,1.1,0,0,.04);nz(.12,.03,'highpass',6000,0,.7,.03)}
+ if(k==='splash'&&a.t>.18&&!a.s1){a.s1=1;splashSnd(1)}
+ if(k==='pull'&&a.t>.3&&!a.s1){a.s1=1;if(a.n&&a.n.rock)nz(.3,.1,'bandpass',1500,500,1);else{nz(.32,.14,'lowpass',1400,250,.9);for(let i=0;i<4;i++)nz(.03,.04,'bandpass',2500,0,2,.05+i*.04)}tone(420,.1,'sine',.05,.28,760)}
+ if(k==='dive'){if(a.t>.05&&!a.s1){a.s1=1;splashSnd(1.4);tone(140,.5,'sine',.07,.05,55)}if(a.t>.35&&a.t<1.1&&a.sn<=0){a.sn=.12+Math.random()*.15;tone(350+Math.random()*500,.07,'sine',.03,0,1100)}if(a.t>1.1&&!a.s2){a.s2=1;splashSnd(.8)}}
+ if(k==='feed'&&a.t>.7&&!a.s1){a.s1=1;for(let i=0;i<4;i++)nz(.05,.07,'bandpass',1800+Math.random()*1200,0,2,i*.11)}
+ if(k==='shake'&&!a.s1){a.s1=1;nz(.9,.09,'highpass',2400,0,.6,0,0,.1);nz(.7,.04,'bandpass',900,0,.8,.1)}
+ if(k==='shake'&&a.t>=a.dur-.05&&!a.s2){a.s2=1;for(let i=0;i<3;i++)tone(170,.12,'sine',.08,.15+i*.12,90)}
+ if(k==='pick'&&a.t>.2&&!a.s1){a.s1=1;nz(.05,.09,'bandpass',3200,0,2);tone(600,.08,'sine',.05,.03,1000)}
+ if(k==='clover'&&!a.s1){a.s1=1;[1047,1319,1568,2093].forEach((f,i)=>tone(f,.4,'sine',.05,i*.07))}
+ if(k==='fish'){if(!a.s1){a.s1=1;nz(.35,.07,'bandpass',1400,4500,1.2)}if(a.ph!==a.lp){if(a.ph==='wait'){tone(520,.12,'sine',.06,0,190);nz(.15,.05,'lowpass',1500,400)}if(a.ph==='bite'){splashSnd(.6);tone(300,.15,'sine',.06,0,150)}a.lp=a.ph}}
+ if(k==='reel'){if(!a.s1){a.s1=1;splashSnd(.9)}if(a.sn<=0){a.sn=.05;nz(.02,.05,'bandpass',4200,0,4)}}
+}
 function saveOpt(){try{localStorage.setItem('mondak-nangpun-opt',JSON.stringify(OPT))}catch(e){}}
 /* 큐카드 '더 보기' 이야기와 제철 (초안) */
 const MORE={
@@ -1679,6 +1770,7 @@ function updPlay(dt){
  if(P.x>x1){if(ix>0&&r.ex&&r.ex.r)tryExit(r.ex.r,'r');P.x=x1}
  P.z=Math.max(z0,Math.min(z1,P.z));
  if(spd>1){P.dust-=dt;if(P.dust<=0){P.dust=(swim||wade?.12:.22)*(spd>5?.45:1);if(swim||wade){puff(world.sc,P.x+(Math.random()-.5)*.3,wade?.18:.02,P.z+(Math.random()-.5)*.3,{col:'#E6F8FF',vy:1.6,vx:(Math.random()-.5),g:7,s:.06,life:.5});if(Math.random()<.4)puff(world.sc,P.x,wade?.18:.02,P.z,{ring:true,s:.2,grow:1.2,life:.7})}else if(r.t!=='boat')puff(world.sc,P.x-P.vx*.08,.08,P.z-P.vz*.08,{col:'#EADFC8',vy:.35,s:.09,grow:.35,life:.6,op:.7})}}
+ stepSnd(r,dt,spd);
  const n=nearest();if(n&&hit(' '))n.f();
  done();
 }
