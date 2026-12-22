@@ -118,6 +118,36 @@
   #s5 .say{margin-top:34px;font-size:52px;font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1.35}
   #s5 .say .hi{color:var(--oreum)}
   #s5 .say .acc{color:var(--gyul)}
+
+  /* ---------- 페르소나 ---------- */
+  #sp .bg{background:url(final-img/market.jpg) center/cover;filter:blur(8px);opacity:.18}
+  #sp .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:30px}
+  #sp h2{font-size:58px;margin-top:18px;text-align:center}
+  #sp .row{margin-top:58px;display:flex;align-items:stretch;gap:28px}
+  #sp .who{width:420px;padding:40px 34px;border-radius:30px;background:#fff;box-shadow:0 12px 30px rgba(58,36,20,.15);text-align:center}
+  #sp .face{width:150px;height:150px;margin:0 auto;border-radius:50%;background:#FFE3B8;display:flex;align-items:center;justify-content:center;font-size:84px}
+  #sp .nm{margin-top:22px;font-size:40px;font-weight:800;color:var(--ink)}
+  #sp .meta{margin-top:8px;font-size:24px;font-weight:600;color:var(--soft)}
+  #sp .fake{display:inline-block;margin-top:18px;padding:6px 16px;border-radius:999px;background:#F3EAD0;font-size:18px;font-weight:700;color:var(--soft)}
+  #sp .story{display:flex;align-items:center;gap:18px}
+  #sp .box{width:330px;height:100%;padding:34px 30px;border-radius:30px;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(58,36,20,.12)}
+  #sp .box b{display:inline-block;padding:6px 16px;border-radius:999px;font-size:20px;font-weight:800;color:#fff;background:var(--soft)}
+  #sp .box.mid b{background:var(--gyul)} #sp .box.end b{background:var(--oreum)}
+  #sp .box p{margin-top:20px;font-size:27px;font-weight:600;line-height:1.5;color:var(--ink)}
+  #sp .box p small{display:block;margin-top:12px;font-size:21px;font-weight:500;color:var(--soft)}
+  #sp .story>i{font-style:normal;font-size:28px;color:var(--oreum)}
+
+  /* ---------- 다 모은 모습 ---------- */
+  #sd .bg{background:url(final-img/title-3d.jpg) center/cover;filter:blur(10px);opacity:.2}
+  #sd .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:30px}
+  #sd h2{font-size:58px;margin-top:18px;text-align:center}
+  #sd .shots{margin-top:56px;display:flex;gap:34px}
+  #sd .shot{width:584px;text-align:center}
+  #sd .shot img{width:584px;height:328px;object-fit:cover;display:block;border-radius:22px;box-shadow:0 14px 32px rgba(58,36,20,.22);background:#fff}
+  #sd .lb{margin-top:26px;font-size:34px;font-weight:700;color:var(--ink)}
+  #sd .lb em{font-style:normal;color:var(--gyul)}
+  #sd .sub{margin-top:8px;font-size:23px;font-weight:500;color:var(--soft)}
+  #sd .note{margin-top:44px;font-size:19px;font-weight:600;color:var(--soft)}
 #dv{background:#000} #dv video.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
@@ -159,7 +189,31 @@
     </div>
   </section>
 
-  <!-- 3. 게임 소개 -->
+  <!-- 3. 가상의 페르소나 -->
+  <section class="slide" id="sp">
+    <div class="bg"></div>
+    <div class="wrap">
+      <span class="tag up">이런 사람을 위해 만들었어요</span>
+      <h2 class="up d1">제주 향토음식이 <span class="acc">낯선 하은 씨</span> 이야기</h2>
+      <div class="row">
+        <div class="who up d2">
+          <div class="face">🧳</div>
+          <div class="nm">김하은 <span style="font-size:28px;color:var(--soft)">(24)</span></div>
+          <div class="meta">제주로 처음 여행 온 대학생</div>
+          <span class="fake">가상의 인물이에요</span>
+        </div>
+        <div class="story">
+          <div class="box up d3"><b>고민</b><p>식당 메뉴판의 빙떡, 몸국…<small>무슨 음식인지 몰라 결국 익숙한 메뉴만 시켰어요.</small></p></div>
+          <i class="up d3">▶</i>
+          <div class="box mid up d4"><b>몬딱 낭푼밥상</b><p>재료를 캐고 직접 요리해 보며<small>큐카드로 유래와 건강 상식까지 배워요.</small></p></div>
+          <i class="up d4">▶</i>
+          <div class="box end up d5"><b>달라진 점</b><p>"이거 게임에서 만들어 봤어!"<small>다음 여행에서는 향토음식을 먼저 찾아 먹어요.</small></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 게임 소개 -->
   <section class="slide" id="s3">
     <div class="bg" style="background-image:url(final-img/title-3d.jpg)"></div>
     <div class="wrap">
@@ -193,6 +247,21 @@
 
   <!-- 4. 시연 -->
   <section class="slide dark" id="dv"><video class="full" src="final-img/demo-play.webm" muted playsinline preload="none"></video></section>
+
+  <!-- 다 모은 모습 · 가게 매출 -->
+  <section class="slide" id="sd">
+    <div class="bg"></div>
+    <div class="wrap">
+      <span class="tag org up">끝까지 플레이하면</span>
+      <h2 class="up d1">큐카드와 도감을 <span class="acc">몬딱</span> 채우고, 가게 매출도 쑥쑥</h2>
+      <div class="shots">
+        <div class="shot up d2"><img src="final-img/dex-card.png" alt="큐카드 도감 20/20"><div class="lb">큐카드 <em>20/20</em></div><div class="sub">향토음식 20가지 · 히든 메뉴까지</div></div>
+        <div class="shot up d3"><img src="final-img/dex-ing.png" alt="재료 도감 25/25"><div class="lb">재료 도감 <em>25/25</em></div><div class="sub">밭 · 바다 · 숲 · 오일장 재료</div></div>
+        <div class="shot up d4"><img src="final-img/sales.png" alt="가게 매출 장부"><div class="lb">가게 <em>매출 장부</em></div><div class="sub">날짜별 매출 · 많이 팔린 요리 · 가게 등급</div></div>
+      </div>
+      <p class="note up d5">* 화면의 숫자는 시연용 예시 데이터예요.</p>
+    </div>
+  </section>
 
   <section class="slide" id="s5">
     <div class="bg" style="background-image:url(final-img/market.jpg)"></div>
