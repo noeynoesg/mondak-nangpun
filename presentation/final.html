@@ -148,6 +148,19 @@
   #sd .lb em{font-style:normal;color:var(--gyul)}
   #sd .sub{margin-top:8px;font-size:23px;font-weight:500;color:var(--soft)}
   #sd .note{margin-top:44px;font-size:19px;font-weight:600;color:var(--soft)}
+
+  /* ---------- 손주 꾸미기 ---------- */
+  #sc .bg{background:url(final-img/title-3d.jpg) center/cover;filter:blur(10px);opacity:.2}
+  #sc .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:30px}
+  #sc h2{font-size:56px;margin-top:18px;text-align:center}
+  #sc .row{margin-top:48px;display:flex;align-items:center;gap:44px}
+  #sc .full{width:880px;border-radius:24px;box-shadow:0 14px 32px rgba(58,36,20,.22);display:block}
+  #sc .grid{display:grid;grid-template-columns:repeat(3,190px);gap:16px}
+  #sc .grid img{width:190px;height:232px;object-fit:cover;border-radius:18px;background:#EDE7DC;box-shadow:0 8px 20px rgba(58,36,20,.16)}
+  #sc .grid img:nth-child(odd){rotate:-2deg}#sc .grid img:nth-child(even){rotate:2deg}
+  #sc .opts{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1500px}
+  #sc .opts span{padding:8px 18px;border-radius:999px;background:#fff;font-size:22px;font-weight:700;color:var(--ink);box-shadow:0 4px 12px rgba(58,36,20,.1)}
+  #sc .opts b{color:var(--gyul);margin-left:6px}
 #dv{background:#000} #dv video.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
@@ -242,6 +255,23 @@
         <div class="lb">할망 가게 운영</div><div class="sub">다양한 제주 향토음식 판매</div>
       </div>
     </div>
+    </div>
+  </section>
+
+  <!-- 손주 꾸미기 -->
+  <section class="slide" id="sc">
+    <div class="bg"></div>
+    <div class="wrap">
+      <span class="tag org up">게임 시작 전</span>
+      <h2 class="up d1">나를 닮은 손주 꾸미기 · <span class="acc">약 1,524만 가지</span> 조합</h2>
+      <div class="row">
+        <img class="full up d2" src="final-img/custom-full.png" alt="손주 꾸미기 화면">
+        <div class="grid up d3">
+          <img src="final-img/look1.png" alt=""><img src="final-img/look2.png" alt=""><img src="final-img/look3.png" alt="">
+          <img src="final-img/look4.png" alt=""><img src="final-img/look5.png" alt=""><img src="final-img/look6.png" alt="">
+        </div>
+      </div>
+      <div class="opts up d4"><span>피부<b>4</b></span><span>눈 모양<b>7</b></span><span>얼굴<b>7</b></span><span>머리 모양<b>9</b></span><span>머리 색<b>6</b></span><span>옷 모양<b>2</b></span><span>상의 색<b>20</b></span><span>상의 무늬<b>4</b></span><span>하의 색<b>9</b></span></div>
     </div>
   </section>
 
