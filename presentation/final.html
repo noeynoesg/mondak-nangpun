@@ -246,7 +246,7 @@
   </section>
 
   <!-- 4. 시연 -->
-  <section class="slide dark" id="dv"><video class="full" src="final-img/demo-play.webm" muted playsinline preload="none"></video></section>
+  <section class="slide dark" id="dv"><video class="full" src="final-img/demo-play.webm" playsinline preload="none"></video></section>
 
   <!-- 다 모은 모습 · 가게 매출 -->
   <section class="slide" id="sd">
@@ -295,7 +295,7 @@
     slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
     stage.classList.toggle('dark',slides[cur].classList.contains('dark'));
-    slides.forEach((s,i)=>{const v=s.querySelector('video.full');if(!v)return;if(i===cur+1&&v.preload!=='auto'){v.preload='auto';v.load()}if(i===cur){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
+    slides.forEach((s,i)=>{const v=s.querySelector('video.full');if(!v)return;if(i===cur+1&&v.preload!=='auto'){v.preload='auto';v.load()}if(i===cur){v.currentTime=0;v.muted=false;v.volume=1;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause()});
     history.replaceState(null,'','#'+(cur+1));}
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
