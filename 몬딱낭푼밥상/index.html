@@ -1867,7 +1867,7 @@ function drawOvBody(o){const t=o.type;
  if(t==='tool'){const D=TOOLS[o.id];dim(.5);panel(300,140,680,440,32);pill('할망 정지 도구',336,180,16,'#7A4A26');T(o.id,640,240,56,O,'center');pill(`표준어로는 "${D.std}"`,640,300,18,'#9A6A3E',CR,'center');wrapT(D.d,350,360,580,22,34,'#4A3423');T('Enter 닫기',640,548,16,'#8C6A4A','center')}
  if(t==='settings'){dim();panel(380,130,520,520,32);T('설정',640,176,34,O,'center');T('조작: 방향키 이동 · Space 하기 · B 구덕 · E 먹기 · Tab 지도 · Esc 메뉴',640,216,15,'#4A3423','center');
   ['저장 데이터 지우기',`날씨 연출: ${WXPN[wxPref]}`,`음식·방언 설명: ${OPT.brief?'간단히':'자세히'}`,`요리 미니게임: ${OPT.easy?'쉬움':'보통'}`,`효과음: ${OPT.sfx?'켜기':'끄기'}`,`제주 배경 소리·음악: ${OPT.bgm?'켜기':'끄기'}`,'닫기'].forEach((s,i)=>menuBtn('set'+i,460,232+i*52,360,44,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;if(i===0||i===6)pressed.add('Enter');else pressed.add('ArrowRight')}));
-  T(['저장된 게임을 처음부터 다시 시작해요','실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요',OPT.brief?'간단히: 큐카드 팝업·말풀이·이름 풀이를 줄여요 (도감에선 볼 수 있어요)':'자세히: 큐카드와 방언 말풀이를 함께 보여 줘요','쉬움: 양푼을 덜 저어도 완성돼요','젓기·완성·동전·레벨업 때 짧은 효과음이 나요','바람·파도·새소리·해녀 숨비소리와 잔잔한 가야금 가락이 흘러요','설정은 이 기기에 저장돼요'][o.sel],640,614,14,'#8C6A4A','center');if(o.sel>=1&&o.sel<=5){const yy=254+o.sel*52;T('◀',476,yy,18,'#FFF1D6','center');T('▶',804,yy,18,'#FFF1D6','center')}}
+  T(['저장된 게임을 처음부터 다시 시작해요','실시간: 제주 실제 날씨를 불러올 수 있을 때만 반영해요',OPT.brief?'간단히: 큐카드 팝업·말풀이·이름 풀이를 줄여요 (도감에선 볼 수 있어요)':'자세히: 큐카드와 방언 말풀이를 함께 보여 줘요','쉬움: 낭푼을 덜 저어도 완성돼요','젓기·완성·동전·레벨업 때 짧은 효과음이 나요','바람·파도·새소리·해녀 숨비소리와 잔잔한 가야금 가락이 흘러요','설정은 이 기기에 저장돼요'][o.sel],640,614,14,'#8C6A4A','center');if(o.sel>=1&&o.sel<=5){const yy=254+o.sel*52;T('◀',476,yy,18,'#FFF1D6','center');T('▶',804,yy,18,'#FFF1D6','center')}}
  if(t==='pause'){dim();panel(460,180,360,360,32);T('잠깐 쉬기',640,232,34,O,'center');['계속하기','저장하기','저장하고 타이틀로'].forEach((s,i)=>menuBtn('pz'+i,510,280+i*76,260,56,s,o.sel===i,()=>{o.sel=i},()=>{o.sel=i;pressed.add('Enter')}))}
  if(t==='eat')drawEatOv(o);if(t==='shop')drawShop(o);if(t==='bag')drawBag(o);if(t==='map')drawMap(o);if(t==='market')drawMarket(o);if(t==='book')drawBook(o);if(t==='cook')drawCook(o);
 }
@@ -2001,7 +2001,7 @@ function drawCardMore(r){const M=MORE[r.id]||['',''];dim(.6);c.save();c.translat
  pill('이야기',-262,-62,14,'#C2410C',CR);wrapT(M[0]||r.s,-250,-30,500,19,30,'#4A3423');const DL=dialIn(r.id+' '+r.s+' '+r.ing.join(' '));if(DL.length){rr(-262,118,524,70,16,'#EEF6E6',null);pill('방언 풀이',-252,138,14,'#2F7D32',CR);T(DL.map(d=>d[0]+' = '+d[1]).join('  ·  '),-250,170,16,'#3E5A30')}
  T('← 앞면 · Enter 닫기',0,272,17,'#8C6A4A','center');c.restore()}
 /* 낭푼 요리 */
-/* 요술 양푼 젓기: 모든 요리를 한 가지 미니게임으로. 화살표 키를 마구 누르거나 마우스·손가락으로 문지르면 저어져요. */
+/* 요술 낭푼 젓기: 모든 요리를 한 가지 미니게임으로. 화살표 키를 마구 누르거나 마우스·손가락으로 문지르면 저어져요. */
 const MP={down:false,x:0,y:0,a:null};
 {const pos=e=>{const rc=cv.getBoundingClientRect();MP.x=(e.clientX-rc.left)/rc.width*W;MP.y=(e.clientY-rc.top)/rc.height*H};
  cv.addEventListener('pointerdown',e=>{MP.down=true;MP.a=null;pos(e)});window.addEventListener('pointermove',e=>{if(MP.down)pos(e)});
@@ -2014,12 +2014,12 @@ function updMG(o,dt){const m=o.mg;m.t+=dt;if(hit('Escape')){o.mg=null;toast('요
  const stir=n=>{const b0=Math.floor(m.prog);m.prog+=n;if(Math.floor(m.prog)>b0)SFX.stir(cl01(m.prog/m.goal));m.ang+=n*PI/2;m.kick=time;m.heat=Math.min(1,m.heat+.12*n);if(Math.random()<.8)m.sp.push({a:Math.random()*PI*2,t:.7})};
  /* 화살표 키 아무거나 마구 누르면 한 번씩 저어져요 */
  MGK.forEach(k=>{if(hit(k))stir(1)});
- /* 마우스·손가락으로 양푼을 문질러도 저어져요 (반 바퀴 = 한 번) */
+ /* 마우스·손가락으로 낭푼을 문질러도 저어져요 (반 바퀴 = 한 번) */
  if(MP.down){const a=Math.atan2((MP.y-MGY)/.58,MP.x-MGX);if(MP.a!==null){let d=a-MP.a;while(d>PI)d-=PI*2;while(d<-PI)d+=PI*2;if(Math.abs(d)<1.3)stir(Math.abs(d)/PI*2)}MP.a=a}
  if(m.prog>=m.goal){m.stars=m.t<=6?3:m.t<=10?2:1;m.done=1;SFX.done();m.flash={s:m.r.id+' 완성!',t:time,v:3}}}
 function drawMG(m){const cx=MGX,cy=MGY,p=cl01(m.prog/m.goal),glow=m.done>0?1:m.heat;c.save();
  rr(384,104,520,520,30,'rgba(40,24,10,.38)',null);rr(380,96,520,520,30,vg(96,520,'#FFFDF5','#F3E4C2'),BR,4);
- T('요술 양푼 젓기',cx,140,32,O,'center');star(cx-140,138,9,'#F2C14E');star(cx+140,138,9,'#F2C14E');
+ T('요술 낭푼 젓기',cx,140,32,O,'center');star(cx-140,138,9,'#F2C14E');star(cx+140,138,9,'#F2C14E');
  T('화살표 키를 마구 눌러서 저어요! (마우스·손가락으로 문질러도 돼요)',cx,174,15,'#8C4A1F','center');
  if(glow>.05){const g=c.createRadialGradient(cx,cy,60,cx,cy,250);g.addColorStop(0,`rgba(255,236,140,${.5*glow})`);g.addColorStop(1,'rgba(255,236,140,0)');c.fillStyle=g;c.beginPath();c.ellipse(cx,cy,250,160,0,0,PI*2);c.fill()}
  el(cx,cy+70,180,26,'rgba(60,35,15,.25)',null);
@@ -2041,7 +2041,7 @@ function drawMG(m){const cx=MGX,cy=MGY,p=cl01(m.prog/m.goal),glow=m.done>0?1:m.h
  rr(gx,gy,gw,24,12,'#E8DCC0',null);if(p>0)rr(gx,gy,Math.max(24,gw*p),24,12,hg(gx,gw,'#F5A030'),null);rr(gx,gy,gw,24,12,null,O,2);T(`${Math.round(p*100)}%`,cx,gy+13,14,O,'center');
  if(m.flash&&time-m.flash.t<1){const k=ease.back(cl01((time-m.flash.t)/.3));c.save();c.translate(cx,250);c.scale(k,k);T(m.flash.s,0,0,40,m.flash.v>=3?'#E2711D':'#2F7D32','center','#FFFFFF',8);c.restore()}
  T('Esc 그만하기 (재료는 그대로)',cx,590,14,'#8C6A4A','center');c.restore()}
-/* 양푼을 다 저으면 바로 완성: 재료를 쓰고, 처음 만든 요리면 큐카드를 받아요 */
+/* 낭푼을 다 저으면 바로 완성: 재료를 쓰고, 처음 만든 요리면 큐카드를 받아요 */
 function dishDone(o,r,stars){r.ing.forEach(k=>S.bag[k]--);const yv=(stars===3?3:2)+(S.up&&S.up.pot?1:0);S.stock[r.id]=(S.stock[r.id]||0)+yv;addXP(4+stars*2);const first=!S.made[r.id];o.bowl=[];
  if(first&&r.hid)toast('히든 메뉴를 찾았어요! 도감에 기록됐어요.');
  if(first){S.made[r.id]=true;addXP(20);dexReward();save();if(OPT.brief){o.res={r,t:1.8,stars,yv};toast(`${r.id} 큐카드를 도감에 기록했어요!`);return}ov={type:'card',d:r,isNew:true,back:o};return}
@@ -2121,7 +2121,7 @@ const go=()=>{cv.focus();requestAnimationFrame(frame)};
   const rg=RG.filter(r=>r.lv).map(r=>`${r.n}(Lv.${r.lv}부터)${r.it?': '+r.it.join(', '):''}${r.info?' - '+r.info:''}`).join(' / ');
   const bag=Object.keys(S.bag||{}).filter(k=>S.bag[k]>0).map(k=>k+' '+S.bag[k]).join(', ')||'없음',stock=Object.keys(S.stock||{}).filter(k=>S.stock[k]>0).map(k=>k+' '+S.stock[k]).join(', ')||'없음';
   return `[요리 ${RC.length}가지]\n${rc}\n[재료]\n${ig}\n[지역] ${rg}\n[조작] 방향키 이동(두 번 누르면 달리기), Space 하기(캐기·말걸기·요리·음식 내주기), B 구덕(가방), E 먹기, Tab 지도, 마우스 휠 확대·축소, Esc 메뉴·설정. 도감은 할망 집 마당의 도감 자리, 가게 관리(매출·꾸미기·키우기)는 마당의 간판 앞에서 Space
-[요리 방법] 할망 집 낭푼에 재료를 넣고 Space → 요술 양푼 젓기 미니게임(화살표 키를 마구 눌러 저으면 완성, 빨리 끝낼수록 별이 많아요). 별 3개면 한 그릇 더. 처음 만든 요리는 큐카드와 도감에 기록.
+[요리 방법] 할망 집 낭푼에 재료를 넣고 Space → 요술 낭푼 젓기 미니게임(화살표 키를 마구 눌러 저으면 완성, 빨리 끝낼수록 별이 많아요). 별 3개면 한 그릇 더. 처음 만든 요리는 큐카드와 도감에 기록.
 [가게] 손님이 마당 자리에 앉으면 다가가 Space로 음식을 내줌. 꾸미기: ${DECO.map(d=>d.n).join(', ')}. 키우기: ${UPS.map(u=>u.n+' '+u.p+'원').join(', ')}. 등급: 새내기 낭푼집 → 동네 단골집 → 소문난 낭푼집 → 제주 대표 맛집.
 [이벤트] 관광버스 단체 손님(가끔 50초 동안 손님이 몰려오고 값 1.5배), 오늘의 추천 메뉴(값 2배, 오늘은 ${sp||'아직 없음'}), 할망의 특별한 부탁: ${SP.map(e=>e.title+'('+e.dish+')').join(', ')}. 도감을 모으면 보상, 다 모으면 황금 낭푼.
 [제주말] ${DIAL.map(d=>d[0]+'='+d[1]).join(', ')}
