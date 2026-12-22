@@ -1991,7 +1991,7 @@ function drawBook(o){dim(.6);panel(60,60,1160,600,32);
  else{INGS.forEach((k,i)=>{const x=96+(i%7)*100,y=150+Math.floor(i/7)*120,on=i===o.sel,ok=S.seen[k];rr(x,y,92,108,14,ok?'#FFFFFF':'#E8DAB8',on?'#E2711D':BR,on?5:3);if(ok){ing(k,x+46,y+46,1.7);T(k,x+46,y+94,k.length>4?13:16,O,'center')}else T('?',x+46,y+56,40,'#C9B48A','center');if(ING[k].k==='s')ci(x+80,y+12,6,'#F2A33A',null)});
   const k=INGS[o.sel],ok=S.seen[k];rr(800,150,390,480,20,'#FFFFFF',BR,3);
   if(ok){ing(k,995,250,3.5);T(k,995,340,30,O,'center');pill(ING[k].k==='s'?'수집 재료':'요리 재료',995,384,16,ING[k].k==='s'?'#E2711D':'#5FA052',CR,'center');wrapT(ING[k].d,825,430,340,19,30,'#4A3423')}else T('아직 못 찾은 재료',995,320,22,'#8C6A4A','center');
-  ci(700,107,6,'#F2A33A',null);T('= 수집 재료',712,108,15,'#8C6A4A')}
+  ci(1100,141,6,'#F2A33A',null);T('= 수집 재료',1112,142,15,'#8C6A4A')}
  keyGuide([[['←','→','↑','↓'],'고르기'],[['Tab'],'탭 바꾸기'],[['Esc'],'닫기']],640,690,'center')}
 function drawCard(r,isNew,more){if(more)return drawCardMore(r);dim(.6);c.save();c.translate(640,360);rr(-300,-300,600,600,30,'rgba(40,24,10,.5)',null);rr(-300,-306,600,600,30,'#FFFDF5',BR,5);
  c.beginPath();c.roundRect(-300,-306,600,90,[30,30,0,0]);paint(vg(-306,90,'#F59A3E','#D9601A'),BR,5);T('제주 향토음식 큐카드',-270,-262,22,'#FFF6E0');if(isNew)pill('NEW!',250,-262,18,'#FFE14D',O,'right');
